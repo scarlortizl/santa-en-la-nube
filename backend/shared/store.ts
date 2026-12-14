@@ -1,4 +1,4 @@
-export type Table = 'live' | 'trusted' | 'log'
+export type Table = 'live' | 'trusted' | 'log' | 'outbox'
 export type Key = [Table, string]
 // undefined verifica el valor, null lo borra, una cadena lo reemplaza.
 export type Change = [Table, string, string | null, (string | null)?]

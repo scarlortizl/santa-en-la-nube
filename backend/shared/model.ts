@@ -25,7 +25,8 @@ export type Ticket = { id: string; ref: Snapshot; live: Snapshot | null; problem
 export type Incident = {
   key: string
   id: string
-  kind: 'Modificación' | 'Eliminación'
+  kind: 'Modificación' | 'Eliminación' | 'Referencia comprometida'
+  source?: 'S3'
   detected: string
   expected: Snapshot
   actual: Snapshot | null

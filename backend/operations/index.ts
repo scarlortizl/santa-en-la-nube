@@ -12,7 +12,13 @@ export async function getBoard(store: Store, session: Session): Promise<Board> {
   ])
   const tickets: Ticket[] = []
   for (const [id, raw] of trusted) {
-    const ref = validate(id, raw)
+    let ref
+    try {
+      ref = validate(id, raw)
+    } catch {
+      ref = decode(raw)
+      if (!ref) continue
+    }
     if (!ref.data) continue
     const body = live.get(id) ?? null
     tickets.push({ id, ref, live: decode(body), problem: raw !== body })
@@ -78,6 +84,7 @@ export async function execute(store: Store, input: unknown, s: Session) {
     await store.commit([
       ['live', id, null, next],
       ['trusted', id, null, next],
+      ['outbox', id + '#1', null, next],
     ])
     return { id }
   }
@@ -96,6 +103,7 @@ export async function execute(store: Store, input: unknown, s: Session) {
     ['live', id, live, a.op === 'remove' ? null : next],
     ['trusted', id, ref, next],
     ['log', 'open/' + id, null],
+    ['outbox', id + '#' + (v + 1), null, next],
   ])
   return { id }
 }

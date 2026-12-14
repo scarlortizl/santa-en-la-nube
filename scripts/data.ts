@@ -57,8 +57,13 @@ export async function seed(store: Store, file = '.local/dataset.csv') {
     const value = pack(
       snapshot(id, gift.parse({ ...data, edad: Number(data.edad), cantidad: Number(data.cantidad) }), 1),
     )
-    if (!existing.has(id)) changes.push(['live', id, null, value], ['trusted', id, null, value])
+    if (!existing.has(id))
+      changes.push(
+        ['live', id, null, value],
+        ['trusted', id, null, value],
+        ['outbox', id + '#1', null, value],
+      )
   }
-  for (let i = 0; i < changes.length; i += 80) await store.commit(changes.slice(i, i + 80))
+  for (let i = 0; i < changes.length; i += 99) await store.commit(changes.slice(i, i + 99))
   return official ? 'CSV' : 'Muestra'
 }

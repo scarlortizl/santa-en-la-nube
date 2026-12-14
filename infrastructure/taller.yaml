@@ -1,12 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Santa en la nube - E01
 Parameters:
-  ApiRole:
-    Type: String
-    Description: ARN de rol de ejecucion para la API
-  GuardianRole:
-    Type: String
-    Description: ARN del rol del consumidor de Streams
   ArtifactBucket:
     Type: String
   ArtifactKey:
@@ -15,6 +9,16 @@ Parameters:
     Type: String
     AllowedValues: ['true','false']
     Default: 'false'
+  AutoRepair:
+    Type: String
+    AllowedValues: ['true','false']
+    Default: 'false'
+  AlertEmail:
+    Type: String
+    Description: Correo que recibe las alertas de Guardian (confirmar la suscripcion)
+  AuditRate:
+    Type: String
+    Default: 'rate(10 minutes)'
 Resources:
   Operativa:
     Type: AWS::DynamoDB::Table
@@ -23,24 +27,27 @@ Resources:
       AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
       KeySchema: [{AttributeName: id, KeyType: HASH}]
       StreamSpecification: {StreamViewType: KEYS_ONLY}
+      PointInTimeRecoverySpecification: {PointInTimeRecoveryEnabled: true}
   Confiable:
     Type: AWS::DynamoDB::Table
     Properties:
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
       KeySchema: [{AttributeName: id, KeyType: HASH}]
+      PointInTimeRecoverySpecification: {PointInTimeRecoveryEnabled: true}
   Incidentes:
     Type: AWS::DynamoDB::Table
     Properties:
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
       KeySchema: [{AttributeName: id, KeyType: HASH}]
+      PointInTimeRecoverySpecification: {PointInTimeRecoveryEnabled: true}
   Operaciones:
     Type: AWS::Lambda::Function
     Properties:
       Runtime: nodejs22.x
       Handler: index.api
-      Role: !Ref ApiRole
+      Role: !GetAtt FnRole.Arn
       Code: {S3Bucket: !Ref ArtifactBucket, S3Key: !Ref ArtifactKey}
       Timeout: 25
       MemorySize: 768
@@ -49,13 +56,17 @@ Resources:
           LIVE_TABLE: !Ref Operativa
           TRUSTED_TABLE: !Ref Confiable
           LOG_TABLE: !Ref Incidentes
+          OUTBOX_TABLE: !Ref Outbox
+          ARCHIVE_BUCKET: !Ref Archivo
+          ALERT_TOPIC: !Ref Alertas
           SIMULATION: !Ref EnableSimulation
+          AUTO_REPAIR: !Ref AutoRepair
   Guardian:
     Type: AWS::Lambda::Function
     Properties:
       Runtime: nodejs22.x
       Handler: index.guardian
-      Role: !Ref GuardianRole
+      Role: !GetAtt FnRole.Arn
       Code: {S3Bucket: !Ref ArtifactBucket, S3Key: !Ref ArtifactKey}
       Timeout: 30
       MemorySize: 512
@@ -64,6 +75,10 @@ Resources:
           LIVE_TABLE: !Ref Operativa
           TRUSTED_TABLE: !Ref Confiable
           LOG_TABLE: !Ref Incidentes
+          OUTBOX_TABLE: !Ref Outbox
+          ARCHIVE_BUCKET: !Ref Archivo
+          ALERT_TOPIC: !Ref Alertas
+          AUTO_REPAIR: !Ref AutoRepair
   Monitor:
     Type: AWS::Lambda::EventSourceMapping
     Properties:
@@ -73,6 +88,120 @@ Resources:
       FunctionName: !Ref Guardian
       BisectBatchOnFunctionError: true
       MaximumRetryAttempts: 5
+  Outbox:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+      StreamSpecification: {StreamViewType: NEW_IMAGE}
+  Archivo:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ObjectLockEnabled: true
+      VersioningConfiguration: {Status: Enabled}
+      ObjectLockConfiguration:
+        ObjectLockEnabled: Enabled
+        Rule: {DefaultRetention: {Mode: GOVERNANCE, Days: 30}}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  Alertas:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Guardian Santa
+      Subscription: [{Protocol: email, Endpoint: !Ref AlertEmail}]
+  FnRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: sts:AssumeRole}]
+      ManagedPolicyArns: ['arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole']
+      Policies:
+        - PolicyName: santa-datos
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem, dynamodb:UpdateItem, dynamodb:ConditionCheckItem, dynamodb:Scan]
+                Resource: [!GetAtt Operativa.Arn, !GetAtt Confiable.Arn, !GetAtt Incidentes.Arn, !GetAtt Outbox.Arn]
+              - Effect: Allow
+                Action: [dynamodb:DescribeStream, dynamodb:GetRecords, dynamodb:GetShardIterator, dynamodb:ListStreams]
+                Resource: [!GetAtt Operativa.StreamArn, !GetAtt Outbox.StreamArn]
+              - Effect: Allow
+                Action: [s3:PutObject, s3:GetObject]
+                Resource: !Sub '${Archivo.Arn}/registros/*'
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt Archivo.Arn
+              - Effect: Allow
+                Action: sns:Publish
+                Resource: !Ref Alertas
+  Archivista:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: index.archivist
+      Role: !GetAtt FnRole.Arn
+      Code: {S3Bucket: !Ref ArtifactBucket, S3Key: !Ref ArtifactKey}
+      Timeout: 60
+      MemorySize: 256
+      Environment:
+        Variables:
+          LIVE_TABLE: !Ref Operativa
+          TRUSTED_TABLE: !Ref Confiable
+          LOG_TABLE: !Ref Incidentes
+          OUTBOX_TABLE: !Ref Outbox
+          ARCHIVE_BUCKET: !Ref Archivo
+          ALERT_TOPIC: !Ref Alertas
+  ArchivoMonitor:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 50
+      StartingPosition: TRIM_HORIZON
+      EventSourceArn: !GetAtt Outbox.StreamArn
+      FunctionName: !Ref Archivista
+      BisectBatchOnFunctionError: true
+      MaximumRetryAttempts: 10
+  Auditor:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: index.auditor
+      Role: !GetAtt FnRole.Arn
+      Code: {S3Bucket: !Ref ArtifactBucket, S3Key: !Ref ArtifactKey}
+      Timeout: 300
+      MemorySize: 1024
+      Environment:
+        Variables:
+          LIVE_TABLE: !Ref Operativa
+          TRUSTED_TABLE: !Ref Confiable
+          LOG_TABLE: !Ref Incidentes
+          OUTBOX_TABLE: !Ref Outbox
+          ARCHIVE_BUCKET: !Ref Archivo
+          ALERT_TOPIC: !Ref Alertas
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{Effect: Allow, Principal: {Service: scheduler.amazonaws.com}, Action: sts:AssumeRole}]
+      Policies:
+        - PolicyName: invocar-auditor
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement: [{Effect: Allow, Action: lambda:InvokeFunction, Resource: !GetAtt Auditor.Arn}]
+  Auditoria:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      ScheduleExpression: !Ref AuditRate
+      FlexibleTimeWindow: {Mode: 'OFF'}
+      Target: {Arn: !GetAtt Auditor.Arn, RoleArn: !GetAtt SchedulerRole.Arn}
   Pool:
     Type: AWS::Cognito::UserPool
     Properties:
@@ -200,3 +329,8 @@ Outputs:
   ClientId: {Value: !Ref Client}
   LiveTable: {Value: !Ref Operativa}
   TrustedTable: {Value: !Ref Confiable}
+  OutboxTable: {Value: !Ref Outbox}
+  ArchiveBucket: {Value: !Ref Archivo}
+  DistributionId: {Value: !Ref Web}
+  AuditorFn: {Value: !Ref Auditor}
+  GuardianFn: {Value: !Ref Guardian}
