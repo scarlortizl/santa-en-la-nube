@@ -23,8 +23,8 @@ flowchart LR
   DB -- Streams --> G[Lambda Guardian]
   DB -- Outbox --> A[Lambda Archivista] --> S3A[S3 Object Lock]
   E[EventBridge] --> AU[Lambda Auditor] --> DB
-  AU --> SNS[SNS alertas] 
-
+  AU --> SNS[SNS alertas]
+```
 **MEGATHLON 2026 · UCSG · E01 · Quien es JSON**
 
 El taller gestiona destinatarios, regalos y entregas. Guardian compara cada pedido con su última versión autorizada antes de permitir un envío. Si alguien cambia el regalo o borra la solicitud en la copia operativa, el taller bloquea el despacho y ofrece recuperar esa solicitud. Una baja hecha desde la aplicación conserva su marca de eliminación.
