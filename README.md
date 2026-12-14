@@ -47,7 +47,9 @@ npm run build
 npm start
 ```
 
-Abre [el taller local](http://127.0.0.1:4321/). Pulsa **Entrar al taller** para ver la ventisca. Desde el perfil puedes elegir **Ver presentación** para repetirla. El copo de nieve permite pausar las animaciones. Si el dispositivo pide reducir el movimiento, el taller se abre directamente.
+Abre [el taller local](http://127.0.0.1:4321/). Pulsa **Descubre tu acceso** o toca la credencial del elfo para girarla. Puedes arrastrarla por el cordón y pulsar **Fijar credencial** para detener el balanceo. En local los campos son opcionales. **Recordarme** conserva solo el nombre en ese navegador. En AWS el formulario usa Cognito.
+
+Pulsa **Entrar al taller**. Tras la ventisca, el contador circular del 0 al 100 % acompaña la apertura del mapa. Indica el avance de la introducción, una vez preparadas las texturas. Con **Omitir intro** o Escape pasas al globo interactivo. **Repetir intro** reproduce la apertura. Desde el perfil puedes elegir **Ver presentación** para volver al elfo. Si el dispositivo pide reducir el movimiento, se omiten los efectos de entrada.
 
 El altavoz abre **Sonido del taller**. Ahí puedes ajustar música y efectos por separado o pulsar **Silenciar todo**. Los efectos empiezan con la primera interacción y la música es opcional. Las preferencias se guardan en este navegador. La aplicación sintetiza el viento, las campanillas y los sonidos de los controles con Web Audio. El efecto de tecleo solo responde al evento de edición.
 
@@ -59,11 +61,11 @@ Cada sección tiene una escena propia. Consulta las [ilustraciones y el origen d
 
 - Con el archivo ficticio de competición en `.local/dataset.csv` se carga el conjunto oficial. El CSV no se publica. Descárgalo con la cuenta del equipo desde el [portal del reto](https://retosbgaws.beatlech.com/evento/dataset).
 - Si falta el CSV, se generan 120 solicitudes de prueba. Cada conjunto usa una base SQLite independiente en `.local/`. El servidor solo escucha en la interfaz local. Su perfil Santa es una identidad de demostración.
-- Para probar cambios del frontend con recarga en vivo, usa `npm run dev` en otra terminal y conserva el servidor anterior. El proyecto incluye las fuentes, el video MP4 y los gráficos. No depende de una CDN para la presentación.
+- Para probar cambios del frontend con recarga en vivo, usa `npm run dev` en otra terminal y conserva el servidor anterior. El proyecto incluye las fuentes y los gráficos. No depende de una CDN para la presentación.
 
 ## Rutas de Santa
 
-**Entrar al taller** abre la ventisca y después el globo de **Resumen**. Para saltar a los indicadores, la tabla y los controles de alta, pulsa **Ir al taller** o desplázate hacia abajo. El botón de países en la ilustración te devuelve al mapa.
+Al abrir **Resumen**, una franja de luz retira el papel de regalo desde el Polo Norte y descubre el mapa. Las estelas doradas señalan las rutas y los paquetes en movimiento. Para saltar a los indicadores, la tabla y los controles de alta, pulsa **Ir al taller** o desplázate hacia abajo. El botón de países en la ilustración te devuelve al mapa.
 
 ![Rutas de Santa en el resumen](docs/atlas.jpg)
 
@@ -119,4 +121,4 @@ npm run test:ui
 
 Las pruebas del navegador usan un servidor separado con una base en memoria. Para probar con Google Chrome instalado se puede usar `TEST_CHROME=1 npm run test:ui` en macOS o Linux. Los casos del backend usan un conjunto sintético. Las pruebas del mapa verifican la proyección, el encuadre de las ciudades, la selección de países, los controles, la navegación móvil sin WebGL y que los vuelos no escriban en la API.
 
-La [plantilla CloudFormation](infrastructure/taller.yaml) y la [guía del laboratorio](docs/aws.md) preparan el despliegue. Ejecutar la versión local no crea infraestructura. La [dirección de arte](docs/arte.md) incluye los prompts y el origen del material. El MP4 está incluido y puede regenerarse con `node scripts/entrada.mjs` si se dispone de Playwright y FFmpeg con libx264.
+La [plantilla CloudFormation](infrastructure/taller.yaml) y la [guía del laboratorio](docs/aws.md) preparan el despliegue. Ejecutar la versión local no crea infraestructura. La [dirección de arte](docs/arte.md) incluye los prompts y el origen del material. La credencial y la apertura del globo se dibujan en tiempo real. Los videos en `docs/` son grabaciones de la demostración.

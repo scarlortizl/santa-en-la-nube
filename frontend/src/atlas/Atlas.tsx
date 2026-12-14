@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowDown,
@@ -26,8 +27,15 @@ import { destinations, flag, getView, type Stop } from './geo'
 import { start, type Phase, type Scene, type Control } from './engine'
 import './atlas.css'
 import { startTrip, dropFor, locations } from './routes'
+import { preparePlanet } from './sphere'
+import { prepareLettering } from './opening'
+
 const City = lazy(() => import('./City'))
-export { preparePlanet } from './sphere'
+
+export function prepareAtlasAssets() {
+  preparePlanet()
+  prepareLettering()
+}
 
 type Props = {
   targetId: string
@@ -47,49 +55,33 @@ type Choice = {
 }
 const initial: Choice = { zone: '', action: 'intro', serial: 0 }
 
-const stars = Array.from({ length: 155 }, (_, i) => ({
-  left: ((i * 137.51) % 100) + '%',
-  top: ((i * i * 1.27 + i * 3.821) % 100) + '%',
-  animationDelay: -(i % 31) * 0.16 + 's',
-  transform: 'scale(' + ((i % 7) * 0.14 + 0.38) + ')',
-}))
+// Cuatro grupos de centelleo mantienen el cielo en pocas capas de composición.
+const stars = Array.from({ length: 4 }, (_, group) => (
+  <g key={group} style={{ animationDelay: -group * 1.8 + 's' }}>
+    {Array.from({ length: 39 }, (_, j) => {
+      const i = group * 39 + j
+      const x = ((i * 137.51) % 100) + '%',
+        y = ((i * i * 1.27 + i * 3.821) % 100) + '%'
+      return i % 11 === 0 ? (
+        <svg key={j} x={x} y={y} width="10" height="10" viewBox="-5 -5 10 10">
+          <path d="M0 -5L1 -1L5 0L1 1L0 5L-1 1L-5 0L-1 -1Z" fill="#ffda8b" />
+        </svg>
+      ) : (
+        <circle key={j} cx={x} cy={y} r={(i % 7) * 0.13 + 0.41} fill="#e1fffc" />
+      )
+    })}
+  </g>
+))
 function Sky() {
   return (
     <div className="polarSky" aria-hidden>
       <div className="aurora" />
-      {stars.map((style, i) => (
-        <i key={i} style={style} />
-      ))}
+      <svg width="100%" height="100%">
+        {stars}
+      </svg>
     </div>
   )
 }
-function Intro() {
-  return (
-    <div className="atlasIntro" aria-hidden>
-      <div className="polarRush">
-        {Array.from({ length: 125 }, (_, i) => (
-          <i
-            key={i}
-            style={
-              {
-                '--a': i * 137.51 + 'deg',
-                '--delay': -(i % 26) * 0.05 + 's',
-                '--speed': 0.74 + (i % 13) * 0.055 + 's',
-              } as CSSProperties
-            }
-          />
-        ))}
-      </div>
-      <div className="polarTitle">
-        <Snowflake size={44} />
-        <span>90° N &nbsp; ✦ &nbsp; NAVIDAD 2026</span>
-        <strong>Polo Norte</strong>
-        <Flourish />
-      </div>
-    </div>
-  )
-}
-
 function Planet({
   scene,
   phase,
@@ -102,6 +94,16 @@ function Planet({
   urban: boolean
 }) {
   const box = useRef<HTMLDivElement>(null)
+  const film = useRef<HTMLCanvasElement>(null)
+  const playingIntro = phase === 'intro' || (phase === 'loading' && scene.intro)
+  useEffect(() => {
+    if (!playingIntro) return
+    function skip(e: KeyboardEvent) {
+      if (e.key === 'Escape') engine.current?.command('skip')
+    }
+    document.addEventListener('keydown', skip)
+    return () => document.removeEventListener('keydown', skip)
+  }, [playingIntro])
   const engine = useRef<Awaited<ReturnType<typeof start>> | null>(null)
   const current = useRef(scene)
   useEffect(() => {
@@ -110,7 +112,7 @@ function Planet({
   }, [scene])
   useEffect(() => {
     let disposed = false
-    start(box.current!, current.current)
+    start(box.current!, current.current, () => film.current)
       .then((e) => {
         if (disposed) {
           e.dispose()
@@ -144,11 +146,7 @@ function Planet({
           tabIndex={urban ? -1 : 0}
           role="group"
           aria-label="Globo 3D interactivo. Usa las flechas para girar y más o menos para el zoom. También puedes elegir un destino en la lista."
-        >
-          <canvas aria-hidden />
-          <canvas aria-hidden />
-          <canvas aria-hidden />
-        </div>
+        />
         {phase === 'loading' && (
           <div className="skyMessage polarCompass" role="status">
             <div aria-hidden>
@@ -162,13 +160,44 @@ function Planet({
             No se pudo cargar el globo. Los pedidos siguen disponibles.
           </div>
         )}
-        {phase === 'intro' && <Intro />}
+        {playingIntro &&
+          createPortal(
+            <div
+              className="atlasOpening"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Presentación del globo de Santa"
+            >
+              <canvas
+                ref={film}
+                role="progressbar"
+                aria-label="Cargando el mundo de Santa"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={0}
+              />
+              {phase === 'intro' && (
+                <button
+                  className="skipAtlas"
+                  autoFocus
+                  onClick={() => {
+                    command('skip')
+                    box.current?.focus({ preventScroll: true })
+                  }}
+                >
+                  <SkipForward size={15} />
+                  Omitir intro
+                </button>
+              )}
+            </div>,
+            document.body,
+          )}
         {children}
       </div>
-      {(phase === 'intro' || phase === 'flying') && (
+      {phase === 'flying' && (
         <button className="skipAtlas" onClick={() => command('skip')}>
           <SkipForward size={15} />
-          {phase === 'intro' ? 'Omitir intro' : 'Omitir vuelo'}
+          Omitir vuelo
         </button>
       )}
       {phase !== 'error' && !urban && (
@@ -230,6 +259,7 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
     local: !!country,
     focus: country?.id,
     intro: active,
+    startAudio: () => play('atlas'),
     fly,
     motion: motionOn && (onStage || (fly && arrived !== choice.serial)) && !urban,
     hover,
@@ -239,9 +269,6 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
       if (p === 'ready') arrive(choice.serial)
     },
   }
-  useEffect(() => {
-    if (phase === 'intro') play('atlas')
-  }, [phase, play])
   useEffect(() => {
     if (phase === 'flying' && fly) {
       play('flight')
@@ -469,7 +496,9 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
                       onClick={() => select(s)}
                       onFocus={() => focus(s.key)}
                       onBlur={() => focus('')}
-                      onMouseEnter={() => focus(s.key)}
+                      onMouseMove={() => {
+                        if (hover !== s.key) focus(s.key)
+                      }}
                       aria-label={s.label + ', ' + s.tickets.length + ' pedidos'}
                     >
                       <span className="mapFlag" aria-hidden>

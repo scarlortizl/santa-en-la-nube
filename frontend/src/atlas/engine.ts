@@ -1,4 +1,5 @@
-import { createSphere } from './sphere'
+import { opening, seconds } from './opening'
+import { takePlanet } from './sphere'
 import { world, ease, clamp, shortest, rad, route, type Stop, type View } from './geo'
 import { drawSky, boundary, pinAt, type Pin } from './sky'
 
@@ -9,6 +10,7 @@ export type Scene = {
   local: boolean
   focus?: number
   intro: boolean
+  startAudio: () => void
   fly: boolean
   motion: boolean
   hover: string
@@ -26,11 +28,13 @@ function interpolate(a: View, b: View, t: number): View {
     zoom: a.zoom * (b.zoom / a.zoom) ** t,
   }
 }
-const pole: View = { lat: 87, lon: 108, zoom: 1.56 }
 type Shot = 'intro' | 'flight' | 'move'
 function camera(shot: Shot, target: View, start: View, t: number) {
   if (t >= 1) return target
-  if (shot === 'intro') return interpolate(pole, target, ease((t - 0.06) / 0.88))
+  if (shot === 'intro') {
+    const u = clamp((t * seconds - 2.32) / 1.95, 0, 1)
+    return { ...target, lon: target.lon + 155 * (1 - u) ** 2, lat: target.lat + 7 * (1 - u) }
+  }
   if (shot !== 'flight') return interpolate(start, target, ease(t))
   const launch = { lon: target.lon - 22, lat: 85, zoom: 1.17 }
   if (t < 0.19) return interpolate(start, launch, ease(t / 0.19))
@@ -44,11 +48,22 @@ function camera(shot: Shot, target: View, start: View, t: number) {
   return interpolate(tracking, target, ease((t - 0.63) / 0.21))
 }
 
-export async function start(viewport: HTMLDivElement, initial: Scene) {
-  const [canvas, backup, overlay] = viewport.querySelectorAll('canvas')
-  const sphere = await createSphere(canvas, backup)
+export async function start(
+  viewport: HTMLDivElement,
+  initial: Scene,
+  screen: () => HTMLCanvasElement | null,
+) {
+  const { surface, overlay, sphere, hardware } = await takePlanet()
   const ctx = overlay.getContext('2d')!
-  const hardware = !canvas.hidden
+  function dock() {
+    if (surface.parentElement !== viewport) {
+      surface.removeAttribute('style')
+      viewport.append(surface)
+    }
+  }
+  dock()
+  let show: ReturnType<typeof opening> | undefined
+  let waiting = false
   let scene = initial,
     view = world,
     origin = world,
@@ -74,6 +89,8 @@ export async function start(viewport: HTMLDivElement, initial: Scene) {
     if (!raf) raf = requestAnimationFrame(render)
   }
   function resize() {
+    if (w === viewport.clientWidth && h === viewport.clientHeight && scale === Math.min(2, devicePixelRatio))
+      return
     w = viewport.clientWidth
     h = viewport.clientHeight
     scale = Math.min(2, devicePixelRatio)
@@ -82,6 +99,12 @@ export async function start(viewport: HTMLDivElement, initial: Scene) {
     ctx.setTransform(scale, 0, 0, scale, 0, 0)
     invalidate()
   }
+  function endOpening() {
+    waiting = false
+    show = undefined
+    viewport.removeAttribute('data-arriving')
+    dock()
+  }
   function update(next: Scene, first = false) {
     const changed = first || scene.id !== next.id
     scene = next
@@ -89,12 +112,15 @@ export async function start(viewport: HTMLDivElement, initial: Scene) {
       hover = ''
       origin = view
       shot = scene.intro ? 'intro' : scene.fly ? 'flight' : 'move'
-      duration = !scene.motion ? 0 : scene.intro ? 3400 : scene.fly ? 4900 : 930
+      duration = !scene.motion ? 0 : scene.intro ? seconds * 1000 : scene.fly ? 4900 : 930
+      endOpening()
+      waiting = !!duration && scene.intro
       started = performance.now()
       view = duration ? camera(shot, scene.target, origin, 0) : scene.target
       scene.phase(duration && scene.intro ? 'intro' : duration && scene.fly ? 'flying' : 'ready')
     } else if (!scene.motion && duration) {
       view = scene.target
+      endOpening()
       duration = 0
       scene.phase('ready')
     }
@@ -111,21 +137,51 @@ export async function start(viewport: HTMLDivElement, initial: Scene) {
     if (scene.motion) clock += Math.min(75, dt) / 1000
     let t = 1
     if (duration) {
+      // Preparamos las superficies durante la ventisca. El contador arranca
+      // al retirarse la nieve, sin esperar a una segunda carga de texturas.
+      if (waiting) {
+        const film = screen()
+        if (film && !show && w && h) {
+          show = opening(film, surface)
+          const size = Math.min(w * 0.448, h * 0.44)
+          if (hardware) sphere.draw(view, { w, h, r: size }, 0, 1)
+          show(0, viewport, size)
+        }
+        if (!show || document.querySelector('.snowPassage')) {
+          invalidate()
+          return
+        }
+        waiting = false
+        started = now
+        scene.startAudio()
+      }
+      // Si el navegador recompila los sombreadores o vuelve de segundo plano,
+      // conserva los pasos intermedios del contador en equipos lentos.
+      if (shot === 'intro' && started !== now && dt > 84) started += dt - 84
       t = clamp((now - started) / duration, 0, 1)
       view = camera(shot, scene.target, origin, t)
       if (t === 1) {
         duration = 0
+        endOpening()
         scene.phase('ready')
       }
       dirty = true
     }
     if (w && h) {
       r = Math.min(w * 0.448, h * 0.44) * view.zoom
-      const hot = scene.hover || hover
+      const intro = shot === 'intro' && duration ? t * seconds : seconds
+      if (show && intro < 2.33) {
+        show(intro, viewport, r)
+        invalidate()
+        return
+      }
+      if (show && intro >= 3.55 && !viewport.hasAttribute('data-arriving'))
+        viewport.setAttribute('data-arriving', '')
+      const hot = show ? '' : scene.hover || hover
       if (dirty) {
         const id = !scene.local && hot ? scene.stops.find((s) => s.key === hot)?.id : scene.focus
         viewport.classList.toggle('mapZoom', view.zoom > 1.105)
-        sphere.draw(view, { w, h, r }, id ?? 0)
+        sphere.draw(view, { w, h, r }, id ?? 0, 1 - ease((intro - 3.54) / 0.84))
         outline = scene.local ? boundary(view, { w, h, r }, scene.stops[0]?.code) : undefined
         dirty = false
       }
@@ -140,14 +196,16 @@ export async function start(viewport: HTMLDivElement, initial: Scene) {
           time: clock,
           boundary: outline,
           flight: shot === 'flight' && duration ? t : null,
-          intro: shot === 'intro' ? t : 1,
+          intro: clamp((intro - 2.86) / 1.58, 0, 1),
         },
       )
+      if (show && intro < seconds) show(intro, viewport, r)
     }
     if (scene.motion) raf = requestAnimationFrame(render)
   }
   function manual(dx: number, dy: number, factor = 1) {
     if (duration) {
+      endOpening()
       duration = 0
       scene.phase('ready')
     }
@@ -160,6 +218,7 @@ export async function start(viewport: HTMLDivElement, initial: Scene) {
   }
   function command(action: Control) {
     if (action === 'skip' || action === 'center') {
+      endOpening()
       origin = view
       duration = action === 'skip' || !scene.motion ? 0 : 720
       shot = 'move'
@@ -196,7 +255,7 @@ export async function start(viewport: HTMLDivElement, initial: Scene) {
   viewport.addEventListener(
     'pointerdown',
     (e) => {
-      if (e.button !== 0) return
+      if (e.button !== 0 || waiting || show) return
       viewport.setPointerCapture(e.pointerId)
       anchor = position(e)
       pointers.set(e.pointerId, anchor)
@@ -289,6 +348,7 @@ export async function start(viewport: HTMLDivElement, initial: Scene) {
       cancelAnimationFrame(raf)
       listeners.abort()
       size.disconnect()
+      surface.remove()
       sphere.dispose()
     },
   }

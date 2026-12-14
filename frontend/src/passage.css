@@ -31,3 +31,9 @@ body:has(.snowPassage) {
     box-shadow: 0 0 20px 4px #ffdb93;
   }
 }
+
+/* Evita repintar dos escenas completas bajo la ventisca. */
+body:has(.snowPassage) .start,
+body:has(.snowPassage) .workshop :is(.flurries, .winter, .hero, .polarSky) {
+  visibility: hidden;
+}

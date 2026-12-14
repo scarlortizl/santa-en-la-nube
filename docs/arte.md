@@ -1,6 +1,14 @@
 # Ilustraciones del Polo Norte
 
-Herramienta integrada ImageGen. Se exportaron copias WebP para servirlas localmente.
+## Credencial y mapa de Navidad
+
+El portal se adaptó de la versión 19 aportada por el equipo. Los tres archivos de `frontend/public/portal/` son los originales de esa entrega. El componente `Badge.tsx` recrea el balanceo de sus diez segmentos, la bisagra y el giro de la credencial. La luz radial sigue al cursor como en la primera portada. Las fuentes Mountains of Christmas, Playfair Display, Anton y Archivo Black se cargan localmente desde Fontsource.
+
+La apertura toma como referencia [la secuencia de Shopify en DesignSpells](https://designspells.com/spells/interactive-skateboarding-game-in-shopify-s-bfcm-2026-site) y los dos fotogramas navideños del equipo. `opening.ts` dibuja la retícula, los caracteres en arco, el porcentaje y los frentes de color. `wrapping.ts` genera el papel que se proyecta sobre los océanos. Un barrido de luz descubre las costas doradas y los océanos azules. La superficie WebGL pasa de la introducción al mapa interactivo sin copiar cada fotograma entre lienzos. Safari recibe el brillo del borde con el color ya multiplicado por su opacidad. No se descargan recursos de DesignSpells durante la ejecución.
+
+## Ilustraciones del taller
+
+Se exportaron copias WebP de las ilustraciones de ImageGen para servirlas localmente.
 
 ## frontend/public/taller.webp
 
@@ -14,7 +22,7 @@ Use case: illustration-story, Christmas logistics interface. Make an asset sheet
 
 Use case: illustration-story. Create one stunning, original and highly polished cinematic 16:9 widescreen illustration for the opening sequence of a magical Christmas web application. The uploaded banner is the artistic reference only. Reimagine that same North Pole toy workshop as a bigger, closer and more immersive, spectacular movie establishing shot from a snow-covered hill, gentle wide-angle view, storybook gouache meets richly lit high-end stylized cinematic fantasy concept art, ink texture, turquoise and teal shadows. STRONG ASYMMETRICAL COMPOSITION FOR AN OVERLAID TITLE: the entire LEFT 45 percent is quiet, dark deep teal blue night sky with a few tiny stars, subtle dark layered distant pines and low snowy hills at the very bottom, clean uninterrupted dark negative space for the title below center left. ALL major subjects on the RIGHT half. Charming large red wooden Christmas workshop village RIGHT OF CENTER at x=74%, several elaborate chalet roofs and warmly illuminated amber windows, clock tower, gold garland festoons, candy-cane post lanterns, intricate stone chimney, heavy snow and a cozy glowing red door with green wreath and bow. A magnificent decorated fir Christmas tree with golden star stands to the left of the building at x=57%, many ribbons and glowing tiny amber lights. A curved path with sled tracks and golden reflected lights leads into the scene from lower center to the door. The top half is mostly dark teal starry sky. A luminous large pearl ivory full moon high at x=69% y=19%, a gentle wisp of turquoise northern lights at the horizon, snowy pines at edges, distant snowy mountain peaks. A little cluster of gorgeous red, gold and dark green Christmas gift boxes with luxurious big ribbons under snow-dusted evergreen branches framing the bottom RIGHT corner. A few overhanging evergreen branches with glowing warm string lights and baubles in upper corners only. Cozy, vivid and magical, prestige animated holiday film key art, highly detailed, sharp, no typography, absolutely NO letters NO words NO text NO watermark, no people, no sleigh or reindeer, no characters, keep moon completely clear. No UI. No foreground airborne snow particles (those will be added in animation).
 
-La secuencia entrada.mp4 se animó en Canvas con nieve, estelas, luces y un trineo vectorial. El audio se sintetiza localmente con Web Audio cuando el visitante lo activa.
+La antigua secuencia entrada.mp4 se animó en Canvas con nieve, estelas, luces y un trineo vectorial. El audio se sintetiza localmente con Web Audio cuando el visitante lo activa.
 
 ## Interior del taller
 
@@ -44,7 +52,7 @@ La ventisca se dibuja en tiempo real en `frontend/src/SnowPassage.tsx`. Combina 
 
 ## Identidad de la Facultad de Ingeniería
 
-El archivo `frontend/public/facultad-ucsg.webp` es una conversión sin pérdida del [emblema blanco del portal del reto](https://retosbgaws.beatlech.com/reto/facultad-ucsg.png). Conserva sus proporciones y transparencia en la portada y en el taller. El destello dorado se dibuja aparte en `frontend/public/destello.svg`.
+El archivo `frontend/public/facultad-ucsg.webp` es una conversión sin pérdida del [emblema blanco del portal del reto](https://retosbgaws.beatlech.com/reto/facultad-ucsg.png). Conserva sus proporciones y transparencia en el taller. El destello dorado se dibuja aparte en `frontend/public/destello.svg`.
 
 ## Rutas de Santa
 

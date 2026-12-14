@@ -81,10 +81,13 @@ function animate(canvas: HTMLCanvasElement, covered?: () => void, done?: () => v
   }
   const g = context
   const travel = !!covered
-  const dpr = Math.min(1.5, devicePixelRatio)
+  // Reservar los píxeles de Retina para el texto y la esfera. La niebla
+  // y los copos ya llevan desenfoque de movimiento.
+  const dpr = Math.min(1.35, devicePixelRatio, 1536 / Math.max(1, canvas.clientWidth))
   let w = 0,
     h = 0
   function fit() {
+    if (w === canvas.clientWidth && h === canvas.clientHeight) return
     w = canvas.clientWidth
     h = canvas.clientHeight
     canvas.width = w * dpr
@@ -97,7 +100,7 @@ function animate(canvas: HTMLCanvasElement, covered?: () => void, done?: () => v
   if (travel) prepareSnow()
   const flakes = [snowSprite(false), snowSprite(true)]
   const count = travel
-    ? Math.max(950, Math.min(3200, Math.round((w * h) / 360)))
+    ? Math.max(740, Math.min(1750, Math.round((w * h) / 540)))
     : Math.min(260, Math.round(w * 0.24))
   const snow = Array.from({ length: count }, (_, i) => {
     const z = (i / count) ** 2
@@ -171,7 +174,7 @@ function animate(canvas: HTMLCanvasElement, covered?: () => void, done?: () => v
       const px = (((x + (drift * distance * speed) / spanX) % 1) - 0.5) * spanX
       const py = (((y + t * (0.037 + 0.022 * depth)) % 1) - 0.5) * spanY + Math.sin(wave) * 29
       const near = depth > 0.91
-      const diameter = r * scale * (near ? 2.65 : 1)
+      const diameter = r * scale * (near ? 2.65 : travel ? 1.21 : 1)
       const length =
         (diameter + scale * (1.7 + depth * 24) * stretch * speed) * (0.84 + 0.23 * Math.sin(phase))
       g.globalAlpha = intensity * (0.44 + 0.45 * Math.sin(wave * 0.43) ** 2) * (near ? 0.62 : 1)

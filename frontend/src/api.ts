@@ -16,8 +16,9 @@ export async function login(username: string, password: string) {
     }),
   })
   const token = (await res.json()).AuthenticationResult?.AccessToken
-  if (!token) throw Error('Verifica tu usuario y contraseña.')
+  if (!res.ok || typeof token !== 'string' || !token.trim()) throw Error('Verifica tu usuario y contraseña.')
   sessionStorage.setItem('session', token)
+  sessionStorage.setItem('elfAlias', username)
 }
 async function request(a?: Action) {
   const r = await fetch(base + '/api/' + (a ? 'action' : 'board'), {
@@ -30,6 +31,7 @@ async function request(a?: Action) {
   })
   if (cloud && r.status === 401) {
     sessionStorage.removeItem('session')
+    sessionStorage.removeItem('elfAlias')
     location.reload()
   }
   const result = await r.json()
