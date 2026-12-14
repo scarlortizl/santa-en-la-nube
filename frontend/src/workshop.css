@@ -4,32 +4,6 @@
   width: 139px;
   height: auto;
 }
-.welcome .faculty {
-  position: absolute;
-  width: 160px;
-  left: 4%;
-  bottom: 3.6%;
-  filter: drop-shadow(0 2px 6px #00171e8a);
-  animation: fade 1s;
-}
-.welcome.still .aura {
-  display: none;
-}
-@media (max-aspect-ratio: 1/1), (max-height: 500px) and (orientation: landscape) {
-  .welcome .faculty {
-    top: 18px;
-    left: 18px;
-    bottom: auto;
-    width: 133px;
-  }
-}
-@media (max-height: 410px) and (orientation: landscape) {
-  .welcome .faculty {
-    top: auto;
-    bottom: 12px;
-    width: 102px;
-  }
-}
 .identity {
   display: flex;
   align-items: center;
@@ -1317,4 +1291,10 @@ footer span:last-child {
     width: 14px;
     height: 14px;
   }
+}
+.profileName {
+  max-width: 132px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }

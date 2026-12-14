@@ -46,7 +46,7 @@ import {
   num,
   flags,
 } from './ui'
-import { getBoard, act, cloud, login } from './api'
+import { getBoard, act, cloud } from './api'
 import { Details, GiftForm, Guardian, Reports, Simulator, download, type Run } from './panels'
 import './style.css'
 import './workshop.css'
@@ -54,50 +54,13 @@ const loadAtlas = () => import('./atlas/Atlas')
 const Atlas = lazy(loadAtlas)
 function prepareAtlas() {
   void loadAtlas()
-    .then((module) => module.preparePlanet())
+    .then((module) => module.prepareAtlasAssets())
     .catch(() => {})
 }
 const nav = ['Resumen', 'Solicitudes', 'Guardian', 'Reportes']
 const icons = [LayoutGrid, Gift, ShieldCheck, ChartNoAxesCombined]
 type Popup = { type: 'details' | 'edit'; t: Ticket } | { type: 'new' | 'simulate' } | null
 const days = Math.max(0, Math.ceil((Date.parse('2026-12-25T00:00:00-05:00') - Date.now()) / 86400000))
-function SignIn() {
-  const [error, set] = useState('')
-  return (
-    <main className="login">
-      <SoundControls />
-      <form
-        className="paper stack"
-        onSubmit={async (e) => {
-          e.preventDefault()
-          const data = new FormData(e.currentTarget)
-          try {
-            await login(String(data.get('username')), String(data.get('password')))
-            location.reload()
-          } catch {
-            set('Verifica tus credenciales y conexión.')
-          }
-        }}
-      >
-        <div className="identity">
-          <Brand />
-          <Faculty />
-        </div>
-        <h2>Acceso al taller</h2>
-        <label>
-          Usuario
-          <input autoComplete="username" name="username" required />
-        </label>
-        <label>
-          Contraseña
-          <input type="password" name="password" autoComplete="current-password" required />
-        </label>
-        {error && <p role="alert">{error}</p>}
-        <button className="btn primary">Iniciar sesión</button>
-      </form>
-    </main>
-  )
-}
 function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; replay: () => void }) {
   const play = useSound()
   const [gust, blow] = useState(0)
@@ -328,7 +291,8 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
               >
                 <Santa />
                 <span className="profileName">
-                  Santa Claus<small>{board.source}</small>
+                  {sessionStorage.getItem('elfAlias') || (cloud ? 'Ayudante' : 'Santa Claus')}
+                  <small>{board.source}</small>
                 </span>
                 <ChevronDown size={15} />
               </button>
@@ -336,7 +300,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                 <>
                   <button className="dismiss" aria-label="Cerrar menú" onClick={() => toggle(false)} />
                   <div className="paper menu">
-                    <b>{board.actor}</b>
+                    <b>{(cloud && sessionStorage.getItem('elfAlias')) || board.actor}</b>
                     <span>{board.source}</span>
                     <button onClick={replay}>Ver presentación</button>
                     <button onClick={flip}>{motionOn ? 'Pausar' : 'Activar'} animaciones</button>
@@ -704,7 +668,9 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
   )
 }
 function Root() {
-  const [welcome, showWelcome] = useState(() => sessionStorage.getItem('entered') !== 'yes')
+  const [welcome, showWelcome] = useState(
+    () => sessionStorage.getItem('entered') !== 'yes' || (cloud && !sessionStorage.getItem('session')),
+  )
   const [motionOn, effects] = useState(() =>
     localStorage.effects
       ? localStorage.effects === 'on'
@@ -712,6 +678,11 @@ function Root() {
   )
   const play = useSound()
   const [passing, pass] = useState(false)
+  useEffect(() => {
+    if (!welcome) return
+    const timer = window.setTimeout(prepareAtlas, 280)
+    return () => window.clearTimeout(timer)
+  }, [welcome])
   function flip() {
     localStorage.effects = motionOn ? 'off' : 'on'
     effects(!motionOn)
@@ -737,8 +708,6 @@ function Root() {
       <div inert={passing}>
         {welcome ? (
           <Welcome enter={enter} moving={motionOn} flip={flip} />
-        ) : cloud && !sessionStorage.getItem('session') ? (
-          <SignIn />
         ) : (
           <App
             motionOn={motionOn}

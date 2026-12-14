@@ -13,11 +13,31 @@ test('intro repetible, vuelo de un pedido y detalle sin cambiar su estado', asyn
   const btn = (name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' })
   await page.goto('/')
   await expect(btn('Mapa 3D')).toHaveCount(0)
-  await expect(page.locator('.polarTitle')).toContainText('Polo Norte')
+  await expect(page.getByRole('progressbar', { name: 'Cargando el mundo de Santa' })).toBeVisible()
   await btn('Omitir intro').click()
+  await page.evaluate(() => {
+    const seen: number[] = []
+    new MutationObserver(() => {
+      const bar = document.querySelector('.atlasOpening canvas')
+      if (!bar) return
+      const n = Number(bar.getAttribute('aria-valuenow'))
+      if (seen.at(-1) !== n) seen.push(n)
+      document.documentElement.dataset.percent = JSON.stringify(seen)
+    }).observe(document.body, {
+      childList: true,
+      attributes: true,
+      attributeFilter: ['aria-valuenow'],
+      subtree: true,
+    })
+  })
   await btn('Repetir intro').click()
   await expect(page.locator('.atlas')).toHaveAttribute('data-phase', 'intro')
   await expect(page.locator('.atlas')).toHaveAttribute('data-phase', 'ready', { timeout: 6500 })
+  const seen: number[] = JSON.parse((await page.locator('html').getAttribute('data-percent'))!)
+  expect(seen[0]).toBe(0)
+  expect(seen.at(-1)).toBe(100)
+  expect(seen.length).toBeGreaterThan(8)
+  expect(seen).toEqual([...seen].sort((a, b) => a - b))
   await page.getByLabel('Zona', { exact: true }).selectOption('Sudamérica')
   await expect(btn(/^España,/)).toHaveCount(0)
   await btn(/^Ecuador,/).click()
@@ -53,7 +73,7 @@ test('zoom, arrastre, teclado y selección de un territorio fuera del marcador',
   await page.goto('/#mapa')
   const globe = page.locator('.globe')
   await expect(page.locator('.atlas')).toHaveAttribute('data-phase', 'ready')
-  await expect(page.locator('.polarTitle')).toHaveCount(0)
+  await expect(page.locator('.atlasOpening')).toHaveCount(0)
   const box = (await globe.boundingBox())!
   const r = Math.min(box.width * 0.448, box.height * 0.44)
   const x = box.x + box.width / 2,

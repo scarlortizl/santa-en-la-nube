@@ -1,3 +1,4 @@
+@import '@fontsource/anton/latin-400.css';
 .atlas {
   --sheet: clamp(350px, 30vw, 425px);
   --gap: clamp(14px, 2.5vw, 52px);
@@ -7,13 +8,11 @@
   margin-inline: calc(50% - 50vw);
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 34% 48%, #10515b78 0%, #001f3342 39%, transparent 68%),
-    linear-gradient(165deg, #021726 8%, #052538 64%, #062e34);
+    radial-gradient(ellipse at 34% 48%, #2465459c 0%, #122b1d42 39%, transparent 68%),
+    linear-gradient(165deg, #061e18 8%, #0b3026 64%, #051e1b);
 }
 .polarSky,
-.aurora,
-.polarRush,
-.atlasIntro {
+.aurora {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -27,26 +26,26 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(#00232e8c, #001422d6),
+    linear-gradient(#002c208c, #021e1cdc),
     url(/noche.webp) center 58% / cover;
   opacity: 0.34;
   mask-image: linear-gradient(transparent 45%, #000);
 }
 .aurora {
   inset: -30% -15%;
-  filter: blur(24px);
+  filter: blur(12px);
   opacity: 0.83;
   transform: rotate(-18deg);
   background:
     radial-gradient(
       ellipse 61% 37% at 70% 30%,
       transparent 51%,
-      #14c79a3d 62%,
+      #15ac6445 62%,
       #63ffb810 67%,
       transparent 88%
     ),
-    radial-gradient(ellipse 62% 28% at 25% 74%, transparent 57%, #0bbbdc29 72%, transparent 90%),
-    radial-gradient(ellipse 39% 31% at 24% 13%, transparent 60%, #35d9c234 78%, transparent 100%);
+    radial-gradient(ellipse 62% 28% at 25% 74%, transparent 57%, #a9d17126 72%, transparent 90%),
+    radial-gradient(ellipse 39% 31% at 24% 13%, transparent 60%, #e0bd6134 78%, transparent 100%);
   animation: polarShift 14s ease-in-out infinite alternate;
 }
 @keyframes polarShift {
@@ -54,20 +53,8 @@
     transform: translate(6%, 4%) rotate(-9deg) scale(1.15);
   }
 }
-.polarSky > i {
-  background: #d3ffff;
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  box-shadow: 0 0 7px #87ffff;
+.polarSky g {
   animation: polarGlint 4s infinite alternate;
-}
-.polarSky > i:nth-of-type(11n) {
-  width: 10px;
-  height: 10px;
-  clip-path: polygon(50% 0%, 60% 39%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 39%);
-  background: #ffda8b;
 }
 @keyframes polarGlint {
   0%,
@@ -106,8 +93,7 @@
   padding-bottom: 10px;
 }
 .atlasTitle > div,
-.sheetTag,
-.polarTitle > span {
+.sheetTag {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -118,7 +104,9 @@
   font-size: 11px;
 }
 .atlasTitle h1 {
-  font: 640 clamp(40px, min(5vw, 7.5svh), 74px)/1.13 var(--serif);
+  font:
+    700 clamp(42px, min(5.4vw, 7.65svh), 75px)/1.13 'Mountains of Christmas',
+    var(--serif);
   letter-spacing: -0.052em;
   margin-top: 7px;
   text-shadow: 0 3px 22px #001c26;
@@ -126,11 +114,12 @@
 .atlasTitle i {
   position: relative;
   color: var(--gold);
+  font-family: 'Playfair Display', var(--serif);
+  font-size: 0.91em;
   font-weight: 575;
   font-synthesis: style;
 }
-.atlasTitle .flourish,
-.polarTitle .flourish {
+.atlasTitle .flourish {
   position: absolute;
   left: 0;
   bottom: -0.13em;
@@ -144,7 +133,8 @@
   position: relative;
 }
 .globe,
-.globe canvas {
+.planetSurface,
+.planetSurface canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -165,7 +155,7 @@
   outline: 1px solid #ffdb8588;
   mask: none;
 }
-.globe canvas {
+.planetSurface {
   pointer-events: none;
 }
 .globeControls {
@@ -256,7 +246,7 @@
 .atlasBack {
   padding: 7px 13px;
   border-radius: 24px;
-  background-color: #132f3d9e;
+  background-color: #0c30289e;
   border: 1px solid #b6ede331;
   color: var(--gold);
   font-weight: 650;
@@ -279,10 +269,10 @@
   height: min(100%, 750px);
   min-height: 0;
   border: 1px solid transparent;
-  border-radius: 28px;
+  border-radius: 24px;
   overflow: hidden;
   background:
-    linear-gradient(155deg, #104049e8, #072d36fa 48%, #062734fb) padding-box,
+    linear-gradient(155deg, #194736ed, #0b3228fa 48%, #062821fb) padding-box,
     linear-gradient(145deg, #ffd7939c, #71d5cb3d 38%, #89d5c947 88%, #ffd8999e) border-box;
   box-shadow:
     0 24px 84px #00142073,
@@ -365,7 +355,7 @@
   width: 100%;
   height: 43px;
   appearance: none;
-  background: #032730ad;
+  background: #04241aad;
   border: 1px solid #acd4bc4d;
   border-radius: 12px;
   color: #f1f6e8;
@@ -378,7 +368,7 @@
   border-color: var(--gold);
 }
 .zoneSelect option {
-  background: #032730;
+  background: #04241a;
 }
 .atlasBack {
   font-size: 13px;
@@ -469,7 +459,7 @@
   max-width: 100%;
   margin-top: 6px;
   border-radius: 99px;
-  background: linear-gradient(90deg, #4cb4aa, #a1e6bd);
+  background: linear-gradient(90deg, #b5353b, #f57c70);
 }
 .destination:first-child .mapName i,
 .destination:is(:hover, .pointed) .mapName i {
@@ -518,124 +508,54 @@
   padding: 10px 16px;
   line-height: 1.3;
 }
-.atlasIntro {
-  display: grid;
-  place-items: center;
-  overflow: visible;
-  background: radial-gradient(ellipse closest-side, #001626ed, #05162796 58%, transparent 100%);
-  animation: polarFade 2.23s both;
+
+/* La pantalla cubre el taller hasta que la esfera alcance su posición interactiva. */
+body:has(.atlasOpening) {
+  overflow: hidden;
 }
-.polarTitle {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  text-shadow: 0 2px 22px #001b23;
-  color: var(--gold);
-  animation: polarWords 2.26s cubic-bezier(0.18, 0.68, 0.28, 0.94) both;
+.atlasOpening {
+  position: fixed;
+  inset: 0;
+  z-index: 78;
+  isolation: isolate;
 }
-.polarTitle span {
-  margin: 14px 0;
-}
-.polarTitle strong {
-  font: 620 clamp(43px, 7vw, 112px)/1.05 var(--serif);
-  color: var(--cream);
-  letter-spacing: -0.06em;
-}
-.polarTitle .flourish {
-  position: relative;
-  width: 64%;
-}
-.polarRush i {
+.atlasOpening > canvas {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 1.5px;
-  height: 5vmin;
-  border-radius: 100%;
-  background: linear-gradient(#fffc, transparent);
-  animation: starRush var(--speed) var(--delay) linear infinite;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-.opening .orbitBox {
-  animation: revealEarth 3.4s cubic-bezier(0.26, 0.7, 0.16, 1) both;
+.atlasOpening > canvas[aria-valuenow='0'] {
+  background: #0b1d15;
+}
+.atlasOpening .planetSurface {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.atlasOpening .skipAtlas {
+  z-index: 3;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  right: 20px;
+  font-size: 12px;
+  padding: 9px 16px;
+  color: #fff7db;
+  background: #102d23d9;
+  border: 1px solid #ebdbaa52;
+  box-shadow: none;
+  outline: none;
+}
+.atlasOpening .skipAtlas:focus-visible {
+  border-color: #fff9db;
+}
+.opening .globe {
+  pointer-events: none;
+  opacity: 0;
 }
 .opening :is(.atlasTitle, .skyCaption, .globeControls, .destinations) {
-  animation: revealSheet 1.18s 2.07s cubic-bezier(0.17, 0.74, 0.12, 1) both;
+  pointer-events: none;
+  opacity: 0;
 }
-.opening[data-phase='loading'] :is(.atlasTitle, .skyCaption, .globeControls, .destinations) {
-  visibility: hidden;
-  animation: none;
-}
-.opening[data-phase='loading'] .orbitBox {
-  animation: none;
-  transform: translateX(calc((var(--sheet) + var(--gap)) / 2));
-}
-@keyframes starRush {
-  from {
-    transform: rotate(var(--a)) translateY(9vmin) scaleY(0.05);
-    opacity: 0;
-  }
-  40% {
-    opacity: 0.98;
-  }
-  to {
-    transform: rotate(var(--a)) translateY(72vmin) scaleY(2.1);
-    opacity: 0;
-  }
-}
-@keyframes polarWords {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
-    filter: blur(10px);
-  }
-  27% {
-    opacity: 1;
-    transform: scale(0.78);
-    filter: blur(0);
-  }
-  75% {
-    transform: scale(0.84);
-    filter: blur(0);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1.15);
-    filter: blur(5px);
-    opacity: 0;
-  }
-}
-@keyframes polarFade {
-  0%,
-  75% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes revealEarth {
-  0%,
-  42% {
-    transform: translateX(calc((var(--sheet) + var(--gap)) / 2)) scale(1.67);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes revealSheet {
-  0% {
-    opacity: 0;
-    transform: translateY(30px);
-    visibility: hidden;
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-    visibility: visible;
-  }
-}
-
 @media (max-width: 1310px) {
   .atlasGrid {
     height: clamp(630px, calc(100svh - 75px), 975px);
@@ -763,18 +683,6 @@
   .mapOrder {
     gap: 10px;
   }
-  .polarTitle span {
-    font-size: 9px;
-  }
-  .opening .orbitBox {
-    animation-name: mobileReveal;
-  }
-  @keyframes mobileReveal {
-    0%,
-    53% {
-      transform: scale(1.28);
-    }
-  }
 }
 @media (max-width: 356px) {
   .skyCaption {
@@ -812,16 +720,6 @@
 }
 .globe.mapZoom:after {
   opacity: 1;
-}
-.opening .globe.mapZoom {
-  box-shadow: none;
-  mask-image: radial-gradient(ellipse 59% 56%, black 55%, transparent);
-}
-.opening .globe.mapZoom:after {
-  opacity: 0;
-}
-.polarTitle .flourish path {
-  animation: draw 0.9s 0.44s both;
 }
 @media (min-width: 826px) {
   .skyStage:has(.mapZoom) .globeControls {
@@ -900,13 +798,13 @@
   padding: 8px 15px;
   color: #ffe5b0;
   font-size: 13px;
-  background: #ffdc8412;
+  background: linear-gradient(#bf333b, #931927);
   border-radius: 24px;
   border: 1px solid #efc17761;
   font-weight: 680;
 }
 .openWorkshop:hover {
-  background: #ffca792a;
+  background: #be2938;
 }
 #taller {
   scroll-margin-top: 14px;
@@ -950,4 +848,63 @@
 }
 .atlas {
   overflow-anchor: none;
+}
+
+.destinations::before {
+  content: '';
+  height: 4px;
+  position: absolute;
+  inset: 0 0 auto;
+  background: repeating-linear-gradient(
+    115deg,
+    #b21e30 0 11px,
+    #ffedc2 11px 19px,
+    #e8b95d 19px 22px,
+    #ffedc2 22px 26px
+  );
+}
+.atlasTitle h1 {
+  letter-spacing: -0.025em;
+}
+.atlasTitle i {
+  letter-spacing: -0.055em;
+}
+.atlasTitle > div::before,
+.atlasTitle > div::after {
+  content: '';
+  width: clamp(24px, 3.5vw, 68px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffd684);
+}
+.atlasTitle > div::after {
+  transform: scaleX(-1);
+}
+
+/* Las luces del horizonte empiezan a moverse cuando asoma el mapa. */
+.opening .polarSky :is(.aurora, g) {
+  animation-play-state: paused;
+}
+
+.opening:has(.globe[data-arriving]) :is(.atlasTitle, .skyCaption, .globeControls, .destinations) {
+  animation: welcomeMap 0.66s cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+.opening:has(.globe[data-arriving]) .destinations {
+  --offset: 42px, 0;
+  animation-delay: 0.12s;
+}
+.opening:has(.globe[data-arriving]) .atlasTitle {
+  --offset: 0, -18px;
+}
+.opening:has(.globe[data-arriving]) :is(.skyCaption, .globeControls) {
+  animation-delay: 0.28s;
+}
+@keyframes welcomeMap {
+  from {
+    transform: translate(var(--offset, 0, 18px));
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }

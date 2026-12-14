@@ -12,7 +12,7 @@ Somos el equipo E01, Quien es JSON, de la Facultad de Ingeniería de la UCSG. Ho
 
 **En pantalla**
 
-Pulsa Entrar al taller después de la pregunta. Deja que la ventisca dé paso al globo y espera a que aparezcan los países.
+Pulsa Descubre tu acceso para girar la credencial. En local, deja los campos vacíos y pulsa Entrar al taller. Deja que la animación llegue al 100 % y aparezcan los países.
 
 *Ensayo sugerido para tres voces. Una sola persona también puede leer los seis bloques. Los tiempos incluyen las acciones.*
 

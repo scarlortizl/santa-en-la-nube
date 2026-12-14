@@ -41,6 +41,47 @@ function bloom(ctx: Ctx, x: number, y: number, r: number) {
   ctx.fillRect(x - r, y - r, 2 * r, 2 * r)
 }
 
+// Dos arcos de una órbita inclinada pasan por detrás del planeta.
+// La parte visible se recorta en el limbo para mantener libres las etiquetas.
+function orbit(ctx: Ctx, { w, h, r }: Size, time: number, opacity: number) {
+  const a = Math.min(w * 0.46, r * 1.48)
+  if (a < r * 1.15 || opacity <= 0) return
+  const b = r * 0.31
+  const cut = Math.acos(Math.sqrt((r * r - b * b) / (a * a - b * b)))
+  ctx.save()
+  ctx.translate(w / 2, h / 2)
+  ctx.rotate(-0.36)
+  const gleam = ctx.createLinearGradient(-a, 0, a, 0)
+  gleam.addColorStop(0, '#ffe694c9')
+  gleam.addColorStop(0.18, '#ffd08819')
+  gleam.addColorStop(0.82, '#ffdb831c')
+  gleam.addColorStop(1, '#ffe894e0')
+  for (let i = 0; i < 2; i++) {
+    ctx.rotate(Math.PI)
+    ctx.globalAlpha = opacity * 0.8
+    ctx.lineWidth = 1
+    ctx.strokeStyle = gleam
+    ctx.beginPath()
+    ctx.ellipse(0, 0, a, b, 0, -cut, cut)
+    ctx.stroke()
+    for (let j = 0; j < 15; j++) {
+      const t = ((time * 0.065 + j / 15 + i * 0.41) % 1) * 2 - 1
+      const x = (a + 10) * Math.cos(t * cut),
+        y = (b + 6) * Math.sin(t * cut)
+      ctx.globalAlpha = opacity * (1 - t * t) * 0.8
+      if (j % 5 === 0) star(ctx, x, y, 3, '#ffe2a1')
+      else dot(ctx, x, y, 1, '#ffdb90')
+    }
+    const t = ((time * 0.125 + i * 0.53) % 1) * 2 - 1
+    const x = a * Math.cos(t * cut),
+      y = b * Math.sin(t * cut)
+    ctx.globalAlpha = opacity * (1 - t * t)
+    bloom(ctx, x, y, 17)
+    star(ctx, x, y, 7, '#fff6cc')
+  }
+  ctx.restore()
+}
+
 // Las caras del paquete giran alrededor del lazo al avanzar por el arco.
 function parcel(ctx: Ctx, x: number, y: number, r: number, phase: number) {
   ctx.save()
@@ -126,7 +167,7 @@ function labels(ctx: Ctx, size: Size, pins: Pin[], pole: XY | null, layer: Layer
       if (x < 3 || x + width > w - 3 || y < 3 || y + height > h - 3 || occupied.some((b) => overlaps(box, b)))
         continue
       occupied.push(box)
-      ctx.strokeStyle = active ? '#ffe3a3' : '#ace6df93'
+      ctx.strokeStyle = active ? '#ffe3a3' : '#ffe1a794'
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.moveTo(p.x, p.y)
@@ -134,7 +175,7 @@ function labels(ctx: Ctx, size: Size, pins: Pin[], pole: XY | null, layer: Layer
       ctx.stroke()
       ctx.beginPath()
       ctx.roundRect(x, y, width, height, height / 2)
-      ctx.fillStyle = active ? '#ffdf93' : '#041e2be8'
+      ctx.fillStyle = active ? '#ffdf93' : '#06251dee'
       ctx.fill()
       ctx.stroke()
       ctx.fillStyle = active ? '#2e2318' : '#fff8e4'
@@ -210,6 +251,8 @@ export function drawSky(ctx: Ctx, v: View, size: Size, layer: Layers) {
   const pole = screen({ lat: 90, lon: 0 })
   ctx.save()
   ctx.lineCap = 'round'
+  const appear = ease((intro - 0.37) / 0.47)
+  if (!local && flight === null) orbit(ctx, size, time, appear * (1 - ease((v.zoom - 1) / 0.18)))
   if (layer.boundary) {
     ctx.globalAlpha = ease((v.zoom - 1.4) * 1.6)
     ctx.lineJoin = 'round'
@@ -222,7 +265,7 @@ export function drawSky(ctx: Ctx, v: View, size: Size, layer: Layers) {
     ctx.globalAlpha = 1
   }
   const gifts: (() => void)[] = []
-  const end = flight === null ? ease((intro - 0.28) / 0.64) : ease((flight - 0.19) / 0.65)
+  const end = flight === null ? ease((intro - 0.02) / 0.84) : ease((flight - 0.19) / 0.65)
   for (const [i, s] of stops.entries()) {
     const point = s.point
     if (!point) continue
@@ -233,7 +276,7 @@ export function drawSky(ctx: Ctx, v: View, size: Size, layer: Layers) {
       const p = route(point, t, local ? 16 : 27 * Math.sin(1.48 * s.id!))
       return screen(p, p.height)
     }
-    const opacity = hovered && !selected ? 0.18 : selected ? 1 : local ? 0.46 : 0.64
+    const opacity = (hovered && !selected ? 0.18 : selected ? 1 : local ? 0.46 : 0.77) * ease(intro / 0.22)
     ctx.globalAlpha = opacity
     ctx.beginPath()
     let previous = false
@@ -248,14 +291,15 @@ export function drawSky(ctx: Ctx, v: View, size: Size, layer: Layers) {
     ctx.lineWidth = selected ? 5 : 3
     ctx.stroke()
     ctx.lineWidth = selected ? 1.9 : 1.1
-    ctx.strokeStyle = selected ? '#fff3be' : '#ffce70'
+    ctx.strokeStyle = selected ? '#fff3be' : i % 2 ? '#fff2cc' : '#ffc55b'
     ctx.stroke()
     if ((flight !== null && flight > 0.84) || (local && stops.length === 1 && v.zoom > 5 && flight === null))
       continue
-    const t = flight !== null || end < 1 ? end : (time / (5.2 + (i % 4)) + i * 0.37 + 0.07) % 1
+    const cruise = (time / (5.2 + (i % 4)) + i * 0.37 + 0.07) % 1
+    const t = flight !== null ? end : cruise * end
     const a = from(t)
     if (!a.visible || a.x < -30 || a.y < -30 || a.x > w + 30 || a.y > h + 30) continue
-    const big = selected || (!hovered && i % 4 === 0 && end === 1)
+    const big = selected || (!hovered && i % 4 === 0 && intro > 0.38)
     for (let j = 1; j < 13; j++) {
       const f = t - (j * 0.004) / v.zoom ** 0.65
       if (f < 0) break
@@ -265,7 +309,7 @@ export function drawSky(ctx: Ctx, v: View, size: Size, layer: Layers) {
       dot(ctx, q.x, q.y, (1 - j / 15) * (big ? 3 : 1.8), '#fff4a6')
     }
     gifts.push(() => {
-      ctx.globalAlpha = hovered && !selected ? 0.25 : 1
+      ctx.globalAlpha = (hovered && !selected ? 0.25 : 1) * ease((intro - 0.1) / 0.35)
       if (big) parcel(ctx, a.x, a.y, flight !== null ? 19 : w < 500 ? 7 : 10, time * 2.2 + i)
       else {
         bloom(ctx, a.x, a.y, 10)
@@ -296,8 +340,13 @@ export function drawSky(ctx: Ctx, v: View, size: Size, layer: Layers) {
     }
   }
   if (pole.visible) {
-    ctx.globalAlpha = 1
-    bloom(ctx, pole.x, pole.y, 34)
+    ctx.globalAlpha = ease(intro / 0.27)
+    bloom(ctx, pole.x, pole.y, 36)
+    ctx.save()
+    ctx.translate(pole.x, pole.y)
+    ctx.rotate(Math.PI / 4)
+    star(ctx, 0, 0, 10, '#ffad36')
+    ctx.restore()
     star(ctx, pole.x, pole.y, 15 + 2 * Math.cos(time * 3), '#ffdc7d')
     star(ctx, pole.x, pole.y, 9, '#fff')
   }
