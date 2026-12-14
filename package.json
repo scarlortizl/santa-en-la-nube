@@ -1,0 +1,46 @@
+{
+  "name": "santa-en-la-nube",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite --import tsx backend/local.ts",
+    "dev": "vite --config frontend/vite.config.ts",
+    "build": "tsc --noEmit && vite build --config frontend/vite.config.ts && npm run bundle",
+    "bundle": "esbuild backend/lambda.ts --bundle --target=node22 --platform=node --outfile=.artifacts/function/index.js",
+    "test": "node --experimental-sqlite --import tsx --test tests/*.test.ts",
+    "test:ui": "playwright test",
+    "seed": "tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1189.0",
+    "@aws-sdk/lib-dynamodb": "^3.1189.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "csv-parse": "^7.0.3",
+    "lucide-react": "^1.91.0",
+    "maplibre-gl": "^5.24.2",
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.180.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vite": "^7.3.8"
+  }
+}

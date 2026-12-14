@@ -1,0 +1,535 @@
+.cityPortal,
+.streets,
+.dropMarkers,
+.filmStage,
+.cityMiss {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.cityPortal {
+  background: #092b38;
+  border-radius: 26px;
+  border: 1px solid #9dddd265;
+  box-shadow: 0 14px 40px #00192757;
+  isolation: isolate;
+  touch-action: none;
+}
+.cityPortal[data-visible='false'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.cityPortal[data-visible='true'] {
+  animation: streetReveal 0.95s cubic-bezier(0.18, 0.95, 0.2, 1) both;
+}
+@keyframes streetReveal {
+  0% {
+    opacity: 0;
+    clip-path: circle(12%);
+    filter: brightness(3);
+  }
+  100% {
+    clip-path: circle(78%);
+    opacity: 1;
+  }
+}
+.wideCity {
+  inset: 0;
+  position: fixed;
+  border-radius: 0;
+  border: 0;
+  z-index: 12;
+}
+.atlas:has(.wideCity) {
+  z-index: 10;
+  overflow: visible;
+}
+.skyStage:has(.wideCity) .skyCaption,
+.skyStage:has(.wideCity) .atlasTitle {
+  visibility: hidden;
+}
+.streets {
+  height: 100%;
+  width: 100%;
+}
+.cityMiss {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+  background: radial-gradient(#154656, #031e30);
+}
+.cityBar,
+.cityNav,
+.dropInfo,
+.cityCredit,
+.filmExit {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cityBar {
+  inset: 15px 15px auto;
+}
+.cityBar button,
+.cityNav,
+.dropInfo,
+.filmExit,
+.filmLabel {
+  background: #03212fef;
+  box-shadow: 0 4px 22px #001d2a5c;
+  border: 1px solid #b9e4d154;
+  backdrop-filter: blur(14px);
+}
+.cityBar button,
+.cityNav button,
+.dropInfo button,
+.filmExit {
+  font-size: 13px;
+  border-radius: 22px;
+  min-height: 38px;
+  font-weight: 650;
+  padding: 0 14px;
+  color: var(--cream);
+  gap: 6px;
+}
+.cityBar button:first-child {
+  color: var(--gold);
+  max-width: 46%;
+  line-height: 1.07;
+}
+.cityBar button:last-child {
+  margin-left: auto;
+  width: 38px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.cityNav {
+  right: 15px;
+  top: 50%;
+  transform: translateY(-56%);
+  display: grid;
+  border-radius: 25px;
+  gap: 1px;
+  padding: 3px;
+}
+.cityNav button {
+  width: 37px;
+  padding: 0;
+  min-height: 37px;
+}
+.cityNav button svg {
+  width: 18px;
+}
+.cityNav button:last-child {
+  color: var(--gold);
+}
+.cityNav button:hover,
+.cityBar button:hover,
+.filmExit:hover {
+  background: #0f515a;
+}
+.dropInfo {
+  bottom: 31px;
+  left: 16px;
+  border-radius: 19px;
+  padding: 12px 15px;
+  gap: 20px;
+  line-height: 1.2;
+  max-width: calc(100% - 32px);
+  pointer-events: auto;
+}
+.dropInfo > div {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+}
+.dropInfo small,
+.filmLabel small {
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold);
+}
+.dropInfo strong {
+  font: 620 20px/1.08 var(--serif);
+  color: var(--cream);
+  letter-spacing: -0.03em;
+}
+.dropInfo span {
+  font-size: 12px;
+  color: #c9e3da;
+}
+.dropInfo button {
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: linear-gradient(#ef4750, #c91733);
+  border: 1px solid #ffbd9a;
+}
+.dropInfo button:hover {
+  filter: brightness(1.13);
+}
+.cityCredit {
+  background: #031928db;
+  bottom: 0;
+  right: 0;
+  gap: 4px;
+  padding: 4px 15px;
+  border-top-left-radius: 10px;
+  color: #eef9ff;
+  font-size: 10px;
+}
+.cityCredit a {
+  color: inherit;
+  text-decoration: none;
+}
+.cityCredit a:hover {
+  text-decoration: underline;
+}
+.dropMarkers,
+.overCity {
+  pointer-events: none;
+}
+.dropMarkers button {
+  pointer-events: auto;
+  position: absolute;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0px 3px 5px #021824cc);
+}
+.dropMarkers span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #103c4a;
+  border: 2px solid #ffdfa0;
+  color: #fff2cb;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.dropMarkers button:hover span {
+  scale: 1.1;
+}
+.dropMarkers .chosenStop {
+  z-index: 1;
+  padding-bottom: 10px;
+}
+.chosenStop span {
+  background: linear-gradient(160deg, #ff5349, #af0b23);
+  width: 43px;
+  height: 43px;
+  border-width: 3px;
+}
+.chosenStop:before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  border: 8px solid transparent;
+  border-top: 12px solid #ffdf8a;
+  border-bottom: none;
+}
+.chosenStop:after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  width: 76px;
+  height: 26px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  animation: landPulse 1.9s ease-out infinite;
+}
+@keyframes landPulse {
+  0% {
+    scale: 0.3;
+    opacity: 1;
+  }
+  100% {
+    scale: 1.4;
+    opacity: 0;
+  }
+}
+.overCity {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+}
+.overCity .toy {
+  width: 86px;
+  filter: drop-shadow(0 0 12px #ffdb84);
+}
+.orderPoint {
+  color: #ffdd98;
+  line-height: 1.15;
+  margin-bottom: 3px;
+}
+.mapOrder.selected {
+  background: #f9d69112;
+  border-left: 2px solid var(--gold);
+}
+@media (max-width: 680px) {
+  .cityPortal:not(.wideCity) {
+    inset: 0 3%;
+  }
+  .cityBar {
+    inset: 10px 10px auto;
+    gap: 4px;
+  }
+  .cityBar button,
+  .cityNav button,
+  .dropInfo button,
+  .filmExit {
+    font-size: 11px;
+    min-height: 32px;
+    padding: 0 9px;
+    gap: 3px;
+  }
+  .cityBar button:last-child {
+    width: 32px;
+  }
+  .cityNav {
+    right: 8px;
+    padding: 2px;
+  }
+  .cityNav button {
+    width: 29px;
+    min-height: 29px;
+  }
+  .cityNav button svg {
+    width: 16px;
+  }
+  .dropInfo {
+    bottom: 23px;
+    left: 9px;
+    gap: 8px;
+    max-width: calc(100% - 18px);
+    padding: 9px 11px;
+    border-radius: 14px;
+  }
+  .dropInfo strong {
+    font-size: 16px;
+  }
+  .dropInfo small {
+    font-size: 8.5px;
+  }
+  .dropInfo span {
+    font-size: 10px;
+  }
+  .cityCredit {
+    font-size: 8px;
+    padding: 3px 10px;
+  }
+  .overCity .toy {
+    width: 65px;
+  }
+}
+
+.filmStage {
+  isolation: isolate;
+  z-index: 3;
+  background: radial-gradient(#197375, #052338);
+  animation: irisArrival 0.84s cubic-bezier(0.25, 0.8, 0.1, 1) both;
+}
+@keyframes irisArrival {
+  from {
+    clip-path: circle(0%);
+    filter: brightness(3);
+  }
+  to {
+    clip-path: circle(75%);
+    filter: brightness(1);
+  }
+}
+.filmStage canvas,
+.storyFallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.filmStage canvas:active {
+  cursor: grabbing;
+}
+.filmStage:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 60px #00112755;
+  border-radius: inherit;
+}
+.storyFallback {
+  background: url(/interior.webp) 75% center/cover;
+}
+.filmBar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  top: 17px;
+  right: 16px;
+  z-index: 1;
+}
+.filmBar .filmExit {
+  position: relative;
+}
+.filmBar button:nth-child(2) {
+  padding: 0;
+  aspect-ratio: 1;
+}
+.filmLabel {
+  display: grid;
+  position: absolute;
+  left: 17px;
+  bottom: 17px;
+  padding: 12px 18px;
+  max-width: calc(100% - 34px);
+  border-radius: 18px;
+  gap: 3px;
+  font-size: 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.filmLabel strong {
+  font: 640 23px/1.14 var(--serif);
+  color: var(--cream);
+  letter-spacing: -0.035em;
+}
+.filmLabel i {
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  height: 3px;
+  background: #ffd280;
+  width: 100%;
+  animation: inFlight 8.75s linear both;
+}
+.santaHo {
+  position: absolute;
+  top: 13%;
+  left: 8%;
+  font: 660 italic clamp(26px, 4vw, 62px)/1 var(--serif);
+  letter-spacing: -0.04em;
+  text-shadow:
+    0 2px 0 #682515,
+    0 3px 19px #501914;
+  transform: rotate(-10deg);
+  color: #fff2b1;
+  animation: hoho 1.59s both;
+  pointer-events: none;
+}
+@keyframes hoho {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.63;
+  }
+  18%,
+  45%,
+  72% {
+    scale: 1.09;
+    opacity: 1;
+  }
+  32%,
+  57%,
+  86% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@media (max-width: 620px) {
+  .filmLabel {
+    left: 10px;
+    bottom: 9px;
+    gap: 2px;
+    font-size: 10px;
+    padding: 8px 12px;
+  }
+  .filmLabel small {
+    font-size: 8px;
+  }
+  .filmLabel strong {
+    font-size: 16px;
+  }
+  .filmBar {
+    top: 9px;
+    right: 9px;
+  }
+  .santaHo {
+    top: 15%;
+    left: 5%;
+    font-size: 22px;
+  }
+}
+
+.overCity .toy {
+  max-width: none;
+  position: relative;
+  filter: drop-shadow(0 4px 7px #190b07bd) drop-shadow(0 0 10px #ffc760b0);
+}
+.overCity i {
+  position: absolute;
+  right: 80%;
+  top: 61%;
+  width: 124px;
+  height: 2px;
+  transform-origin: right;
+  background: linear-gradient(90deg, transparent, #ffcf68);
+  box-shadow: 4px 0 14px #ffad16;
+  rotate: -6deg;
+}
+.overCity i:after {
+  content: '✦';
+  position: absolute;
+  top: -9px;
+  color: #ffe5ae;
+  animation: sleighTrail 1.2s infinite ease-out;
+}
+.overCity i:nth-child(2) {
+  rotate: -13deg;
+  width: 84px;
+}
+.overCity i:nth-child(3) {
+  rotate: 2deg;
+  width: 99px;
+}
+.overCity i:nth-child(2):after {
+  animation-delay: -0.36s;
+}
+.overCity i:nth-child(3):after {
+  animation-delay: -0.75s;
+}
+@keyframes sleighTrail {
+  from {
+    left: 100%;
+    scale: 1.1;
+  }
+  to {
+    left: -20%;
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .cityNav {
+    right: 10px;
+    top: 55%;
+  }
+  .cityNav button {
+    min-height: 28px;
+    width: 28px;
+  }
+  .dropInfo {
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+}

@@ -1,0 +1,202 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Santa en la nube - E01
+Parameters:
+  ApiRole:
+    Type: String
+    Description: ARN de rol de ejecucion para la API
+  GuardianRole:
+    Type: String
+    Description: ARN del rol del consumidor de Streams
+  ArtifactBucket:
+    Type: String
+  ArtifactKey:
+    Type: String
+  EnableSimulation:
+    Type: String
+    AllowedValues: ['true','false']
+    Default: 'false'
+Resources:
+  Operativa:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+      StreamSpecification: {StreamViewType: KEYS_ONLY}
+  Confiable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+  Incidentes:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+  Operaciones:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: index.api
+      Role: !Ref ApiRole
+      Code: {S3Bucket: !Ref ArtifactBucket, S3Key: !Ref ArtifactKey}
+      Timeout: 25
+      MemorySize: 768
+      Environment:
+        Variables:
+          LIVE_TABLE: !Ref Operativa
+          TRUSTED_TABLE: !Ref Confiable
+          LOG_TABLE: !Ref Incidentes
+          SIMULATION: !Ref EnableSimulation
+  Guardian:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: index.guardian
+      Role: !Ref GuardianRole
+      Code: {S3Bucket: !Ref ArtifactBucket, S3Key: !Ref ArtifactKey}
+      Timeout: 30
+      MemorySize: 512
+      Environment:
+        Variables:
+          LIVE_TABLE: !Ref Operativa
+          TRUSTED_TABLE: !Ref Confiable
+          LOG_TABLE: !Ref Incidentes
+  Monitor:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      StartingPosition: TRIM_HORIZON
+      EventSourceArn: !GetAtt Operativa.StreamArn
+      FunctionName: !Ref Guardian
+      BisectBatchOnFunctionError: true
+      MaximumRetryAttempts: 5
+  Pool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      AdminCreateUserConfig: {AllowAdminCreateUserOnly: true}
+  DemoGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: demostradores
+      UserPoolId: !Ref Pool
+  Client:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref Pool
+      GenerateSecret: false
+      PreventUserExistenceErrors: ENABLED
+      ExplicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+  Assets:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  OAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub 'polo-${Assets}'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+  Web:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        Origins:
+          - Id: app
+            DomainName: !GetAtt Assets.RegionalDomainName
+            OriginAccessControlId: !GetAtt OAC.Id
+            S3OriginConfig: {OriginAccessIdentity: ''}
+        DefaultCacheBehavior:
+          TargetOriginId: app
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          ForwardedValues: {QueryString: false}
+          MinTTL: 0
+          DefaultTTL: 300
+  Access:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Assets
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: cloudfront.amazonaws.com}
+            Action: s3:GetObject
+            Resource: !Sub '${Assets.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Web}'
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${AWS::StackName}-api'
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: [!Sub 'https://${Web.DomainName}']
+        AllowMethods: [GET, POST]
+        AllowHeaders: [Content-Type, Authorization]
+  Auth:
+    Type: AWS::ApiGatewayV2::Authorizer
+    Properties:
+      ApiId: !Ref Api
+      AuthorizerType: JWT
+      IdentitySource: ['$request.header.Authorization']
+      Name: taller-jwt
+      JwtConfiguration:
+        Audience: [!Ref Client]
+        Issuer: !Sub 'https://cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${Pool}'
+  Backend:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Operaciones.Arn
+      PayloadFormatVersion: '2.0'
+  Get:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: GET /api/board
+      Target: !Sub 'integrations/${Backend}'
+      AuthorizationType: JWT
+      AuthorizerId: !Ref Auth
+  Post:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /api/action
+      Target: !Sub 'integrations/${Backend}'
+      AuthorizationType: JWT
+      AuthorizerId: !Ref Auth
+  Live:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      StageName: $default
+      AutoDeploy: true
+      ApiId: !Ref Api
+  Call:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      FunctionName: !Ref Operaciones
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/*/api/*'
+Outputs:
+  Site: {Value: !Sub 'https://${Web.DomainName}'}
+  SiteBucket: {Value: !Ref Assets}
+  Endpoint: {Value: !GetAtt Api.ApiEndpoint}
+  PoolId: {Value: !Ref Pool}
+  ClientId: {Value: !Ref Client}
+  LiveTable: {Value: !Ref Operativa}
+  TrustedTable: {Value: !Ref Confiable}

@@ -214,3 +214,13 @@ Thumbs.db
 # ===========================
 *.log
 *.tmp
+
+# Estado y datos privados del laboratorio
+.local/
+.artifacts/
+*.csv
+playwright-report/
+test-results/
+scripts/atlas/*.tif
+scripts/atlas/*.zip
+scripts/atlas/*.png

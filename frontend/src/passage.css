@@ -1,0 +1,33 @@
+.snowPassage,
+.roomGust {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 90;
+}
+body:has(.snowPassage) {
+  overflow: hidden;
+}
+.roomGust {
+  pointer-events: none;
+  height: min(54svh, 470px);
+  z-index: 4;
+  mask-image: linear-gradient(black 24%, transparent);
+}
+.still .roomGust {
+  display: none;
+}
+.animated nav button[aria-current] .underline:after {
+  animation: sparkSelect 0.58s ease-out;
+}
+@keyframes sparkSelect {
+  from {
+    scale: 0.4;
+    box-shadow: 0 0 3px #ffdc8d;
+  }
+  50% {
+    scale: 1.45;
+    box-shadow: 0 0 20px 4px #ffdb93;
+  }
+}

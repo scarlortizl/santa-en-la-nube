@@ -1,0 +1,1140 @@
+{
+  "Arequipa": [
+    {
+      "name": "Parque Duhamel",
+      "lon": -71.5343,
+      "lat": -16.40137
+    },
+    {
+      "name": "San Francisco",
+      "lon": -71.53526,
+      "lat": -16.395
+    },
+    {
+      "name": "Plaza Romaña",
+      "lon": -71.5355,
+      "lat": -16.40573
+    },
+    {
+      "name": "Óvalo Vallecito",
+      "lon": -71.5427,
+      "lat": -16.40448
+    }
+  ],
+  "Barcelona": [
+    {
+      "name": "Jardins de la Torre de les Aigües",
+      "lon": 2.16968,
+      "lat": 41.39339
+    },
+    {
+      "name": "Plaça Goya",
+      "lon": 2.16358,
+      "lat": 41.38385
+    },
+    {
+      "name": "Ágora de Juan Andrés Benítez",
+      "lon": 2.16776,
+      "lat": 41.37832
+    },
+    {
+      "name": "Plaça del Doctor Letamendi",
+      "lon": 2.16095,
+      "lat": 41.38887
+    },
+    {
+      "name": "Plaça de Carme Simó",
+      "lon": 2.17939,
+      "lat": 41.38287
+    }
+  ],
+  "Barquisimeto": [
+    {
+      "name": "Redoma del Obelisco",
+      "lon": -69.35688,
+      "lat": 10.06672
+    },
+    {
+      "name": "Plaza Miranda",
+      "lon": -69.35244,
+      "lat": 10.0596
+    }
+  ],
+  "Barranquilla": [
+    {
+      "name": "Parque Almendra Tropical",
+      "lon": -74.78376,
+      "lat": 10.97107
+    },
+    {
+      "name": "Parque Lineal San Francisco",
+      "lon": -74.77969,
+      "lat": 10.96417
+    },
+    {
+      "name": "Malecón de Rebolo",
+      "lon": -74.77601,
+      "lat": 10.96452
+    },
+    {
+      "name": "Plaza Hospital",
+      "lon": -74.77937,
+      "lat": 10.97511
+    },
+    {
+      "name": "Parque Los Trupillos",
+      "lon": -74.78298,
+      "lat": 10.95996
+    }
+  ],
+  "Bogotá": [
+    {
+      "name": "Parque Metropolitano Tercer Milenio",
+      "lon": -74.08124,
+      "lat": 4.59762
+    },
+    {
+      "name": "Parque La Candelaria",
+      "lon": -74.0685,
+      "lat": 4.59746
+    },
+    {
+      "name": "Parque Comunitario Lourdes",
+      "lon": -74.07342,
+      "lat": 4.58887
+    },
+    {
+      "name": "Plaza de Bolívar",
+      "lon": -74.076,
+      "lat": 4.59817
+    }
+  ],
+  "Brasília": [
+    {
+      "name": "Parque Ecológico das Sucupiras",
+      "lon": -47.92134,
+      "lat": -15.7838
+    },
+    {
+      "name": "Ayrton Senna",
+      "lon": -47.93186,
+      "lat": -15.76993
+    },
+    {
+      "name": "Praça Cívica (Praça dos Cristais)",
+      "lon": -47.92164,
+      "lat": -15.77323
+    },
+    {
+      "name": "Praça das Motos",
+      "lon": -47.91877,
+      "lat": -15.78933
+    },
+    {
+      "name": "Bosque do Sudoeste - Parque Urbano",
+      "lon": -47.9254,
+      "lat": -15.79606
+    }
+  ],
+  "Buenos Aires": [
+    {
+      "name": "Parque Intercontinental Plaza",
+      "lon": -58.3786,
+      "lat": -34.61089
+    },
+    {
+      "name": "Plazoleta Ricardo Tanturi",
+      "lon": -58.37486,
+      "lat": -34.61032
+    },
+    {
+      "name": "Provincia de Entre Rios",
+      "lon": -58.38058,
+      "lat": -34.61471
+    },
+    {
+      "name": "Plazoleta Rodolfo Walsh",
+      "lon": -58.37444,
+      "lat": -34.61596
+    },
+    {
+      "name": "Provincia de Misiones",
+      "lon": -58.38177,
+      "lat": -34.60874
+    }
+  ],
+  "Cali": [
+    {
+      "name": "Parque India Helena y su Perro",
+      "lon": -76.52452,
+      "lat": 3.42933
+    },
+    {
+      "name": "Parque la Virgen",
+      "lon": -76.5167,
+      "lat": 3.426
+    },
+    {
+      "name": "Parque Junín",
+      "lon": -76.52857,
+      "lat": 3.4318
+    },
+    {
+      "name": "Bosque Las Loras",
+      "lon": -76.51085,
+      "lat": 3.42968
+    },
+    {
+      "name": "Parque Colseguros",
+      "lon": -76.52958,
+      "lat": 3.42787
+    }
+  ],
+  "Caracas": [
+    {
+      "name": "Plaza Las Mercedes",
+      "lon": -66.91365,
+      "lat": 10.51026
+    },
+    {
+      "name": "Plaza Solís",
+      "lon": -66.91845,
+      "lat": 10.50609
+    },
+    {
+      "name": "Plaza España",
+      "lon": -66.90936,
+      "lat": 10.50663
+    },
+    {
+      "name": "Plaza Francisco Narváez",
+      "lon": -66.91039,
+      "lat": 10.50276
+    },
+    {
+      "name": "Plaza Alí Primera",
+      "lon": -66.91535,
+      "lat": 10.50129
+    }
+  ],
+  "Ciudad de México": [
+    {
+      "name": "Plaza Primo de Verdad",
+      "lon": -99.13288,
+      "lat": 19.4293
+    },
+    {
+      "name": "Atrio de San Agustín",
+      "lon": -99.1366,
+      "lat": 19.43017
+    },
+    {
+      "name": "Plaza de la Merced",
+      "lon": -99.12785,
+      "lat": 19.42997
+    },
+    {
+      "name": "Plaza Loreto",
+      "lon": -99.12776,
+      "lat": 19.43568
+    },
+    {
+      "name": "Atrio del Templo de San Francisco",
+      "lon": -99.14024,
+      "lat": 19.43383
+    }
+  ],
+  "Cochabamba": [
+    {
+      "name": "Parque Manuel Frontaura Argandoña",
+      "lon": -66.15919,
+      "lat": -17.38196
+    },
+    {
+      "name": "Plaza Nataniel Aguirre",
+      "lon": -66.16092,
+      "lat": -17.37774
+    },
+    {
+      "name": "Plaza Oruro",
+      "lon": -66.15558,
+      "lat": -17.38172
+    },
+    {
+      "name": "Plaza Enrique Happ Krell",
+      "lon": -66.16442,
+      "lat": -17.38169
+    },
+    {
+      "name": "Plaza Margarita Tomsich de Catacora",
+      "lon": -66.16201,
+      "lat": -17.38627
+    }
+  ],
+  "Concepción": [
+    {
+      "name": "Plaza de la Independencia",
+      "lon": -73.05023,
+      "lat": -36.82708
+    },
+    {
+      "name": "Parque Ecuador",
+      "lon": -73.04955,
+      "lat": -36.83361
+    },
+    {
+      "name": "Plaza España",
+      "lon": -73.05853,
+      "lat": -36.8298
+    },
+    {
+      "name": "Plaza Perú",
+      "lon": -73.04001,
+      "lat": -36.82683
+    },
+    {
+      "name": "Áreas verdes Esmeralda",
+      "lon": -73.05635,
+      "lat": -36.83517
+    }
+  ],
+  "Cuenca": [
+    {
+      "name": "Parque Abdón Calderón",
+      "lon": -79.00447,
+      "lat": -2.8974
+    },
+    {
+      "name": "Plazoleta Hermano Miguel",
+      "lon": -79.0009,
+      "lat": -2.89585
+    },
+    {
+      "name": "La Merced",
+      "lon": -79.00387,
+      "lat": -2.90156
+    },
+    {
+      "name": "María Auxiliadora",
+      "lon": -79.00556,
+      "lat": -2.89268
+    },
+    {
+      "name": "Parque Víctor J. Cuesta",
+      "lon": -79.00005,
+      "lat": -2.89989
+    }
+  ],
+  "Cusco": [
+    {
+      "name": "Plaza Pachacutec",
+      "lon": -71.96829,
+      "lat": -13.53174
+    },
+    {
+      "name": "Marianito Ferro",
+      "lon": -71.96828,
+      "lat": -13.52674
+    },
+    {
+      "name": "Parque Quillabamba",
+      "lon": -71.96191,
+      "lat": -13.52971
+    },
+    {
+      "name": "Parque Residencial Huancaro",
+      "lon": -71.97566,
+      "lat": -13.53371
+    },
+    {
+      "name": "Parque Orellana Pumaqchupan",
+      "lon": -71.97296,
+      "lat": -13.52425
+    }
+  ],
+  "Córdoba": [
+    {
+      "name": "Plazoleta Luis Revol",
+      "lon": -64.18838,
+      "lat": -31.40714
+    },
+    {
+      "name": "Parque Las Heras",
+      "lon": -64.18476,
+      "lat": -31.40555
+    },
+    {
+      "name": "Plazoleta Suquía",
+      "lon": -64.19428,
+      "lat": -31.40647
+    },
+    {
+      "name": "Plaza de las Infancias Cordobesas",
+      "lon": -64.18972,
+      "lat": -31.41242
+    },
+    {
+      "name": "Plazoleta Ignacio de Castro Barros",
+      "lon": -64.19572,
+      "lat": -31.40261
+    }
+  ],
+  "Guadalajara": [
+    {
+      "name": "Plaza Guadalajara",
+      "lon": -103.34786,
+      "lat": 20.67692
+    },
+    {
+      "name": "Plaza Fundadores",
+      "lon": -103.34377,
+      "lat": 20.67711
+    },
+    {
+      "name": "Jardín de Aránzazu",
+      "lon": -103.34735,
+      "lat": 20.67217
+    },
+    {
+      "name": "Jardín del Carmen",
+      "lon": -103.35279,
+      "lat": 20.67469
+    },
+    {
+      "name": "Parque del Refugio",
+      "lon": -103.35308,
+      "lat": 20.68231
+    }
+  ],
+  "Guayaquil": [
+    {
+      "name": "Parque Seminario",
+      "lon": -79.88319,
+      "lat": -2.1947
+    },
+    {
+      "name": "Parque Centenario",
+      "lon": -79.88766,
+      "lat": -2.19001
+    },
+    {
+      "name": "Faro del Cerro Santa Ana",
+      "lon": -79.8755,
+      "lat": -2.18088
+    },
+    {
+      "name": "Jardines del Malecón",
+      "lon": -79.87745,
+      "lat": -2.1877
+    },
+    {
+      "name": "Torre Morisca",
+      "lon": -79.8804,
+      "lat": -2.1957
+    }
+  ],
+  "La Paz": [
+    {
+      "name": "Plaza de la Cruz",
+      "lon": -68.13265,
+      "lat": -16.49697
+    },
+    {
+      "name": "Plaza Wenceslao Monrroy",
+      "lon": -68.13463,
+      "lat": -16.49374
+    },
+    {
+      "name": "Jardín Agua de la vida",
+      "lon": -68.1304,
+      "lat": -16.49334
+    },
+    {
+      "name": "Plaza Gatón Velasco Carrasco",
+      "lon": -68.13782,
+      "lat": -16.49848
+    },
+    {
+      "name": "Plazuela Venezuela",
+      "lon": -68.13364,
+      "lat": -16.50065
+    }
+  ],
+  "Lima": [
+    {
+      "name": "Parque de La Muralla",
+      "lon": -77.02696,
+      "lat": -12.04384
+    },
+    {
+      "name": "Plazuela del Baratillo",
+      "lon": -77.03051,
+      "lat": -12.04158
+    },
+    {
+      "name": "Plaza José Faustino Sánchez Carrión",
+      "lon": -77.02488,
+      "lat": -12.04837
+    },
+    {
+      "name": "Parque de la Democracia",
+      "lon": -77.0332,
+      "lat": -12.05215
+    },
+    {
+      "name": "Plazuela Presa",
+      "lon": -77.03251,
+      "lat": -12.03672
+    }
+  ],
+  "Lyon": [
+    {
+      "name": "Square du Béguin",
+      "lon": 4.85009,
+      "lat": 45.74823
+    },
+    {
+      "name": "Place Aristide Briand",
+      "lon": 4.84947,
+      "lat": 45.75286
+    },
+    {
+      "name": "Square du Repos",
+      "lon": 4.85253,
+      "lat": 45.74357
+    },
+    {
+      "name": "Bir-Hakeim",
+      "lon": 4.85532,
+      "lat": 45.75263
+    },
+    {
+      "name": "Square Jules Guesde",
+      "lon": 4.8386,
+      "lat": 45.74788
+    }
+  ],
+  "Madrid": [
+    {
+      "name": "Parque de las Monjas",
+      "lon": -3.71182,
+      "lat": 40.41433
+    },
+    {
+      "name": "Plaza de Oriente",
+      "lon": -3.71217,
+      "lat": 40.41835
+    },
+    {
+      "name": "Jardines del COAM",
+      "lon": -3.69885,
+      "lat": 40.42414
+    },
+    {
+      "name": "Parque Infantil Paseo del prado",
+      "lon": -3.69399,
+      "lat": 40.41668
+    },
+    {
+      "name": "Plaza del Dos de Mayo",
+      "lon": -3.70409,
+      "lat": 40.42697
+    }
+  ],
+  "Manta": [
+    {
+      "name": "Parque Central",
+      "lon": -80.72183,
+      "lat": -0.94684
+    },
+    {
+      "name": "Plaza Bolívar",
+      "lon": -80.71794,
+      "lat": -0.95203
+    },
+    {
+      "name": "Parque Miraflores",
+      "lon": -80.71757,
+      "lat": -0.95595
+    },
+    {
+      "name": "Parque La Dolorosa",
+      "lon": -80.72731,
+      "lat": -0.95224
+    },
+    {
+      "name": "Parque El Rosario",
+      "lon": -80.71274,
+      "lat": -0.95342
+    }
+  ],
+  "Maracaibo": [
+    {
+      "name": "Paseo Ciencias",
+      "lon": -71.60903,
+      "lat": 10.64189
+    },
+    {
+      "name": "Parque Rafael Urdaneta",
+      "lon": -71.6103,
+      "lat": 10.64563
+    },
+    {
+      "name": "Plaza Miranda",
+      "lon": -71.6049,
+      "lat": 10.64259
+    },
+    {
+      "name": "Plaza Páez",
+      "lon": -71.60628,
+      "lat": 10.64996
+    },
+    {
+      "name": "Plaza Reina Guillermina",
+      "lon": -71.62428,
+      "lat": 10.66145
+    }
+  ],
+  "Marsella": [
+    {
+      "name": "Jardin Carli",
+      "lon": 5.38352,
+      "lat": 43.29546
+    },
+    {
+      "name": "Jardin du Baignoir",
+      "lon": 5.37769,
+      "lat": 43.29846
+    },
+    {
+      "name": "Square Labadié",
+      "lon": 5.38441,
+      "lat": 43.301
+    },
+    {
+      "name": "Parc de la Porte d'Aix",
+      "lon": 5.37487,
+      "lat": 43.30369
+    },
+    {
+      "name": "Jardin de la Colline Puget",
+      "lon": 5.37059,
+      "lat": 43.28976
+    }
+  ],
+  "Medellín": [
+    {
+      "name": "Plazoleta del Palacio del Justicia",
+      "lon": -75.57247,
+      "lat": 6.24484
+    },
+    {
+      "name": "Parque de San Antonio",
+      "lon": -75.56816,
+      "lat": 6.24567
+    },
+    {
+      "name": "Parque de Los Pies Descalzos",
+      "lon": -75.57688,
+      "lat": 6.24474
+    },
+    {
+      "name": "Plazuela San Ignacio",
+      "lon": -75.56452,
+      "lat": 6.2462
+    }
+  ],
+  "Mendoza": [
+    {
+      "name": "Plaza Independencia",
+      "lon": -68.8445,
+      "lat": -32.88972
+    },
+    {
+      "name": "Plaza Chile",
+      "lon": -68.84698,
+      "lat": -32.88643
+    },
+    {
+      "name": "Plaza Italia",
+      "lon": -68.84842,
+      "lat": -32.89181
+    },
+    {
+      "name": "Plaza España",
+      "lon": -68.84203,
+      "lat": -32.89296
+    },
+    {
+      "name": "Plaza San Martín",
+      "lon": -68.84065,
+      "lat": -32.88764
+    }
+  ],
+  "Monterrey": [
+    {
+      "name": "Plaza de los Enamorados",
+      "lon": -100.31057,
+      "lat": 25.68062
+    },
+    {
+      "name": "Arco de la Independencia",
+      "lon": -100.31802,
+      "lat": 25.68447
+    },
+    {
+      "name": "Plaza del Chorro",
+      "lon": -100.3065,
+      "lat": 25.68018
+    },
+    {
+      "name": "Plaza Santa Isabel",
+      "lon": -100.33192,
+      "lat": 25.68552
+    },
+    {
+      "name": "Plaza de la Luz",
+      "lon": -100.30307,
+      "lat": 25.6771
+    }
+  ],
+  "Montevideo": [
+    {
+      "name": "Plazoleta Lorenzo Justiniano Pérez",
+      "lon": -56.18477,
+      "lat": -34.90548
+    },
+    {
+      "name": "Plaza de Cagancha",
+      "lon": -56.19134,
+      "lat": -34.90622
+    },
+    {
+      "name": "Plazuela Cristóbal Echevarriarza",
+      "lon": -56.18699,
+      "lat": -34.8988
+    },
+    {
+      "name": "Plaza de los Treinta Y Tres",
+      "lon": -56.18031,
+      "lat": -34.90302
+    },
+    {
+      "name": "Plaza Luisa Cuesta",
+      "lon": -56.18997,
+      "lat": -34.89495
+    }
+  ],
+  "París": [
+    {
+      "name": "Square René Viviani",
+      "lon": 2.34754,
+      "lat": 48.85212
+    },
+    {
+      "name": "Square Jean XXIII",
+      "lon": 2.35127,
+      "lat": 48.85235
+    },
+    {
+      "name": "Square de la Tour Saint-Jacques",
+      "lon": 2.34876,
+      "lat": 48.85788
+    },
+    {
+      "name": "Square Michel Foucault",
+      "lon": 2.34525,
+      "lat": 48.84933
+    },
+    {
+      "name": "Square Paul Langevin",
+      "lon": 2.35027,
+      "lat": 48.84776
+    }
+  ],
+  "Puebla": [
+    {
+      "name": "Paseo Bravo",
+      "lon": -98.2078,
+      "lat": 19.04677
+    },
+    {
+      "name": "Parque de Santiago",
+      "lon": -98.21226,
+      "lat": 19.04305
+    },
+    {
+      "name": "Plaza Centenario",
+      "lon": -98.20162,
+      "lat": 19.03853
+    },
+    {
+      "name": "Gral. Lázaro Cardenas del Río",
+      "lon": -98.20283,
+      "lat": 19.0603
+    }
+  ],
+  "Punta del Este": [
+    {
+      "name": "Plaza Américo Vespucio",
+      "lon": -54.93374,
+      "lat": -34.94878
+    },
+    {
+      "name": "Muelle La Pastora",
+      "lon": -54.94195,
+      "lat": -34.95188
+    },
+    {
+      "name": "La Mano",
+      "lon": -54.93729,
+      "lat": -34.95789
+    }
+  ],
+  "Quito": [
+    {
+      "name": "Plaza de la Independencia",
+      "lon": -78.5121,
+      "lat": -0.22011
+    },
+    {
+      "name": "Plaza del Teatro",
+      "lon": -78.50859,
+      "lat": -0.21887
+    },
+    {
+      "name": "Plaza San Marcos",
+      "lon": -78.50827,
+      "lat": -0.22477
+    },
+    {
+      "name": "Parque García Moreno",
+      "lon": -78.50699,
+      "lat": -0.21535
+    },
+    {
+      "name": "Parque Cumandá",
+      "lon": -78.51133,
+      "lat": -0.22861
+    }
+  ],
+  "Rio de Janeiro": [
+    {
+      "name": "Praça Tiradentes",
+      "lon": -43.18282,
+      "lat": -22.907
+    },
+    {
+      "name": "Praça Estado da Guanabara",
+      "lon": -43.1784,
+      "lat": -22.90735
+    },
+    {
+      "name": "Praça da Anistia",
+      "lon": -43.18318,
+      "lat": -22.90208
+    },
+    {
+      "name": "Praça Monsenhor Francisco Pinto",
+      "lon": -43.1796,
+      "lat": -22.91162
+    },
+    {
+      "name": "Praça Embaixador Azeredo da Silveira",
+      "lon": -43.18765,
+      "lat": -22.9034
+    }
+  ],
+  "Rosario": [
+    {
+      "name": "Plaza Sarmiento",
+      "lon": -60.64242,
+      "lat": -32.94902
+    },
+    {
+      "name": "Plaza Pringles",
+      "lon": -60.64435,
+      "lat": -32.94508
+    },
+    {
+      "name": "Plaza de la Cooperación",
+      "lon": -60.63798,
+      "lat": -32.94137
+    },
+    {
+      "name": "Plaza 25 de Mayo",
+      "lon": -60.63319,
+      "lat": -32.94703
+    },
+    {
+      "name": "Plazoleta Doctora Nélida San Miguel",
+      "lon": -60.6339,
+      "lat": -32.94196
+    }
+  ],
+  "Salto": [
+    {
+      "name": "Plaza 18 de Julio",
+      "lon": -57.96062,
+      "lat": -31.38876
+    },
+    {
+      "name": "Plaza Palomar",
+      "lon": -57.96257,
+      "lat": -31.3818
+    },
+    {
+      "name": "Plaza de Deportes",
+      "lon": -57.95147,
+      "lat": -31.38635
+    },
+    {
+      "name": "Plaza General Flores",
+      "lon": -57.96868,
+      "lat": -31.37969
+    },
+    {
+      "name": "Parque Benito Solari",
+      "lon": -57.94885,
+      "lat": -31.37923
+    }
+  ],
+  "Salvador": [
+    {
+      "name": "Praça da Sé",
+      "lon": -38.51173,
+      "lat": -12.9734
+    },
+    {
+      "name": "Praça Castro Alves",
+      "lon": -38.51477,
+      "lat": -12.977
+    },
+    {
+      "name": "Praça Marechal Deodoro",
+      "lon": -38.5095,
+      "lat": -12.96866
+    },
+    {
+      "name": "Praça Duque de Caxias",
+      "lon": -38.5105,
+      "lat": -12.97876
+    },
+    {
+      "name": "Praça Miguel de Cervantes",
+      "lon": -38.50512,
+      "lat": -12.97619
+    }
+  ],
+  "Santa Cruz": [
+    {
+      "name": "Plaza 24 de Septiembre",
+      "lon": -63.18212,
+      "lat": -17.78328
+    },
+    {
+      "name": "Parque El Arenal",
+      "lon": -63.18059,
+      "lat": -17.77795
+    },
+    {
+      "name": "Plazuela Colón",
+      "lon": -63.18472,
+      "lat": -17.78617
+    },
+    {
+      "name": "Plazuela Callejas",
+      "lon": -63.17437,
+      "lat": -17.78601
+    },
+    {
+      "name": "Plaza Ñuflo de Chávez",
+      "lon": -63.17315,
+      "lat": -17.78148
+    }
+  ],
+  "Santiago": [
+    {
+      "name": "Plazoleta Lincoyán Berríos Cataldo",
+      "lon": -70.65025,
+      "lat": -33.43616
+    },
+    {
+      "name": "Plazoleta de La Merced",
+      "lon": -70.64716,
+      "lat": -33.43826
+    },
+    {
+      "name": "Plaza de Bolsillo Santo Domingo",
+      "lon": -70.65519,
+      "lat": -33.43692
+    },
+    {
+      "name": "Plaza de la Constitución",
+      "lon": -70.65413,
+      "lat": -33.44153
+    },
+    {
+      "name": "Patio de las Cartas",
+      "lon": -70.65087,
+      "lat": -33.44493
+    }
+  ],
+  "Sevilla": [
+    {
+      "name": "Parque de Santo Domingo",
+      "lon": -5.97508,
+      "lat": 37.38459
+    },
+    {
+      "name": "Parque Jardines de la Buhaira",
+      "lon": -5.97905,
+      "lat": 37.38249
+    },
+    {
+      "name": "Parque Federico García Lorca",
+      "lon": -5.97094,
+      "lat": 37.37717
+    },
+    {
+      "name": "Parque Blanco White",
+      "lon": -5.98003,
+      "lat": 37.38639
+    },
+    {
+      "name": "Parque Luis Manuel Olivencia Brugger",
+      "lon": -5.97957,
+      "lat": 37.37724
+    }
+  ],
+  "São Paulo": [
+    {
+      "name": "Praça Doutor Falcão Filho",
+      "lon": -46.63722,
+      "lat": -23.54793
+    },
+    {
+      "name": "Patio do Collegio",
+      "lon": -46.63256,
+      "lat": -23.54726
+    },
+    {
+      "name": "Largo São Bento",
+      "lon": -46.63436,
+      "lat": -23.54394
+    },
+    {
+      "name": "Praça Doutor João Mendes",
+      "lon": -46.6347,
+      "lat": -23.55201
+    },
+    {
+      "name": "Praça e Memorial Vladimir Herzog",
+      "lon": -46.64032,
+      "lat": -23.55002
+    }
+  ],
+  "Toulouse": [
+    {
+      "name": "Espace de la Laïcité",
+      "lon": 1.44488,
+      "lat": 43.60473
+    },
+    {
+      "name": "Jardin Cartailhac",
+      "lon": 1.44042,
+      "lat": 43.60775
+    },
+    {
+      "name": "Port de la Daurade",
+      "lon": 1.43899,
+      "lat": 43.60145
+    },
+    {
+      "name": "Jardin de l'Université",
+      "lon": 1.43633,
+      "lat": 43.60539
+    },
+    {
+      "name": "Square du Cardinal Saliège",
+      "lon": 1.45035,
+      "lat": 43.60018
+    }
+  ],
+  "Trujillo": [
+    {
+      "name": "Alameda de Los Héroes",
+      "lon": -79.03276,
+      "lat": -8.11803
+    },
+    {
+      "name": "Plazuela Pinillos",
+      "lon": -79.02502,
+      "lat": -8.1168
+    },
+    {
+      "name": "Plazuela Iquitos",
+      "lon": -79.02584,
+      "lat": -8.11119
+    },
+    {
+      "name": "Parque Max Díaz",
+      "lon": -79.03583,
+      "lat": -8.11254
+    },
+    {
+      "name": "Parque Rázuri",
+      "lon": -79.03404,
+      "lat": -8.12157
+    }
+  ],
+  "Valencia": [
+    {
+      "name": "Parc de la Cultura",
+      "lon": -0.38169,
+      "lat": 39.46994
+    },
+    {
+      "name": "Jardí del Túria - Tram VI",
+      "lon": -0.3774,
+      "lat": 39.48145
+    },
+    {
+      "name": "Jardí del Túria - Tram V",
+      "lon": -0.38202,
+      "lat": 39.48161
+    },
+    {
+      "name": "Jardí del Túria - Tram IV",
+      "lon": -0.38617,
+      "lat": 39.47974
+    }
+  ],
+  "Valparaíso": [
+    {
+      "name": "Plaza Echaurren",
+      "lon": -71.63047,
+      "lat": -33.03649
+    },
+    {
+      "name": "Plaza Joaquín Edwards Bello",
+      "lon": -71.62857,
+      "lat": -33.04059
+    },
+    {
+      "name": "Plaza Waddington",
+      "lon": -71.63365,
+      "lat": -33.02899
+    },
+    {
+      "name": "Almirante Blanco Encalada",
+      "lon": -71.62394,
+      "lat": -33.04235
+    },
+    {
+      "name": "Plaza Padre Gabriel Correa",
+      "lon": -71.63602,
+      "lat": -33.04252
+    }
+  ]
+}

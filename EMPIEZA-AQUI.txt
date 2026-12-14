@@ -1,0 +1,59 @@
+SANTA EN LA NUBE  /  Equipo E01
+Copia para colaborar sobre la versión 4320c51
+
+1. Prepara tu copia
+
+Descomprime el ZIP completo en una carpeta nueva. Usa una copia por persona.
+Abre la carpeta Santa-E01 en VS Code o en tu editor. Abre la terminal en esa
+carpeta, junto a package.json. Necesitas Node.js 22.12 o posterior con npm.
+
+2. Inicia el taller
+
+Ejecuta estos comandos en orden. La primera instalación requiere internet.
+
+    npm ci
+    npm run build
+    npm start
+
+Abre http://127.0.0.1:4321/ en el navegador. Mantén esa terminal abierta.
+Se generan 120 solicitudes de prueba. No necesitas una cuenta de GitHub,
+ni claves del reto, ni acceso a AWS. El mapa completo requiere conexión.
+
+3. Haz tus cambios
+
+Acuerden qué sección trabajará cada persona para evitar cambios cruzados.
+Para ver los cambios de diseño al instante, abre otra terminal en la misma
+carpeta, ejecuta npm run dev y abre la URL que muestre Vite.
+Si cambias el backend, reinicia npm start con Control + C y vuelve a ejecutarlo.
+
+    frontend/src         Pantallas, estilos, animaciones y sonido
+    frontend/src/atlas   Globo, ciudades y recorrido de Santa
+    frontend/public      Archivos visuales y sonoros
+    backend              Lógica de solicitudes, Guardian y recuperación
+    tests                Pruebas de la aplicación
+
+Edita los archivos fuente. El contenido de frontend/dist se genera al compilar.
+Los cambios en pedidos desde la pantalla son datos locales y no se envían.
+
+4. Comprueba la propuesta y prepara tu entrega
+
+En la terminal del proyecto, prueba estos comandos. En el tercero, reemplaza
+Ana por tu nombre o alias.
+
+    npm test
+    npm run build
+    node entregar.mjs Ana
+
+El último comando genera un ZIP llamado Cambios-Ana-... en esta misma carpeta.
+Incluye archivos modificados y nuevos, y una lista de eliminaciones. Revisa
+CAMBIOS.json y el contenido antes de enviarlo. Evita incluir claves, datos
+personales o archivos ajenos al proyecto. Las carpetas ocultas nuevas, bases
+de datos, dependencias y archivos compilados se omiten. Si necesitas proponer
+un cambio fuera de esos límites, descríbelo aparte.
+
+5. Devuelve únicamente el ZIP de cambios a quien te compartió el proyecto.
+
+Acompáñalo con un mensaje breve que diga qué mejoraste, en qué pantalla se ve,
+cómo probarlo y qué quedó pendiente. Si es algo visual, agrega una captura
+o un video corto. Si falló una prueba, incluye el mensaje de error sin claves.
+Cada propuesta se revisará por separado antes de integrarla.
