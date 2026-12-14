@@ -1,4 +1,29 @@
 # Santa en la nube
+## Despliegue en AWS
+
+Aplicación: https://dtbhgmyu8n27w.cloudfront.net (región us-east-1)
+
+| Servicio | Uso |
+|---|---|
+| CloudFormation | Crea toda la infraestructura |
+| CloudFront y S3 | Publican el sitio |
+| Cognito y API Gateway | Inicio de sesión y API protegida |
+| Lambda | Operaciones, Guardian, Archivista y Auditor |
+| DynamoDB | Tablas Operativa, Confiable, Incidentes y Outbox |
+| S3 con Object Lock | Archivo de registros con retención de 30 días |
+| EventBridge Scheduler | Auditoría periódica |
+| SNS | Alertas por correo |
+| IAM y CloudWatch | Permisos y registros |
+
+```mermaid
+flowchart LR
+  U[Usuario] --> CF[CloudFront] --> S3[S3 sitio]
+  U --> C[Cognito]
+  U --> API[API Gateway] --> OP[Lambda Operaciones] --> DB[(DynamoDB)]
+  DB -- Streams --> G[Lambda Guardian]
+  DB -- Outbox --> A[Lambda Archivista] --> S3A[S3 Object Lock]
+  E[EventBridge] --> AU[Lambda Auditor] --> DB
+  AU --> SNS[SNS alertas] 
 
 **MEGATHLON 2026 · UCSG · E01 · Quien es JSON**
 
