@@ -170,3 +170,25 @@
     margin-top: 1px;
   }
 }
+.incidentFilm .incidentActor {
+  position: absolute;
+  right: calc(50% + min(12vh, 16vw));
+  bottom: 28%;
+  height: 47%;
+  width: min(31vw, 33vh);
+  object-fit: contain;
+  object-position: right bottom;
+  filter: drop-shadow(0 10px 20px #00151099);
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .incidentFilm canvas {
+    left: 12%;
+  }
+  .incidentFilm .incidentActor {
+    right: 60%;
+    width: 39vw;
+    bottom: 37%;
+    height: 35%;
+  }
+}

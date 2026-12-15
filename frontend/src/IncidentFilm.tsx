@@ -92,6 +92,11 @@ function Shot({
         </h2>
         <p>{where ? where.point.name + ' · ' + where.city : gift?.ciudad}</p>
       </div>
+      <img
+        className="incidentActor"
+        src={effect === 'missing' ? '/grinch/grinch-jala.webp' : '/grinch/grinch-manos.webp'}
+        alt="Grinch"
+      />
       <canvas ref={el} aria-hidden="true" />
       {flat && <strong className="exchangeText">{changed ? after : before}</strong>}
       <div className="incidentProof">

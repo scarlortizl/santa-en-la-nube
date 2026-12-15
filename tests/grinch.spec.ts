@@ -33,6 +33,10 @@ test('Ataque Grinch pide confirmación, bloquea dos pedidos y permite recuperarl
   const film = page.locator('.incidentFilm')
   await expect(film).toHaveAttribute('data-effect', 'coal')
   await expect(film.locator('canvas')).toBeVisible()
+  await expect(film.getByAltText('Grinch')).toBeVisible()
+  await expect
+    .poll(() => film.getByAltText('Grinch').evaluate((el: HTMLImageElement) => el.naturalWidth))
+    .toBeGreaterThan(0)
   await expect(film).toHaveAttribute('data-phase', 'after')
   await expect(film.locator('.incidentProof')).toContainText('Carbón')
   await expect(film).toHaveAttribute('data-effect', 'missing', { timeout: 6500 })
