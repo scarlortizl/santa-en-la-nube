@@ -12,6 +12,7 @@ import {
   PackageOpen,
 } from 'lucide-react'
 import { useSound } from './Music'
+import { Elf } from './Elf'
 import { num } from './format'
 export { num, norm, show } from './format'
 import { states, type Gift } from '../../backend/shared/model'
@@ -92,7 +93,9 @@ export function Brand() {
   return (
     <span className="brand">
       <IconArt index={0} />
-      Polo Norte
+      <span className="brandName">
+        Santa <i>en la</i> Nube
+      </span>
     </span>
   )
 }
@@ -110,7 +113,7 @@ export function Room({
   subtitle: ReactNode
   children?: ReactNode
 }) {
-  const eyebrow = ['Navidad 2026', 'Correo del Polo Norte', 'Torre de vigilancia', 'Atlas del Polo Norte'][
+  const eyebrow = ['Navidad 2026', 'Correo de los elfos', 'Torre de vigilancia', 'Atlas de los elfos'][
     screen
   ]
   return (
@@ -124,6 +127,12 @@ export function Room({
           <i className="shine e" />
         </div>
       </div>
+      <Elf
+        pose={screen === 2 ? 'guard' : 'wave'}
+        tone={screen % 2 ? 'green' : 'red'}
+        hair={screen % 2 ? '#c58a3c' : '#6b3f2a'}
+        className="heroElf"
+      />
       <div className="intro">
         <div className="season">
           <Snowflake size={17} />

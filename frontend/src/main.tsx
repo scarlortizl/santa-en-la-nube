@@ -33,9 +33,7 @@ import {
   Brand,
   Faculty,
   Room,
-  Count,
   Confetti,
-  IconArt,
   labels,
   Santa,
   Snow,
@@ -50,6 +48,9 @@ import { getBoard, act, cloud } from './api'
 import { Details, GiftForm, Guardian, Reports, Simulator, download, type Run } from './panels'
 import './style.css'
 import './workshop.css'
+import './elfos.css'
+import { Dashboard } from './Dashboard'
+import { Elf } from './Elf'
 const loadAtlas = () => import('./atlas/Atlas')
 const Atlas = lazy(loadAtlas)
 function prepareAtlas() {
@@ -171,7 +172,6 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
   }
   const tickets = board?.tickets ?? []
   const pending = tickets.filter((t) => t.problem)
-  const statusCount = states.map((s) => tickets.filter((t) => t.ref.data!.estado_entrega === s).length)
   const matches = useMemo(
     () =>
       tickets.filter((t) => {
@@ -197,6 +197,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
   if (!board)
     return (
       <div className={motionOn ? 'start' : 'start still'}>
+        <Elf pose="wave" className="loadingElf" label="Un elfo prepara el taller" />
         <Brand />
         {fault ? (
           <button className="btn" onClick={refresh}>
@@ -207,12 +208,6 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
         )}
       </div>
     )
-  const items = [
-    ['Solicitudes', tickets.length],
-    ['En preparación', statusCount[1]],
-    ['Enviados', statusCount[3]],
-    ['Entregados', statusCount[4]],
-  ] as const
   return (
     <MotionConfig
       reducedMotion={motionOn ? 'never' : 'always'}
@@ -227,7 +222,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
         <header>
           <div className="container bar">
             <div className="identity">
-              <button aria-label="Polo Norte" onClick={() => navigate(0)}>
+              <button aria-label="Santa en la Nube" onClick={() => navigate(0)}>
                 <Brand />
               </button>
               <Faculty />
@@ -414,31 +409,16 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                 )}
               </Room>
               {screen === 0 && (
-                <section className="metrics">
-                  {items.map(([label, n], i) => (
-                    <motion.button
-                      key={label}
-                      className={'metric m' + i}
-                      initial={motionOn ? { opacity: 0, y: 14 } : false}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: motionOn ? 0.08 * i : 0 }}
-                      whileHover={motionOn ? { y: -4 } : undefined}
-                      whileTap={motionOn ? { scale: 0.97 } : undefined}
-                      onClick={() => {
-                        navigate(1)
-                        filter(i ? states[[0, 1, 3, 4][i]] : '')
-                      }}
-                    >
-                      <div>
-                        <span>{label}</span>
-                        <strong>
-                          <Count value={n} />
-                        </strong>
-                      </div>
-                      <IconArt index={i} />
-                    </motion.button>
-                  ))}
-                </section>
+                <Dashboard
+                  tickets={tickets}
+                  pending={pending.length}
+                  motionOn={motionOn}
+                  guardian={() => navigate(2)}
+                  filter={(s, c = '') => {
+                    navigate(1, c)
+                    filter(s)
+                  }}
+                />
               )}
               {screen !== 2 && pending.length > 0 && (
                 <button onClick={() => navigate(2)} className="alertbar">
@@ -584,7 +564,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                   </div>
                   {!matches.length && (
                     <div className="empty">
-                      <Search />
+                      <Elf pose="wave" tone="green" hair="#c58a3c" className="emptyElf" />
                       No hay solicitudes con esos filtros.
                       <button className="link" onClick={() => navigate(screen)}>
                         Limpiar filtros
@@ -627,7 +607,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
             </motion.div>
           </AnimatePresence>
           <footer className="row">
-            <span>Polo Norte · E01 · Quien es JSON</span>
+            <span>Santa en la Nube · E01 · Quien es JSON</span>
             <span>
               <ShieldCheck size={15} /> Guardian {pending.length ? 'en alerta' : 'activo'}
             </span>

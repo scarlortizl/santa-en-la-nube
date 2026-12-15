@@ -1,0 +1,497 @@
+/* Tema "Taller de los elfos": fondo del pueblo nocturno, títulos de la credencial,
+   tarjetas redondeadas y elfos propios como protagonistas. Va después de workshop.css. */
+:root {
+  --elf-red: #bf333b;
+  --elf-red-dark: #931927;
+  --elf-gold: #f2d586;
+  --elf-cream: #fbf6ee;
+  --elf-ink: #2a2118;
+  --elf-muted: #5e5347;
+  --font-ornamental: 'Mountains of Christmas', cursive;
+  --font-editorial: 'Playfair Display', serif;
+  --radius: 24px;
+}
+
+/* Fondo: el pueblo navideño de la pantalla de carga domina todas las secciones. */
+.winter {
+  background:
+    linear-gradient(180deg, #031e29c7 0%, #00262999 45%, #021b22d9 100%),
+    url(/noche.webp) center / cover no-repeat;
+}
+.hero .stage {
+  display: none;
+}
+
+/* Barra superior translúcida. */
+header {
+  background: #04202acc;
+  backdrop-filter: blur(12px);
+  border-bottom-color: #f2d58640;
+}
+.brand {
+  font-family: var(--font-ornamental);
+  font-weight: 700;
+  font-size: 27px;
+  letter-spacing: 0;
+  color: var(--elf-cream);
+}
+.brandName i {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.62em;
+  color: var(--elf-gold);
+  margin: 0 2px;
+}
+.start .brand {
+  font-size: 40px;
+}
+
+/* Navegación en píldoras: activa en rojo navideño, el resto con contorno dorado al pasar. */
+.bar nav {
+  gap: 8px;
+  height: auto;
+}
+.bar nav button {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: #e8efe9;
+}
+.bar nav button:hover {
+  border-color: #f2d58673;
+  color: var(--elf-gold);
+}
+.bar nav button[aria-current] {
+  background: linear-gradient(var(--elf-red), var(--elf-red-dark));
+  border-color: #efc17761;
+  color: #ffe5b0;
+  box-shadow: 0 6px 16px #5e0b1640;
+}
+.bar nav .underline {
+  display: none;
+}
+
+/* Tipografía de títulos: la misma de la credencial. */
+.workshop h1,
+.workshop h2,
+dialog h2 {
+  font-family: var(--font-ornamental);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.hero h1 {
+  font-size: clamp(54px, 5.4vw, 84px);
+  line-height: 1;
+}
+.hero h1 i {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--elf-gold);
+}
+.workshop h2,
+dialog h2 {
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+/* Botones: principal rojo ("Ir al taller"), secundario con contorno dorado ("Repetir intro"),
+   enlaces dorados subrayados ("Fijar credencial"). */
+.btn {
+  border-radius: 999px;
+}
+.btn.red {
+  background: linear-gradient(var(--elf-red), var(--elf-red-dark));
+  color: #ffe5b0;
+  border-color: #efc17761;
+  box-shadow: 0 6px 18px #5e0b1640;
+}
+.btn.red:hover {
+  background: #be2938;
+  box-shadow: 0 8px 22px #be29384d;
+}
+.btn.glass {
+  background: #04202a99;
+  border-color: #f2d58673;
+  color: var(--elf-gold);
+}
+.btn.glass:hover {
+  background: #0a2e37cc;
+  border-color: var(--elf-gold);
+}
+.link {
+  color: var(--elf-gold);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid #f2d586bf;
+  padding-bottom: 3px;
+}
+.link:hover {
+  text-decoration: none;
+  border-color: var(--elf-gold);
+}
+
+/* Paneles oscuros existentes: cristal con desenfoque y esquinas amplias. */
+.paper,
+.guardianSummary {
+  border-radius: var(--radius);
+  background: #062a32d1;
+  backdrop-filter: blur(14px);
+  border-color: #f2d58633;
+  box-shadow: 0 18px 40px #0013184d;
+}
+dialog .modal {
+  border-radius: var(--radius);
+}
+
+/* ---------- Elfos ---------- */
+.elf {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px #00141a59);
+}
+.heroElf {
+  position: absolute;
+  right: 2%;
+  bottom: 0;
+  width: clamp(96px, 9vw, 140px);
+  z-index: 1;
+}
+.loadingElf {
+  width: 120px;
+}
+.emptyElf {
+  width: 86px;
+}
+.peek {
+  position: absolute;
+  width: 74px;
+  pointer-events: none;
+}
+.peekTop {
+  bottom: calc(100% - 12px);
+  left: 22px;
+}
+.peekTop.right {
+  left: auto;
+  right: 34px;
+}
+
+/* Movimiento suave: solo si la persona no pidió reducirlo y las animaciones están activas. */
+@media (prefers-reduced-motion: no-preference) {
+  .animated .peek,
+  .start:not(.still) .loadingElf {
+    animation: elfBob 3.6s ease-in-out infinite;
+  }
+  .animated .peekTop.right {
+    animation-delay: 1.2s;
+  }
+  .animated .waveArm,
+  .start:not(.still) .waveArm {
+    transform-box: view-box;
+    transform-origin: 80px 116px;
+    animation: elfWave 2.4s ease-in-out infinite;
+  }
+  .animated .guard {
+    animation: elfBob 4.2s ease-in-out infinite;
+  }
+}
+@keyframes elfBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes elfWave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(8deg);
+  }
+}
+
+/* ---------- Panel de resumen (tarjetas claras) ---------- */
+.elfDash {
+  margin: 34px 0 26px;
+}
+.elfDash .card {
+  position: relative;
+  background: #fbf6eef2;
+  color: var(--elf-ink);
+  border: 1px solid #ffffff99;
+  border-radius: var(--radius);
+  box-shadow:
+    0 18px 40px #00131a4d,
+    inset 0 1px #fff;
+  backdrop-filter: blur(14px);
+}
+.elfDash h2 {
+  color: var(--elf-ink);
+  font-size: 28px;
+}
+.elfDash small {
+  color: var(--elf-muted);
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 18px 20px 16px;
+  text-align: left;
+  min-width: 0;
+}
+.kpi:hover {
+  box-shadow:
+    0 22px 44px #00131a66,
+    0 0 0 2px var(--elf-gold);
+}
+.kpiIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f3e6cc;
+  color: #8a5a0b;
+  margin-bottom: 8px;
+}
+.kpiLabel {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--elf-muted);
+}
+.kpi strong {
+  font: 700 38px/1.05 var(--font-editorial);
+  color: var(--elf-ink);
+  font-variant-numeric: lining-nums;
+}
+.kpi.alert .kpiIcon {
+  background: #dff1e8;
+  color: #1f7a55;
+}
+.kpi.alert.on {
+  background: linear-gradient(160deg, #fff1ee, #fbe3df);
+}
+.kpi.alert.on .kpiIcon {
+  background: var(--elf-red);
+  color: #fff;
+}
+.kpi.alert.on strong {
+  color: #a3182a;
+}
+
+.dashGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr 1fr;
+  gap: 16px;
+  margin-top: 40px;
+}
+.dashGrid .card {
+  padding: 22px 22px 20px;
+  min-width: 0;
+}
+.dashGrid header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+  position: static;
+}
+
+.donutWrap {
+  position: relative;
+  width: min(190px, 80%);
+  margin: 0 auto 14px;
+}
+.donut {
+  display: block;
+  width: 100%;
+}
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.donutCenter b {
+  font: 700 30px/1 var(--font-editorial);
+  color: var(--elf-ink);
+}
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.legend button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  color: var(--elf-ink);
+  font-size: 13.5px;
+}
+.legend button:hover {
+  background: #f1e7d6;
+}
+.legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.legend b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.pills {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: #efe5d3;
+}
+.pills button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--elf-muted);
+}
+.pills button[aria-selected='true'] {
+  background: linear-gradient(var(--elf-red), var(--elf-red-dark));
+  color: #ffe5b0;
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 250px;
+}
+.barCol {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--elf-ink);
+}
+.barCol:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.barCol b {
+  font-size: 12.5px;
+}
+.barTrack {
+  flex: 1;
+  width: 100%;
+  max-width: 38px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 12px;
+  background: #f1e8d8;
+  overflow: hidden;
+}
+.barTrack i {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: linear-gradient(#d8434b, var(--elf-red-dark));
+}
+.barCol:nth-child(even) .barTrack i {
+  background: linear-gradient(#2c9a6c, #145a3e);
+}
+.barCol:not(:disabled):hover .barTrack i {
+  filter: brightness(1.12);
+}
+.barCol small {
+  font-size: 11.5px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.watch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: linear-gradient(160deg, #fbf6eef2, #e9f4ecf2) !important;
+}
+.watch.on {
+  background: linear-gradient(160deg, #fff4f0f2, #fbe3dff2) !important;
+}
+.watchElf {
+  width: 112px;
+  align-self: center;
+  margin-top: -6px;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a5a0b;
+}
+.watch p {
+  color: var(--elf-muted);
+  margin: 6px 0 16px;
+}
+
+@media (max-width: 1100px) {
+  .kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dashGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dashGrid .chart {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+@media (max-width: 700px) {
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kpi.alert {
+    grid-column: 1 / -1;
+  }
+  .dashGrid {
+    grid-template-columns: 1fr;
+  }
+  .heroElf {
+    display: none;
+  }
+  .bars {
+    height: 200px;
+    gap: 6px;
+  }
+}
