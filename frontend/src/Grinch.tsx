@@ -29,7 +29,7 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
   const s = scenes[i]
   useEffect(() => {
-    const t = setTimeout(() => (i + 1 < scenes.length ? step(i + 1) : done()), reduced ? 2600 : 3200)
+    const t = setTimeout(() => (i + 1 < scenes.length ? step(i + 1) : done()), reduced ? 2600 : s?.kind === 'delete' ? 4300 : 3300)
     return () => clearTimeout(t)
   }, [i])
   useEffect(() => {
@@ -45,12 +45,18 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
   return (
     <div className={'gShow ' + s.kind + (reduced ? ' still' : '')} role="alert" key={i}>
       {!reduced && s.kind === 'delete' && (
-        <div className="gGrab">
-          <img className="gHand" src="/grinch/grinch.webp" alt="" aria-hidden width={425} height={436} />
-          <div className="gGifts">
-            {[0, 1, 2, 3].map((n) => (
-              <IconArt key={n} index={0} />
+        <div className="gStage">
+          <span className="gDust" aria-hidden />
+          <div className="gSackMove">
+            <img className="gSack" src="/grinch/saco.webp" alt="" aria-hidden width={520} height={584} />
+            {[0, 1, 2].map((n) => (
+              <span key={n} className={'gPop p' + n}>
+                <IconArt index={0} />
+              </span>
             ))}
+          </div>
+          <div className="gWalk">
+            <img className="gGrinch" src="/grinch/grinch-jala.webp" alt="" aria-hidden width={360} height={553} />
           </div>
         </div>
       )}
@@ -60,11 +66,10 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
           <span className="gGift">
             <IconArt index={0} />
           </span>
-          <span className="gCoal" aria-hidden />
+          <img className="gCoal" src="/grinch/carbon.webp" alt="" aria-hidden width={318} height={320} />
           <span className="gSpark" aria-hidden />
         </div>
-      )}
-      {reduced && <img className="gStill" src="/grinch/grinch.webp" alt="" aria-hidden />}
+      )}      {reduced && <img className="gStill" src="/grinch/grinch.webp" alt="" aria-hidden />}
       <p className="gCaption">{caption}</p>
       <button className="gSkip" onClick={done}>
         Saltar

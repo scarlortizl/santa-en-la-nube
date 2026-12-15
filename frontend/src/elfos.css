@@ -1443,3 +1443,313 @@ dialog .changes span {
   55% { opacity: 1; transform: scale(1); }
   80%, 100% { opacity: 0; transform: scale(1.4); }
 }
+/* Séptima ronda: píldoras legibles, panel de países minimalista y robo animado. */
+.choices.grinchKinds {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  margin: 0;
+  border-radius: 999px;
+  background: #ece4dacc;
+  border: 1px solid #2a24201a;
+}
+.choices.grinchKinds button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: transparent;
+  color: #2a2420;
+  box-shadow: none;
+}
+.choices.grinchKinds button[aria-checked='true'] {
+  background: var(--granate);
+  color: #fff;
+}
+.choices.grinchKinds button:hover:not([aria-checked='true']) {
+  background: #2a24200f;
+}
+
+.mapSheet {
+  background: #ddd2c4e0 !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 0 !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 20px 50px #0004 !important;
+  color: var(--tinta);
+}
+.mapSheet::before,
+.mapSheet::after {
+  display: none !important;
+}
+.mapSheet .sheetTag {
+  color: var(--gris);
+  letter-spacing: 0.08em;
+}
+.mapSheet .sheetTag svg {
+  color: var(--granate);
+}
+.mapSheet .sheetTop h2,
+.mapSheet .sheetTop h2 span {
+  font: 600 22px/1.2 DM, sans-serif !important;
+  color: var(--tinta) !important;
+  letter-spacing: 0;
+}
+.mapSheet .mapTotals,
+.mapSheet .mapTotals > span {
+  color: var(--gris);
+}
+.mapSheet .mapTotals b {
+  font: 500 34px/1 var(--font-num);
+  letter-spacing: -0.03em;
+  color: var(--tinta);
+}
+.mapSheet .mapTotals i {
+  color: var(--elf-gold);
+}
+.mapSheet .zoneSelect {
+  background: #ece4da !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: var(--tinta);
+}
+.mapSheet .zoneSelect svg {
+  color: var(--gris) !important;
+}
+.mapSheet .zoneSelect select {
+  color: var(--tinta) !important;
+  color-scheme: light;
+  font-weight: 600;
+}
+.mapSheet .zoneSelect option {
+  background: #f2ece4;
+  color: #2a2420;
+}
+.mapSheet .mapLegend {
+  color: var(--gris);
+  border-color: var(--linea) !important;
+}
+.mapSheet .mapList > * {
+  border-color: var(--linea) !important;
+}
+.mapSheet .destination {
+  color: var(--tinta);
+  background: transparent;
+}
+.mapSheet .destination:hover,
+.mapSheet .destination.pointed {
+  background: #2a24200d !important;
+}
+.mapSheet .mapFlag {
+  color: var(--gris) !important;
+  font: 600 14px var(--font-num);
+}
+.mapSheet .mapName {
+  color: var(--tinta) !important;
+  font-weight: 600;
+}
+.mapSheet .mapName small {
+  color: var(--gris);
+}
+.mapSheet .mapName i {
+  height: 2px !important;
+  background: var(--granate) !important;
+  box-shadow: none !important;
+  opacity: 0.85;
+}
+.mapSheet .destination:first-child .mapName i {
+  background: var(--elf-gold) !important;
+}
+.mapSheet .destination b {
+  font: 500 20px var(--font-num);
+  color: var(--tinta);
+}
+.mapSheet .destination svg,
+.mapSheet .mapList svg {
+  color: var(--gris) !important;
+}
+.mapSheet .atlasNote {
+  color: var(--gris);
+  border-color: var(--linea) !important;
+}
+.mapSheet .atlasNote svg {
+  color: var(--elf-gold);
+}
+.mapSheet .flyAgain {
+  background: transparent !important;
+  border: 0 !important;
+  color: #8a6a12 !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.mapSheet .mapOrder,
+.mapSheet .openOrder,
+.mapSheet .openOrder b {
+  color: var(--tinta);
+}
+.mapSheet .openOrder small {
+  color: var(--gris);
+}
+
+/* Robo: el saco rebota, el Grinch entra de puntillas, tira tres veces y arrastra el saco. */
+.gStage {
+  position: relative;
+  width: min(980px, 96vw);
+  height: min(440px, 62vh);
+}
+.gSackMove {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(300px, 30vw);
+  transform-origin: 0 100%;
+  animation: gDrag 4.2s cubic-bezier(0.55, 0, 0.6, 1) both;
+}
+.gSack {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 16px 20px #0008);
+  animation:
+    gSackIn 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both,
+    gTug 4.2s ease-in-out both;
+}
+.gWalk {
+  position: absolute;
+  bottom: 0;
+  right: calc(50% - 18px);
+  width: min(230px, 24vw);
+  animation: gEnter 4.2s linear both;
+}
+.gGrinch {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 40% 100%;
+  filter: drop-shadow(0 14px 16px #0008);
+  animation: gSteps 4.2s ease-in-out both;
+}
+.gPop {
+  position: absolute;
+  top: 6%;
+  left: 40%;
+  opacity: 0;
+}
+.gPop .toy {
+  width: 56px;
+  max-width: none;
+  animation: none;
+}
+.gPop.p0 { animation: gPop0 4.2s ease-out both; }
+.gPop.p1 { animation: gPop1 4.2s ease-out both; }
+.gPop.p2 { animation: gPop2 4.2s ease-out both; }
+.gDust {
+  position: absolute;
+  left: 0;
+  right: 30%;
+  bottom: -6px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 60% 50%, #f2ece4cc, #f2ece400 70%);
+  filter: blur(4px);
+  opacity: 0;
+  transform-origin: 100% 50%;
+  animation: gDust 4.2s ease-out both;
+}
+@keyframes gSackIn {
+  from { transform: translateY(-40vh) scale(0.6); opacity: 0; }
+}
+@keyframes gTug {
+  0%, 40% { scale: 1 1; rotate: 0deg; }
+  44% { scale: 1.1 0.92; rotate: -4deg; }
+  48% { scale: 0.96 1.04; rotate: 1deg; }
+  52% { scale: 1.12 0.9; rotate: -5deg; }
+  56% { scale: 0.97 1.03; rotate: 1deg; }
+  60% { scale: 1.14 0.88; rotate: -6deg; }
+  64%, 100% { scale: 1.08 0.93; rotate: -7deg; }
+}
+@keyframes gEnter {
+  0% { transform: translateX(-75vw); }
+  34% { transform: translateX(0); }
+  44% { transform: translateX(-14px); }
+  48% { transform: translateX(-4px); }
+  52% { transform: translateX(-20px); }
+  56% { transform: translateX(-6px); }
+  60% { transform: translateX(-26px); }
+  64% { transform: translateX(-26px); }
+  100% { transform: translateX(-120vw); }
+}
+@keyframes gDrag {
+  0%, 62% { transform: none; }
+  100% { transform: translateX(-120vw) skewX(10deg); }
+}
+@keyframes gSteps {
+  0% { transform: translateY(0) rotate(0); }
+  5% { transform: translateY(-14px) rotate(4deg); }
+  10% { transform: translateY(0) rotate(0); }
+  15% { transform: translateY(-14px) rotate(-3deg); }
+  20% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-14px) rotate(4deg); }
+  30% { transform: translateY(0) rotate(0); }
+  34%, 40% { transform: rotate(0); }
+  44% { transform: rotate(-9deg); }
+  48% { transform: rotate(-3deg); }
+  52% { transform: rotate(-11deg); }
+  56% { transform: rotate(-4deg); }
+  60%, 64% { transform: rotate(-13deg); }
+  70% { transform: translateY(-8px) rotate(-10deg); }
+  76% { transform: translateY(0) rotate(-13deg); }
+  82% { transform: translateY(-8px) rotate(-10deg); }
+  88% { transform: translateY(0) rotate(-13deg); }
+  94% { transform: translateY(-8px) rotate(-10deg); }
+  100% { transform: translateY(0) rotate(-13deg); }
+}
+@keyframes gPop0 {
+  0%, 44% { opacity: 0; transform: none; }
+  46% { opacity: 1; }
+  62% { opacity: 1; transform: translate(80px, -150px) rotate(40deg); }
+  76%, 100% { opacity: 0; transform: translate(150px, 40px) rotate(120deg); }
+}
+@keyframes gPop1 {
+  0%, 52% { opacity: 0; transform: none; }
+  54% { opacity: 1; }
+  68% { opacity: 1; transform: translate(-40px, -170px) rotate(-30deg); }
+  82%, 100% { opacity: 0; transform: translate(-90px, 30px) rotate(-110deg); }
+}
+@keyframes gPop2 {
+  0%, 60% { opacity: 0; transform: none; }
+  62% { opacity: 1; }
+  74% { opacity: 1; transform: translate(130px, -110px) rotate(60deg); }
+  88%, 100% { opacity: 0; transform: translate(200px, 60px) rotate(150deg); }
+}
+@keyframes gDust {
+  0%, 62% { opacity: 0; transform: scaleX(0.2); }
+  75% { opacity: 1; }
+  100% { opacity: 0.7; transform: scaleX(1.4); }
+}
+/* Modificación con la imagen del carbón. */
+img.gCoal {
+  position: absolute;
+  width: 210px;
+  height: auto;
+  clip-path: none;
+  background: none;
+  filter: drop-shadow(0 12px 18px #000b);
+}
+.gSpark {
+  background:
+    radial-gradient(circle, #9be36a 0 3%, #0000 4%) 20% 30% / 40px 40px,
+    radial-gradient(circle, #d8ffb0 0 4%, #0000 5%) 70% 60% / 52px 52px,
+    radial-gradient(circle, #9be36a00, #7ccf4a66 50%, #0000 70%);
+}.mapSheet .zoneSelect select {
+  background: transparent !important;
+  border: 0 !important;
+}
+.gWalk {
+  right: calc(50% - 46px);
+}
