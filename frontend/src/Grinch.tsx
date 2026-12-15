@@ -84,6 +84,46 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
   )
 }
 
+/* Intento bloqueado: el Grinch choca contra el escudo de Guardian, rebota y la base queda intacta. */
+export function BlockShow({ id, code, done }: { id: string; code: string; done: () => void }) {
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  useEffect(() => {
+    const t = setTimeout(done, reduced ? 2600 : 4800)
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && done()
+    addEventListener('keydown', k)
+    return () => {
+      clearTimeout(t)
+      removeEventListener('keydown', k)
+    }
+  }, [])
+  return (
+    <div className={'gShow block' + (reduced ? ' still' : '')} role="alert">
+      <div className="gBlock">
+        {!reduced && (
+          <img className="gLunge" src="/grinch/grinch-manos.webp" alt="" aria-hidden width={420} height={746} />
+        )}
+        <span className="gShield" aria-hidden>
+          <ShieldCheck strokeWidth={1.6} />
+        </span>
+        <span className="gRipple" aria-hidden />
+        <span className="gCode" aria-hidden>
+          {code.startsWith('409') ? '409' : '✕'}
+        </span>
+        <span className="gSafe">
+          <IconArt index={0} />
+        </span>
+      </div>
+      <div className="gTitle">
+        <span className="gOh">¡Bloqueado!</span>
+        <span className="gSub">Guardian rechazó el cambio en {id} · la base no cambió</span>
+      </div>
+      <button className="gSkip" onClick={done}>
+        Saltar
+      </button>
+    </div>
+  )
+}
+
 function Code({ text }: { text: string }) {
   const [done, set] = useState(false)
   return (
@@ -131,6 +171,8 @@ export function GrinchLab({
   const [since, setSince] = useState<number | null>(null)
   const [found, setFound] = useState<{ ms: number; ids: string[] } | null>(null)
   const [tick, setTick] = useState(0)
+  /* Animación del escudo cuando el API rechaza la escritura y el hash no cambió. */
+  const [shield, setShield] = useState<null | { id: string; code: string }>(null)
   const base = useRef<Set<string>>(new Set())
   const [defA, defB] = pickTargets(board.tickets)
   const free = board.tickets.filter((t) => !t.problem && t.live)
@@ -242,7 +284,7 @@ export function GrinchLab({
       }
       const after = await getBoard()
       const u = after.tickets.find((x) => x.id === t.id)
-      setBlocked({
+      const result = {
         id: t.id,
         code,
         error,
@@ -250,7 +292,10 @@ export function GrinchLab({
         after: u?.ref.hash ?? '',
         beforeLive: t.live?.hash ?? '',
         afterLive: u?.live?.hash ?? '',
-      })
+      }
+      setBlocked(result)
+      if (code !== '200' && result.before === result.after && result.beforeLive === result.afterLive)
+        setShield({ id: t.id, code })
     } catch (e) {
       setMsg({ ok: false, text: (e as Error).message })
     } finally {
@@ -263,6 +308,8 @@ export function GrinchLab({
   return (
     <section className="paper grinch" aria-label="Ataque del Grinch">
       {scenes.length > 0 && createPortal(<GrinchShow scenes={scenes} done={() => setScenes([])} />, document.body)}
+      {shield &&
+        createPortal(<BlockShow id={shield.id} code={shield.code} done={() => setShield(null)} />, document.body)}
       <div className="row">
         <div>
           <span className="micro">Laboratorio de Guardian</span>
@@ -359,7 +406,7 @@ export function GrinchLab({
             <ShieldCheck size={16} /> Intentar el cambio
           </button>
           {blocked && (
-            <div className={'verdict' + (same ? ' ok' : ' bad')}>
+            <div className={'verdict' + (same ? ' ok' : ' bad')} key={blocked.before + blocked.code + String(shield)}>
               <h3>{same ? 'Intento bloqueado: la base no cambió' : 'Atención: el registro cambió'}</h3>
               <p>
                 {blocked.id} · {blocked.code} · «{blocked.error}»
@@ -369,7 +416,7 @@ export function GrinchLab({
                 <dd>{short(blocked.before)}</dd>
                 <dt>SHA-256 después</dt>
                 <dd>
-                  {short(blocked.after)} {same ? '✓ idénticos' : '✗ distintos'}
+                  {short(blocked.after)} <span className="vMatch">{same ? '✓ idénticos' : '✗ distintos'}</span>
                 </dd>
               </dl>
             </div>
