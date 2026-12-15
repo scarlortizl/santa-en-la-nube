@@ -99,106 +99,16 @@ export function BlockShow({ id, code, done }: { id: string; code: string; done: 
   return (
     <div className={'gShow block' + (reduced ? ' still' : '')} role="alert">
       <div className="bStage" aria-hidden>
-        <svg className="bArm" viewBox="0 0 560 300">
-          <defs>
-            <filter id="bFur" x="-20%" y="-20%" width="140%" height="140%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" />
-              <feDisplacementMap in="SourceGraphic" scale="12" />
-            </filter>
-            <filter id="bHair" x="-10%" y="-10%" width="120%" height="120%">
-              <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" />
-              <feDisplacementMap in="SourceGraphic" scale="4" />
-            </filter>
-            <linearGradient id="bSleeve" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#d3242c" />
-              <stop offset="0.55" stopColor="#a5161d" />
-              <stop offset="1" stopColor="#6e0b10" />
-            </linearGradient>
-            <radialGradient id="bSkin" cx="0.4" cy="0.35" r="0.8">
-              <stop offset="0" stopColor="#c6d94a" />
-              <stop offset="0.6" stopColor="#93ab2a" />
-              <stop offset="1" stopColor="#5d7316" />
-            </radialGradient>
-          </defs>
-          <path d="M-40 92 C60 70 130 96 190 112 L196 196 C130 214 60 226 -40 220 Z" fill="url(#bSleeve)" />
-          <path d="M-40 120 C40 112 110 124 170 140" fill="none" stroke="#ffffff22" strokeWidth="6" strokeLinecap="round" />
-          <g filter="url(#bHair)">
-            <g className="bF f4">
-              <path d="M292 184 C318 188 334 202 338 222 C340 236 336 250 330 260 C326 266 318 262 320 254 C324 240 324 226 318 214 C312 204 302 200 290 198 Z" fill="url(#bSkin)" />
-            </g>
-            <g className="bF f3">
-              <path d="M300 166 C336 166 360 184 368 212 C372 232 370 254 362 270 C358 278 348 274 350 266 C356 248 356 230 350 214 C342 196 326 186 302 182 Z" fill="url(#bSkin)" />
-            </g>
-            <g className="bF f2">
-              <path d="M304 146 C346 140 380 158 392 190 C398 212 396 236 388 254 C384 262 374 258 376 250 C382 232 382 212 374 194 C364 172 338 162 306 162 Z" fill="url(#bSkin)" />
-            </g>
-            <g className="bF f1">
-              <path d="M300 124 C346 112 390 126 410 160 C420 180 420 204 414 222 C410 230 400 228 402 218 C406 200 404 182 394 166 C380 144 346 136 304 142 Z" fill="url(#bSkin)" />
-            </g>
-            <path d="M206 116 C246 98 298 104 318 134 C336 160 330 192 300 206 C266 220 226 212 208 186 Z" fill="url(#bSkin)" />
-            <path d="M236 130 C262 124 290 130 304 146" fill="none" stroke="#5d7316" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
-            <g className="bF f0">
-              <path d="M262 114 C284 88 318 80 344 92 C354 98 348 110 338 106 C316 100 296 108 280 128 Z" fill="url(#bSkin)" />
-            </g>
-          </g>
-          <g filter="url(#bFur)">
-            <ellipse cx="200" cy="154" rx="36" ry="64" fill="#f6f1e8" />
-            <ellipse cx="208" cy="140" rx="18" ry="40" fill="#ffffff" />
-            <ellipse cx="186" cy="176" rx="16" ry="30" fill="#d9d2c4" />
-          </g>
-        </svg>
-
+        <img className="bArm" src="/grinch/mano-garra.webp" alt="" width={496} height={358} />
         <span className="bRipple" />
-        <svg className="bShield" viewBox="0 0 200 240">
-          <defs>
-            <linearGradient id="bPlum" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#7a4a78" />
-              <stop offset="0.45" stopColor="#3b1f3e" />
-              <stop offset="1" stopColor="#1c0c1f" />
-            </linearGradient>
-            <linearGradient id="bPlumIn" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#2a1230" />
-              <stop offset="0.6" stopColor="#4b2750" />
-              <stop offset="1" stopColor="#24102a" />
-            </linearGradient>
-          </defs>
-          <path d="M100 8 L184 36 C184 120 160 190 100 232 C40 190 16 120 16 36 Z" fill="url(#bPlum)" stroke="#120614" strokeWidth="3" />
-          <path d="M100 30 L164 52 C162 120 144 172 100 206 C56 172 38 120 36 52 Z" fill="url(#bPlumIn)" />
-          <path d="M100 30 L100 206 C56 172 38 120 36 52 Z" fill="#ffffff10" />
-          <path d="M44 58 C60 50 80 44 100 38" fill="none" stroke="#ffffff55" strokeWidth="4" strokeLinecap="round" />
-          <path className="bTint" d="M100 8 L184 36 C184 120 160 190 100 232 C40 190 16 120 16 36 Z" fill="#ff4040" />
-          <path className="bOk" d="M70 118 L92 140 L134 96" fill="none" stroke="#9be36a" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <span className="bShield">
+          <img src="/grinch/escudo.webp" alt="" width={274} height={386} />
+          <svg className="bOkWrap" viewBox="0 0 200 240">
+            <path className="bOk" d="M66 122 L90 146 L136 98" fill="none" stroke="#9be36a" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
         <span className="bCode">{code.startsWith('409') ? '409' : '✕'}</span>
-
-        <svg className="bSack" viewBox="0 0 320 330">
-          <defs>
-            <radialGradient id="bVel" cx="0.35" cy="0.35" r="0.85">
-              <stop offset="0" stopColor="#d8262f" />
-              <stop offset="0.6" stopColor="#9c121a" />
-              <stop offset="1" stopColor="#5a070c" />
-            </radialGradient>
-          </defs>
-          <g>
-            <rect x="96" y="14" width="96" height="62" rx="4" fill="#a3202c" />
-            <rect x="138" y="14" width="10" height="62" fill="#e2bf6a" />
-            <rect x="96" y="40" width="96" height="9" fill="#e2bf6a" />
-            <rect x="186" y="40" width="70" height="56" rx="4" fill="#b8323f" transform="rotate(8 220 68)" />
-            <rect x="215" y="40" width="8" height="56" fill="#e2bf6a" transform="rotate(8 220 68)" />
-            <rect x="52" y="54" width="72" height="54" rx="4" fill="#8f1822" transform="rotate(-10 88 80)" />
-            <rect x="84" y="54" width="8" height="54" fill="#e2bf6a" transform="rotate(-10 88 80)" />
-            <rect x="126" y="70" width="78" height="52" rx="4" fill="#c22a36" />
-            <rect x="160" y="70" width="9" height="52" fill="#e2bf6a" />
-          </g>
-          <path d="M34 128 C20 196 18 270 50 306 C110 334 220 334 278 306 C306 266 300 190 284 128 Z" fill="url(#bVel)" />
-          <path d="M70 150 C64 210 72 268 96 300" fill="none" stroke="#ffffff1c" strokeWidth="10" strokeLinecap="round" />
-          <g filter="url(#bFur)">
-            <ellipse cx="160" cy="124" rx="140" ry="26" fill="#f6f1e8" />
-          </g>
-          <path d="M100 178 C130 196 190 196 222 178" fill="none" stroke="#e7c1c7" strokeWidth="6" />
-          <path d="M160 188 C138 168 120 174 126 190 C132 204 152 196 160 188 C168 196 188 204 194 190 C200 174 182 168 160 188 Z" fill="#f0d4d8" />
-          <path d="M156 192 L146 252 M164 192 L176 248" stroke="#f0d4d8" strokeWidth="6" strokeLinecap="round" />
-        </svg>
+        <img className="bSack" src="/grinch/saco-regalos.webp" alt="" width={391} height={434} />
       </div>
       <div className="gTitle">
         <span className="gOh">¡Bloqueado!</span>
