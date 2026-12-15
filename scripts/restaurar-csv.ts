@@ -69,6 +69,11 @@ const extra = [...trusted.keys()].filter((id) => !csv.has(id) && decode(trusted.
 for (const id of extra)
   if (dropNew) plan.push({ id, op: 'remove', v: decode(trusted.get(id)!)!.v, why: 'no está en el CSV (baja)' })
 
+console.log(`Destino: ${process.env.LIVE_TABLE ? 'AWS DynamoDB (' + process.env.LIVE_TABLE + ')' : 'base LOCAL (' + (process.env.DB_PATH || '.local/taller.sqlite') + ')'}`)
+if (!trusted.size) {
+  console.log('La base de destino está vacía. Para AWS define primero LIVE_TABLE, TRUSTED_TABLE, OUTBOX_TABLE y LOG_TABLE.')
+  process.exit(1)
+}
 console.log(`CSV: ${csv.size} solicitudes · ${apply ? 'APLICANDO' : 'SIMULACIÓN'}`)
 for (const p of plan) console.log(`  ${p.id} (v${p.v} → v${p.v + 1}) ${p.why}`)
 if (!plan.length) console.log('  Nada que cambiar.')
