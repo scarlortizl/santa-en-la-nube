@@ -1753,3 +1753,284 @@ img.gCoal {
 .gWalk {
   right: calc(50% - 46px);
 }
+
+/* Octava ronda: rótulo de los años 50, Grinch de manos juntas y modales en crema. */
+.gCaption { display: none; }
+.gTitle {
+  position: absolute;
+  left: 50%;
+  top: 6vh;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 26px 70px 30px;
+  pointer-events: none;
+  text-align: center;
+  z-index: 3;
+}
+.gTitle::before {
+  content: '';
+  position: absolute;
+  inset: -30px -10px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, #fff6e033 0%, #fff6e014 45%, #0000 70%);
+}
+.gOh {
+  display: block;
+  font: 400 clamp(64px, 10vw, 128px)/1.1 'Pinyon Script', cursive;
+  color: #f4ead6;
+  transform: rotate(-8deg);
+  padding: 0 0.25em;
+  text-shadow:
+    1px 1px 0 #6b5a45,
+    2px 2px 0 #5e4e3b,
+    3px 3px 0 #514332,
+    4px 4px 0 #44382a,
+    5px 5px 0 #382e22,
+    6px 7px 14px #000c;
+  clip-path: inset(-20% 100% -20% 0);
+  animation: gWrite 1.3s cubic-bezier(0.5, 0, 0.4, 1) 0.15s forwards;
+}
+.gSub {
+  font: 600 clamp(15px, 1.7vw, 21px) 'Cormorant Garamond', serif;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: #f4ead6;
+  text-shadow: 0 2px 8px #000;
+  opacity: 0;
+  animation: gFadeUp 0.6s ease-out 1.3s forwards;
+}
+.gShow {
+  background:
+    radial-gradient(circle at 50% 30%, #0000 0, #0000 18%, #00000040 60%),
+    radial-gradient(circle at 50% 55%, #0b160db3, #030604f0);
+}
+@keyframes gWrite {
+  to { clip-path: inset(-20% -10% -20% 0); }
+}
+@keyframes gFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.gStage { margin-top: 18vh; }
+.gMorph { margin-top: 22vh; }
+
+/* Modificación: el Grinch sube, junta los dedos, el aura verde tiñe el regalo y aparece el carbón. */
+.gRise {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(300px, 32vw);
+  height: auto;
+  translate: -50% 0;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse 48% 46% at 50% 42%, #000 58%, #0000 100%);
+  mask-image: radial-gradient(ellipse 48% 46% at 50% 42%, #000 58%, #0000 100%);
+  animation: gRise 4.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.gAura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 360px;
+  height: 360px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #8ff05acc 0%, #5fbf3a55 40%, #0000 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  z-index: 1;
+  animation: gAura 4.4s ease-out both;
+}
+.gMorph .gGift,
+.gMorph .gCoal,
+.gMorph .gSpark {
+  z-index: 2;
+}
+.gGift .toy {
+  animation: gToCoal2 4.4s ease-in-out both;
+}
+img.gCoal {
+  animation: gCoalIn2 4.4s ease-out both;
+}
+.gSpark {
+  animation: gSpark2 4.4s ease-out both;
+}
+@keyframes gRise {
+  0% { transform: translateY(70vh); }
+  22% { transform: translateY(0); }
+  28% { transform: translateY(0) rotate(-1.5deg); }
+  32% { transform: translateY(0) rotate(1.5deg); }
+  36% { transform: translateY(0) rotate(-1.5deg); }
+  40%, 78% { transform: translateY(0) rotate(0); }
+  100% { transform: translateY(80vh); }
+}
+@keyframes gAura {
+  0%, 30% { opacity: 0; transform: scale(0.2); }
+  48% { opacity: 1; transform: scale(1); }
+  70% { opacity: 0.6; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes gToCoal2 {
+  0%, 34% { opacity: 1; transform: none; filter: none; }
+  44% { filter: hue-rotate(95deg) saturate(1.6) drop-shadow(0 0 18px #8ff05a); transform: rotate(-5deg); }
+  48% { transform: rotate(5deg) scale(1.04); }
+  52% { transform: rotate(-6deg); }
+  56% { opacity: 1; transform: rotate(4deg) scale(1.05); filter: hue-rotate(95deg) saturate(1.8) drop-shadow(0 0 26px #8ff05a); }
+  64%, 100% { opacity: 0; transform: scale(0.5); filter: brightness(0.2); }
+}
+@keyframes gCoalIn2 {
+  0%, 58% { opacity: 0; transform: scale(0.4) rotate(-10deg); }
+  72% { opacity: 1; transform: scale(1.12) rotate(2deg); }
+  80%, 100% { opacity: 1; transform: none; }
+}
+@keyframes gSpark2 {
+  0%, 52% { opacity: 0; transform: scale(0.3); }
+  64% { opacity: 1; transform: scale(1.1); }
+  86%, 100% { opacity: 0; transform: scale(1.6); }
+}
+
+/* Modales con el estilo actual: crema translúcido, encabezado ilustrado y controles claros. */
+dialog {
+  background: #e6dccff2;
+  color: #2a2420;
+  border: 0;
+  box-shadow: 0 30px 90px #000a;
+  backdrop-filter: blur(14px);
+}
+dialog::backdrop {
+  background: #0b160d99;
+}
+dialog .modal p,
+dialog .modal small {
+  color: #4f4943;
+}
+dialog .cap {
+  background: #d3c0b8;
+  border-bottom: 1px solid #2a24201f;
+}
+dialog .cap:before {
+  mask-image: linear-gradient(90deg, transparent 38%, #000 72%);
+  opacity: 0.95;
+}
+dialog .cap h2,
+.finTheme dialog .cap h2 {
+  font: 600 34px/1.05 'Cormorant Garamond', serif;
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+  color: #2a2420;
+  text-shadow: none;
+}
+dialog .cap h2::first-letter {
+  font: 400 1.6em/0.8 'Pinyon Script', cursive;
+  color: var(--granate);
+}
+dialog .cap .micro,
+.finTheme dialog .cap .micro {
+  color: #6f2a2f;
+  text-shadow: none;
+}
+dialog .cap .square {
+  background: #f2ece4;
+  color: #2a2420;
+  border: 1px solid #2a242026;
+}
+dialog label {
+  color: #2a2420;
+}
+dialog input,
+dialog select,
+dialog textarea {
+  background: #f2ece4;
+  color: #2a2420;
+  border: 1px solid #2a242033;
+  border-radius: 999px;
+  color-scheme: light;
+}
+dialog textarea {
+  border-radius: 16px;
+}
+dialog option {
+  background: #f2ece4;
+  color: #2a2420;
+}
+dialog .select svg {
+  color: #6f6a64;
+}
+dialog .choices {
+  background: #ece4dacc;
+  border: 1px solid #2a24201a;
+  border-radius: 999px;
+}
+dialog .choices button {
+  border-radius: 999px;
+  color: #2a2420;
+  background: transparent;
+}
+dialog .choices button[aria-pressed='true'] {
+  background: var(--granate);
+  color: #fff;
+  box-shadow: none;
+}
+dialog .notice {
+  background: #e2c4bf;
+  color: #5a121a;
+}
+dialog .switch {
+  color: #2a2420;
+}
+dialog .switch i {
+  background: #c9bfb2;
+}
+dialog .btn:not(.red):not(.primary) {
+  background: transparent;
+  color: #6b4f0a;
+  border: 1px solid #b08a2a;
+}
+dialog .btn.red,
+dialog .btn.primary {
+  background: var(--granate);
+  border-color: var(--granate);
+  color: #fff;
+}
+/* Evidencia sobre crema: textos oscuros. */
+dialog .evidence,
+dialog .evidence .evHead span,
+dialog .evidence > div > span:first-child,
+dialog .evTimes,
+dialog .evHashes dt,
+.finTheme dialog p {
+  color: #5c564f;
+}
+dialog .evidence > div {
+  border-color: #2a24201f;
+}
+dialog .evidence b,
+dialog .evHashes dd,
+.finTheme dialog b,
+.finTheme dialog strong,
+.finTheme dialog h3 {
+  color: #2a2420;
+}
+dialog .evidence .diff {
+  background: #7b1c251f;
+}
+dialog .evidence .diff span:last-child {
+  color: var(--granate);
+}
+dialog .hash {
+  background: #ece4da;
+  color: #2a2420;
+}
+dialog .hash code,
+dialog .hash small,
+dialog .hash b,
+dialog .changes b,
+dialog .changes span {
+  color: #2a2420;
+}.gRise {
+  top: -185px;
+  width: 300px;
+}

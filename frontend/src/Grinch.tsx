@@ -29,7 +29,7 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
   const s = scenes[i]
   useEffect(() => {
-    const t = setTimeout(() => (i + 1 < scenes.length ? step(i + 1) : done()), reduced ? 2600 : s?.kind === 'delete' ? 4300 : 3300)
+    const t = setTimeout(() => (i + 1 < scenes.length ? step(i + 1) : done()), reduced ? 2600 : s?.kind === 'delete' ? 4600 : 4400)
     return () => clearTimeout(t)
   }, [i])
   useEffect(() => {
@@ -40,8 +40,8 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
   if (!s) return null
   const caption =
     s.kind === 'delete'
-      ? `¡El Grinch se robó ${s.id}!` + ' (' + show(s.gift) + ')'
-      : `¡El Grinch convirtió ${show(s.gift)} de ${s.id} en carbón!`
+      ? `El Grinch se robó ${s.id} · ${show(s.gift)}`
+      : `El Grinch convirtió ${show(s.gift)} de ${s.id} en carbón`
   return (
     <div className={'gShow ' + s.kind + (reduced ? ' still' : '')} role="alert" key={i}>
       {!reduced && s.kind === 'delete' && (
@@ -62,7 +62,8 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
       )}
       {!reduced && s.kind === 'modify' && (
         <div className="gMorph">
-          <img className="gHand" src="/grinch/grinch.webp" alt="" aria-hidden width={425} height={436} />
+          <img className="gRise" src="/grinch/grinch-manos.webp" alt="" aria-hidden width={420} height={746} />
+          <span className="gAura" aria-hidden />
           <span className="gGift">
             <IconArt index={0} />
           </span>
@@ -70,7 +71,12 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
           <span className="gSpark" aria-hidden />
         </div>
       )}      {reduced && <img className="gStill" src="/grinch/grinch.webp" alt="" aria-hidden />}
-      <p className="gCaption">{caption}</p>
+      <div className="gTitle">
+        <span className="gOh">
+          ¡Oh no!
+        </span>
+        <span className="gSub">{caption}</span>
+      </div>
       <button className="gSkip" onClick={done}>
         Saltar
       </button>
