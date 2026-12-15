@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Check, Copy, FlaskConical, ShieldCheck, Terminal, TriangleAlert } from 'lucide-react'
 import type { Board, Ticket } from '../../backend/shared/model'
 import { act, getBoard } from './api'
-import { show } from './ui'
+import { IconArt, show } from './ui'
 
 /* Tabla Operativa del despliegue en AWS (pila "santa"). Se puede cambiar con VITE_TABLA_OPERATIVA. */
 export const TABLA_OPERATIVA = import.meta.env.VITE_TABLA_OPERATIVA || 'santa-Operativa-CN5JO72L1F4D'
@@ -17,6 +18,59 @@ function pickTargets(tickets: Ticket[]) {
   const a = free.find((t) => t.id === MODIFY) ?? free[0]
   const b = free.find((t) => t.id === DELETE && t.id !== a?.id) ?? free.find((t) => t.id !== a?.id)
   return [a, b] as const
+}
+
+type Kind = 'delete' | 'modify'
+type Scene = { kind: Kind; id: string; gift: string }
+
+/* Escena animada: el Grinch se roba los regalos (eliminación) o convierte uno en carbón (modificación). */
+export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void }) {
+  const [i, step] = useState(0)
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  const s = scenes[i]
+  useEffect(() => {
+    const t = setTimeout(() => (i + 1 < scenes.length ? step(i + 1) : done()), reduced ? 2600 : 3200)
+    return () => clearTimeout(t)
+  }, [i])
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && done()
+    addEventListener('keydown', k)
+    return () => removeEventListener('keydown', k)
+  }, [])
+  if (!s) return null
+  const caption =
+    s.kind === 'delete'
+      ? `¡El Grinch se robó ${s.id}!` + ' (' + show(s.gift) + ')'
+      : `¡El Grinch convirtió ${show(s.gift)} de ${s.id} en carbón!`
+  return (
+    <div className={'gShow ' + s.kind + (reduced ? ' still' : '')} role="alert" key={i}>
+      {!reduced && s.kind === 'delete' && (
+        <div className="gGrab">
+          <img className="gHand" src="/grinch/grinch.webp" alt="" aria-hidden width={425} height={436} />
+          <div className="gGifts">
+            {[0, 1, 2, 3].map((n) => (
+              <IconArt key={n} index={0} />
+            ))}
+          </div>
+        </div>
+      )}
+      {!reduced && s.kind === 'modify' && (
+        <div className="gMorph">
+          <img className="gHand" src="/grinch/grinch.webp" alt="" aria-hidden width={425} height={436} />
+          <span className="gGift">
+            <IconArt index={0} />
+          </span>
+          <span className="gCoal" aria-hidden />
+          <span className="gSpark" aria-hidden />
+        </div>
+      )}
+      {reduced && <img className="gStill" src="/grinch/grinch.webp" alt="" aria-hidden />}
+      <p className="gCaption">{caption}</p>
+      <button className="gSkip" onClick={done}>
+        Saltar
+      </button>
+    </div>
+  )
 }
 
 function Code({ text }: { text: string }) {
@@ -67,7 +121,36 @@ export function GrinchLab({
   const [found, setFound] = useState<{ ms: number; ids: string[] } | null>(null)
   const [tick, setTick] = useState(0)
   const base = useRef<Set<string>>(new Set())
-  const [a, b] = pickTargets(board.tickets)
+  const [defA, defB] = pickTargets(board.tickets)
+  const free = board.tickets.filter((t) => !t.problem && t.live)
+  /* Por un botón: tipo de ataque (0 ambos, 1 robar, 2 carbón) e IDs elegidos. */
+  const [kind, setKind] = useState(0)
+  const [modId, setModId] = useState(defA?.id ?? '')
+  const [delId, setDelId] = useState(defB?.id ?? '')
+  const a = kind !== 1 ? free.find((t) => t.id === modId.trim().toUpperCase()) : undefined
+  const b = kind !== 2 ? free.find((t) => t.id === delId.trim().toUpperCase()) : undefined
+  /* Cada incidente nuevo (por botón o por la terminal) dispara la animación del Grinch. */
+  const seen = useRef<Set<string> | null>(null)
+  const [scenes, setScenes] = useState<Scene[]>([])
+  useEffect(() => {
+    const open = board.incidents.filter((e) => !e.closed)
+    if (!seen.current) {
+      seen.current = new Set(open.map((e) => e.key))
+      return
+    }
+    const fresh = open.filter((e) => !seen.current!.has(e.key))
+    fresh.forEach((e) => seen.current!.add(e.key))
+    if (fresh.length)
+      setScenes(
+        fresh
+          .map((e) => ({
+            kind: (e.kind === 'Eliminación' ? 'delete' : 'modify') as Kind,
+            id: e.id,
+            gift: e.expected.data?.regalo ?? 'regalo',
+          }))
+          .sort((x, y) => (x.kind === y.kind ? 0 : x.kind === 'delete' ? -1 : 1)),
+      )
+  }, [board])
 
   useEffect(() => {
     watch(mode === 0)
@@ -95,7 +178,9 @@ export function GrinchLab({
   ].join('\n')
 
   async function launch() {
-    if (!a) return
+    if (kind !== 1 && !a) return setMsg({ ok: false, text: 'Elige un ID válido y sin incidentes para cambiar a carbón.' })
+    if (kind !== 2 && !b) return setMsg({ ok: false, text: 'Elige un ID válido y sin incidentes para robar.' })
+    if (a && b && a.id === b.id) return setMsg({ ok: false, text: 'Usa dos solicitudes distintas.' })
     setBusy(true)
     setMsg(null)
     try {
@@ -103,11 +188,14 @@ export function GrinchLab({
       await act({
         op: 'simulate',
         targets: [
-          { id: a.id, v: a.ref.v, kind: 'modify' },
+          ...(a ? [{ id: a.id, v: a.ref.v, kind: 'modify' as const }] : []),
           ...(b ? [{ id: b.id, v: b.ref.v, kind: 'delete' as const }] : []),
         ],
       })
-      setMsg({ ok: true, text: `Ataque lanzado sobre ${a.id}${b ? ' y ' + b.id : ''}. Guardian ya lo registró abajo.` })
+      setMsg({
+        ok: true,
+        text: `Ataque lanzado sobre ${[a?.id, b?.id].filter(Boolean).join(' y ')}. Guardian ya lo registró abajo.`,
+      })
     } catch (e) {
       const m = (e as Error).message
       setMsg({
@@ -163,6 +251,7 @@ export function GrinchLab({
   const same = blocked && blocked.before === blocked.after && blocked.beforeLive === blocked.afterLive
   return (
     <section className="paper grinch" aria-label="Ataque del Grinch">
+      {scenes.length > 0 && createPortal(<GrinchShow scenes={scenes} done={() => setScenes([])} />, document.body)}
       <div className="row">
         <div>
           <span className="micro">Laboratorio de Guardian</span>
@@ -210,16 +299,40 @@ export function GrinchLab({
       {mode === 1 && (
         <div className="grinchBody">
           <p>
-            La app hace el ataque por ti: modifica <b>{a ? `${a.id} (${show(a.ref.data!.regalo)})` : '—'}</b>
-            {b && (
-              <>
-                {' '}
-                y elimina <b>{b.id}</b>
-              </>
-            )}{' '}
-            en la copia operativa. La versión autorizada no se toca.
+            La app hace el ataque por ti sobre la copia operativa. La versión autorizada no se toca. Elige qué
+            hará el Grinch:
           </p>
-          <button className="btn red" disabled={busy || !a} onClick={launch}>
+          <div className="choices grinchKinds" role="radiogroup" aria-label="Qué hace el Grinch">
+            {['Ambos', 'Robar regalos (eliminación)', 'Cambiar a carbón (modificación)'].map((n, i) => (
+              <button key={n} role="radio" aria-checked={kind === i} onClick={() => setKind(i)}>
+                {n}
+              </button>
+            ))}
+          </div>
+          <datalist id="grinchIds">
+            {free.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.ref.data!.nombre} {t.ref.data!.apellido} · {show(t.ref.data!.regalo)} · {t.ref.data!.ciudad}
+              </option>
+            ))}
+          </datalist>
+          <div className="grinchIds">
+            {kind !== 1 && (
+              <label>
+                Cambiar a carbón
+                <input list="grinchIds" value={modId} onChange={(e) => setModId(e.target.value)} />
+                <small>{a ? `${a.ref.data!.nombre} · ${show(a.ref.data!.regalo)}` : 'ID no disponible'}</small>
+              </label>
+            )}
+            {kind !== 2 && (
+              <label>
+                Robar
+                <input list="grinchIds" value={delId} onChange={(e) => setDelId(e.target.value)} />
+                <small>{b ? `${b.ref.data!.nombre} · ${show(b.ref.data!.regalo)}` : 'ID no disponible'}</small>
+              </label>
+            )}
+          </div>
+          <button className="btn red" disabled={busy} onClick={launch}>
             <FlaskConical size={16} /> Lanzar ataque
           </button>
         </div>

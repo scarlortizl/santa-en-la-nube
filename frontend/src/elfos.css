@@ -1205,3 +1205,241 @@ dialog .evidence .diff span:last-child {
 dialog .evHashes dd {
   color: #fbf6ee;
 }
+/* Sexta ronda: contraste en Guardian, fondo de pino visible y animación del Grinch. */
+.winter {
+  background:
+    radial-gradient(ellipse at 50% 0%, #0000 0%, #050d0740 80%),
+    linear-gradient(180deg, #0b160d33 0%, #0b160d1a 50%, #070f0940 100%),
+    url(/portal/assets/pine-bg.jpg) center / cover no-repeat fixed;
+}
+.finTheme .stack.pane {
+  gap: 34px;
+}
+.finTheme .paper,
+.finTheme .guardianSummary,
+.paper.grinch {
+  background: #ddd2c4d9;
+}
+.finTheme .guardianSummary.warning {
+  background: #d9b9b4e0;
+}
+.finTheme .compare > div {
+  background: #e2c4bf;
+  color: #5a121a;
+}
+.finTheme .compare > div:last-child {
+  background: #c9d3c3;
+  color: #1f3a2a;
+}
+.finTheme .compare small,
+.finTheme .compare strong,
+.finTheme .compare span {
+  color: inherit;
+}
+.finTheme dialog h2,
+.finTheme dialog h3,
+.finTheme dialog b,
+.finTheme dialog strong,
+dialog .hash code {
+  color: #fbf6ee;
+}
+.finTheme dialog p,
+.finTheme dialog small,
+.finTheme dialog .micro,
+.finTheme dialog .eyebrow,
+dialog .hash small,
+dialog .hash b,
+dialog .changes b,
+dialog .changes span {
+  color: #d9d1c6;
+}
+.grinchKinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.grinchKinds button {
+  border: 1px solid #2a242033;
+  background: transparent;
+  color: var(--tinta);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: 600 14px DM, sans-serif;
+  cursor: pointer;
+}
+.grinchKinds button[aria-checked='true'] {
+  background: var(--granate);
+  border-color: var(--granate);
+  color: #fff;
+}
+.grinchIds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.grinchIds label {
+  display: grid;
+  gap: 5px;
+  font: 600 14px DM, sans-serif;
+  color: var(--tinta);
+}
+.grinchIds input {
+  width: 220px;
+  border: 1px solid #2a242040;
+  background: #f2ece4;
+  color: var(--tinta);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font: 500 15px var(--font-num);
+}
+.grinchIds small {
+  font-weight: 500;
+  color: var(--gris);
+}
+.gShow {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 55%, #0b160d99, #050a06e6);
+  overflow: hidden;
+  animation: gFade 0.3s ease-out;
+}
+.gCaption {
+  position: absolute;
+  bottom: 12vh;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #7b1c25;
+  color: #fff;
+  font: 700 clamp(16px, 2.2vw, 24px) DM, sans-serif;
+  text-align: center;
+  max-width: 90vw;
+}
+.gSkip {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  border: 1px solid #e8c873;
+  background: transparent;
+  color: #e8c873;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font: 600 14px DM, sans-serif;
+  cursor: pointer;
+}
+.gHand {
+  position: absolute;
+  width: min(34vw, 380px);
+  height: auto;
+  filter: drop-shadow(0 18px 30px #0009);
+}
+.gGrab {
+  position: relative;
+  width: min(70vw, 620px);
+  height: 340px;
+  animation: gSteal 3.2s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.gGrab .gHand {
+  right: -6%;
+  top: -46%;
+  animation: gHandIn 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.gGifts {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+.gGifts .toy {
+  width: 110px;
+  max-width: none;
+  animation: gBounce 0.5s ease-out both;
+}
+.gGifts .toy:nth-child(2) { animation-delay: 0.08s; }
+.gGifts .toy:nth-child(3) { animation-delay: 0.16s; }
+.gGifts .toy:nth-child(4) { animation-delay: 0.24s; }
+.gMorph {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: grid;
+  place-items: center;
+}
+.gMorph .gHand {
+  right: -70%;
+  top: -60%;
+  animation: gTouch 2.2s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+.gGift .toy {
+  width: 200px;
+  max-width: none;
+  animation: gToCoal 3.2s ease-in-out both;
+}
+.gCoal {
+  position: absolute;
+  width: 170px;
+  height: 130px;
+  background:
+    radial-gradient(circle at 32% 30%, #6b6b6b 0 6%, #0000 7%),
+    radial-gradient(circle at 60% 45%, #4d4d4d 0 5%, #0000 6%),
+    radial-gradient(circle at 45% 70%, #555 0 4%, #0000 5%),
+    radial-gradient(ellipse at 40% 35%, #3b3b3b, #121212 70%);
+  clip-path: polygon(8% 38%, 22% 12%, 48% 4%, 74% 10%, 94% 34%, 96% 66%, 78% 90%, 50% 98%, 20% 88%, 4% 64%);
+  filter: drop-shadow(0 10px 16px #000a);
+  opacity: 0;
+  animation: gCoalIn 3.2s ease-in-out both;
+}
+.gSpark {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #f2d586 0 3%, #0000 4%) 20% 30% / 40px 40px,
+    radial-gradient(circle, #fff3c4 0 4%, #0000 5%) 70% 60% / 52px 52px,
+    radial-gradient(circle, #f2d58600, #f2d58655 50%, #0000 70%);
+  opacity: 0;
+  animation: gSpark 3.2s ease-out both;
+}
+.gShow.still {
+  gap: 18px;
+}
+.gStill {
+  width: min(40vw, 320px);
+  margin-bottom: 120px;
+}
+@keyframes gFade { from { opacity: 0; } }
+@keyframes gHandIn { from { transform: translate(70vw, -30vh) rotate(-12deg); } }
+@keyframes gBounce { from { transform: translateY(60px) scale(0.6); opacity: 0; } }
+@keyframes gSteal {
+  0%, 42% { transform: none; }
+  100% { transform: translate(115vw, -70vh) rotate(8deg); }
+}
+@keyframes gTouch {
+  0% { transform: translate(60vw, -40vh); }
+  40%, 55% { transform: translate(-28%, 18%); }
+  100% { transform: translate(60vw, -40vh); }
+}
+@keyframes gToCoal {
+  0%, 35% { opacity: 1; transform: none; filter: none; }
+  42% { transform: rotate(-6deg) scale(1.06); }
+  48% { transform: rotate(6deg) scale(1.04); }
+  60% { opacity: 0; transform: scale(0.6); filter: grayscale(1) brightness(0.3); }
+  100% { opacity: 0; }
+}
+@keyframes gCoalIn {
+  0%, 52% { opacity: 0; transform: scale(0.4); }
+  70% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes gSpark {
+  0%, 40% { opacity: 0; transform: scale(0.3); }
+  55% { opacity: 1; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(1.4); }
+}
