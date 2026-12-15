@@ -2034,3 +2034,71 @@ dialog .changes span {
   top: -185px;
   width: 300px;
 }
+/* Grinch de manos juntas más grande; las manos quedan a la altura del regalo. */
+.gRise {
+  --gw: min(500px, 52vh, 80vw);
+  width: var(--gw);
+  top: calc(150px - 1.1 * var(--gw));
+}
+.gAura {
+  width: 460px;
+  height: 460px;
+}
+/* Modificación: Grinch gigante que emerge desde el borde inferior real de la ventana. */
+.gRise {
+  position: fixed;
+  left: 50%;
+  top: auto;
+  bottom: 0;
+  height: 92vh;
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+  -webkit-mask-image: radial-gradient(ellipse 52% 60% at 50% 45%, #000 70%, #0000 100%);
+  mask-image: radial-gradient(ellipse 52% 60% at 50% 45%, #000 70%, #0000 100%);
+  animation: gRiseUp 4.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.gMorph .gGift,
+.gMorph .gCoal,
+.gMorph .gSpark,
+.gMorph .gAura {
+  position: fixed;
+  left: 50%;
+  top: 66vh;
+  translate: -50% -50%;
+}
+.gMorph .gGift .toy {
+  width: 30vh;
+}
+.gMorph img.gCoal {
+  width: 30vh;
+}
+.gMorph .gSpark {
+  width: 44vh;
+  height: 44vh;
+}
+.gMorph .gAura {
+  width: 70vh;
+  height: 70vh;
+}
+@keyframes gRiseUp {
+  0% { transform: translateY(100%); }
+  22% { transform: translateY(6%); }
+  28% { transform: translateY(6%) rotate(-1deg); }
+  32% { transform: translateY(6%) rotate(1deg); }
+  36% { transform: translateY(6%) rotate(-1deg); }
+  40%, 80% { transform: translateY(6%) rotate(0); }
+  100% { transform: translateY(100%); }
+}
+.gTitle::before {
+  inset: -20px -60px;
+  background: radial-gradient(ellipse at 50% 50%, #000000b3 0%, #00000080 50%, #0000 75%);
+}
+.gSub {
+  color: #fbf3e2;
+  font-size: clamp(17px, 2vw, 24px);
+  text-shadow:
+    0 1px 0 #000,
+    0 2px 10px #000,
+    0 0 22px #000;
+}
