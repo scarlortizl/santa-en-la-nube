@@ -47,7 +47,8 @@ import {
   Wave,
 } from './ui'
 import { getBoard, act, cloud } from './api'
-import { Details, GiftForm, Guardian, Reports, Simulator, download, type Run } from './panels'
+import { Details, GiftForm, Guardian, Simulator, download, type Run } from './panels'
+import { Reports } from './Reports'
 import './style.css'
 import './workshop.css'
 import './elfos.css'
@@ -199,7 +200,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
   if (!board)
     return (
       <div className={motionOn ? 'start' : 'start still'}>
-        <Elf className="loadingElf" />
+        <Elf pose="wave" className="loadingElf" />
         <Brand />
         {fault ? (
           <button className="btn" onClick={refresh}>
@@ -440,7 +441,9 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                 </button>
               )}
               {screen === 2 ? (
-                <Guardian report={report} board={board} run={run} />
+                <div className="finTheme">
+                  <Guardian report={report} board={board} run={run} />
+                </div>
               ) : screen === 3 ? (
                 <Reports all={tickets} filter={(c) => navigate(1, c)} />
               ) : (
@@ -589,8 +592,8 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                       {num(matches.length)}
                     </span>
                     {screen === 0 ? (
-                      <button className="link" onClick={() => navigate(1)}>
-                        Ver todas <ArrowRight size={15} />
+                      <button className="credLink" onClick={() => navigate(1)}>
+                        Ver todas <ArrowUpRight size={16} />
                       </button>
                     ) : (
                       <div className="flex">

@@ -126,7 +126,7 @@ export function Room({
           <i className="shine e" />
         </div>
       </div>
-      <Elf pose={screen % 2 ? 'peek' : 'secret'} className="heroElf" />
+      <Elf pose={(['pair', 'hang', 'secret', 'wave'] as const)[screen]} className="heroElf" />
       <div className="intro">
         <div className="season">
           <Snowflake size={17} />

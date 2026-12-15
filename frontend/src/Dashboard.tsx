@@ -1,42 +1,98 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'motion/react'
-import { AlertTriangle, ArrowRight, Clock3, Gift, PackageOpen, ShieldCheck, Truck } from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { states, type Ticket } from '../../backend/shared/model'
 import { Count, labels, num, show } from './ui'
 import { Elf } from './Elf'
 
-/* Panel de resumen: tarjetas claras sobre el pueblo nocturno, con datos reales del tablero. */
-const colors = ['#a8740f', '#c8202f', '#2f6fb0', '#1f7a55', '#6b4fa0']
+/* Resumen minimalista (estilo app financiera) con datos reales del tablero. */
+export const dots = ['#c9a227', '#7b1c25', '#a8766f', '#6f6a64', '#2a2420']
 const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+const periods = [
+  ['Todo', 0],
+  ['30 días', 30],
+  ['7 días', 7],
+  ['Hoy', 1],
+] as const
+const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0)
+const day = (iso: string) => {
+  const [, m, d] = iso.split('-')
+  return Number(d) + ' ' + months[Number(m) - 1]
+}
+const today = () => {
+  const d = new Date()
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+}
+const addDays = (iso: string, n: number) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10)
 
-function Donut({ values }: { values: number[] }) {
-  const total = values.reduce((a, b) => a + b, 0) || 1
-  const r = 52,
-    c = 2 * Math.PI * r
-  let offset = 0
+/* Curva suave (Catmull-Rom → Bézier) con punto en el máximo. */
+export function LineChart({ points, label }: { points: { x: string; y: number }[]; label: string }) {
+  const W = 560,
+    H = 150,
+    P = 10
+  if (points.length < 2)
+    return (
+      <p className="chartEmpty" role="note">
+        No hay suficientes días con solicitudes para dibujar la curva.
+      </p>
+    )
+  const max = Math.max(1, ...points.map((p) => p.y))
+  const xy = points.map((p, i) => [P + (i / (points.length - 1)) * (W - 2 * P), H - P - (p.y / max) * (H - 2 * P)])
+  let d = `M${xy[0][0]},${xy[0][1]}`
+  for (let i = 0; i < xy.length - 1; i++) {
+    const p0 = xy[i - 1] ?? xy[i],
+      p1 = xy[i],
+      p2 = xy[i + 1],
+      p3 = xy[i + 2] ?? p2
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]
+    d += ` C${c1[0]},${Math.min(H - P, c1[1])} ${c2[0]},${Math.min(H - P, c2[1])} ${p2[0]},${p2[1]}`
+  }
+  const top = points.findIndex((p) => p.y === max)
+  const mid = Math.floor((points.length - 1) / 2)
   return (
-    <svg viewBox="0 0 140 140" className="donut" role="img" aria-label="Solicitudes por estado de entrega">
-      <circle cx="70" cy="70" r={r} fill="none" stroke="#efe6d6" strokeWidth="20" />
-      {values.map((v, i) => {
-        const len = (v / total) * c
-        const el = (
-          <circle
-            key={i}
-            cx="70"
-            cy="70"
-            r={r}
-            fill="none"
-            stroke={colors[i]}
-            strokeWidth="20"
-            strokeDasharray={`${Math.max(0, len - 2)} ${c}`}
-            strokeDashoffset={-offset}
-            transform="rotate(-90 70 70)"
-          />
-        )
-        offset += len
-        return el
-      })}
-    </svg>
+    <figure className="line" aria-label={label}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={label}>
+        <line x1={P} x2={W - P} y1={H - P} y2={H - P} className="axis" />
+        <path d={d} className="curve" />
+      </svg>
+      <span
+        className="peak"
+        style={{ left: (xy[top][0] / W) * 100 + '%', top: (xy[top][1] / H) * 100 + '%' }}
+        title={`${points[top].x}: ${num(max)}`}
+      />
+      <figcaption>
+        <span>{points[0].x}</span>
+        <span>{points[mid].x}</span>
+        <span>{points[points.length - 1].x}</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+export function Rows({ rows }: { rows: { label: string; value: string; dot?: string; onClick?: () => void }[] }) {
+  return (
+    <ul className="rows">
+      {rows.map((r) => (
+        <li key={r.label}>
+          <button onClick={r.onClick} disabled={!r.onClick}>
+            <span>
+              {r.dot && <i style={{ background: r.dot }} />}
+              {r.label}
+            </span>
+            <b>{r.value}</b>
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function CredLink({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
+  return (
+    <button className="credLink" onClick={onClick}>
+      {children} <ArrowUpRight size={16} />
+    </button>
   )
 }
 
@@ -53,145 +109,144 @@ export function Dashboard({
   filter: (state: string, country?: string) => void
   guardian: () => void
 }) {
-  const [tab, setTab] = useState<'pais' | 'mes'>('pais')
-  const byState = states.map((s) => tickets.filter((t) => t.ref.data!.estado_entrega === s).length)
-  const total = tickets.length
-  const bars = useMemo(() => {
+  const [country, setCountry] = useState('')
+  const [period, setPeriod] = useState(0)
+  const countries = useMemo(() => [...new Set(tickets.map((t) => t.ref.data!.pais))].sort(), [tickets])
+  const now = today()
+  const from = period ? addDays(now, 1 - period) : ''
+  const list = useMemo(
+    () =>
+      tickets.filter((t) => {
+        const g = t.ref.data!
+        return (!country || g.pais === country) && (!from || g.fecha_solicitud >= from)
+      }),
+    [tickets, country, from],
+  )
+  const total = list.length
+  const by = states.map((s) => list.filter((t) => t.ref.data!.estado_entrega === s).length)
+  const blocked = list.filter((t) => t.problem).length
+  const series = useMemo(() => {
     const map = new Map<string, number>()
-    for (const t of tickets) {
-      const g = t.ref.data!
-      const k = tab === 'pais' ? g.pais : g.fecha_solicitud.slice(0, 7)
-      map.set(k, (map.get(k) ?? 0) + 1)
+    for (const t of list) {
+      const f = t.ref.data!.fecha_solicitud
+      map.set(f, (map.get(f) ?? 0) + 1)
     }
-    const list = [...map.entries()]
-    if (tab === 'pais') list.sort((a, b) => b[1] - a[1])
-    else list.sort((a, b) => a[0].localeCompare(b[0]))
-    return list.slice(0, tab === 'pais' ? 8 : 12)
-  }, [tickets, tab])
-  const peak = Math.max(1, ...bars.map((b) => b[1]))
-  const kpis = [
-    { label: 'Solicitudes', value: total, note: 'en el taller', Icon: Gift, state: '' },
-    { label: 'Pendientes', value: byState[0], note: 'por preparar', Icon: Clock3, state: states[0] },
-    { label: 'En preparación', value: byState[1], note: 'en manos de los elfos', Icon: PackageOpen, state: states[1] },
-    { label: 'Enviados', value: byState[3], note: 'en el trineo', Icon: Truck, state: states[3] },
-  ]
+    const keys = [...map.keys()].sort()
+    if (!keys.length) return []
+    const out: { x: string; y: number }[] = []
+    for (let d = keys[0]; d <= keys[keys.length - 1]; d = addDays(d, 1)) out.push({ x: day(d), y: map.get(d) ?? 0 })
+    return out
+  }, [list])
+  const peak = series.reduce((a, b) => (b.y > a.y ? b : a), { x: '—', y: 0 })
+  const topCountry = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const t of list) m.set(t.ref.data!.pais, (m.get(t.ref.data!.pais) ?? 0) + 1)
+    return [...m.entries()].sort((a, b) => b[1] - a[1])[0]
+  }, [list])
+  const gone = by[3] + by[4]
   const enter = (i: number) =>
-    motionOn
-      ? { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.06 * i } }
-      : {}
+    motionOn ? { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.06 * i } } : {}
 
   return (
-    <section className="elfDash" aria-label="Resumen del taller">
-      <div className="kpis">
-        {kpis.map(({ label, value, note, Icon, state }, i) => (
-          <motion.button key={label} className="card kpi" onClick={() => filter(state)} {...enter(i)}>
-            <span className="kpiIcon">
-              <Icon size={18} />
-            </span>
-            <span className="kpiLabel">{label}</span>
-            <strong>
-              <Count value={value} />
-            </strong>
-            <small>
-              {total ? Math.round((value / total) * 100) + '% · ' : ''}
-              {note}
-            </small>
-          </motion.button>
-        ))}
-        <motion.button
-          className={'card kpi alert' + (pending ? ' on' : '')}
-          onClick={guardian}
-          {...enter(4)}
-        >
-          <span className="kpiIcon">{pending ? <AlertTriangle size={18} /> : <ShieldCheck size={18} />}</span>
-          <span className="kpiLabel">Incidentes abiertos</span>
-          <strong>
-            <Count value={pending} />
-          </strong>
-          <small>{pending ? 'bloqueados por Guardian' : 'todo en orden'}</small>
-        </motion.button>
-      </div>
-
-      <div className="dashGrid">
-        <motion.article className="card states" {...enter(5)}>
-          <Elf pose="peek" className="peekSide left" />
-          <header>
-            <h2 className="fancy">Estado de entrega</h2>
-          </header>
-          <div className="donutWrap">
-            <Donut values={byState} />
-            <div className="donutCenter">
-              <small>Total</small>
-              <b>{num(total)}</b>
-            </div>
-          </div>
-          <ul className="legend">
-            {states.map((s, i) => (
-              <li key={s}>
-                <button onClick={() => filter(s)}>
-                  <i style={{ background: colors[i] }} />
-                  {labels[i]}
-                  <b>{num(byState[i])}</b>
-                </button>
-              </li>
+    <section className="fin" aria-label="Resumen del taller">
+      <motion.div className="finTop" {...enter(0)}>
+        <Elf pose="peek" className="peekSide" />
+        <div className="finFilters">
+          <label className="pillSelect">
+            <select aria-label="País" value={country} onChange={(e) => setCountry(e.target.value)}>
+              <option value="">Todos los países</option>
+              {countries.map((c) => (
+                <option key={c} value={c}>
+                  {show(c)}
+                </option>
+              ))}
+            </select>
+            <ChevronDown size={15} />
+          </label>
+          <div className="pills" role="tablist" aria-label="Periodo">
+            {periods.map(([name, n]) => (
+              <button key={name} role="tab" aria-selected={period === n} onClick={() => setPeriod(n)}>
+                {name}
+              </button>
             ))}
-          </ul>
-        </motion.article>
-
-        <motion.article className="card chart" {...enter(6)}>
-          <header>
-            <h2 className="fancy">Solicitudes {tab === 'pais' ? 'por país' : 'por mes'}</h2>
-            <div className="pills" role="tablist" aria-label="Agrupar por">
-              <button role="tab" aria-selected={tab === 'pais'} onClick={() => setTab('pais')}>
-                País
-              </button>
-              <button role="tab" aria-selected={tab === 'mes'} onClick={() => setTab('mes')}>
-                Mes
-              </button>
-            </div>
-          </header>
-          <div className="bars" role="list">
-            {bars.map(([k, n]) => {
-              const name =
-                tab === 'pais' ? show(k) : months[Number(k.slice(5, 7)) - 1] + ' ' + k.slice(2, 4)
-              return (
-                <button
-                  role="listitem"
-                  key={k}
-                  className="barCol"
-                  title={`${name}: ${num(n)}`}
-                  onClick={() => tab === 'pais' && filter('', k)}
-                  disabled={tab !== 'pais'}
-                >
-                  <b>{num(n)}</b>
-                  <span className="barTrack">
-                    <motion.i
-                      initial={motionOn ? { height: 0 } : false}
-                      animate={{ height: (n / peak) * 100 + '%' }}
-                      transition={{ duration: 0.6 }}
-                    />
-                  </span>
-                  <small>{name}</small>
-                </button>
-              )
-            })}
           </div>
+        </div>
+        <div className="finHead">
+          <div className="finHero">
+            <span className="finLabel">Solicitudes {country ? 'en ' + show(country) : 'en el taller'}</span>
+            <strong className="bigNum">
+              <Count value={total} />
+              <sup>regalos</sup>
+            </strong>
+          </div>
+          <dl className="finStats">
+            {[
+              ['Pendientes', by[0], () => filter(states[0], country)],
+              ['En preparación', by[1], () => filter(states[1], country)],
+              ['Enviados', by[3], () => filter(states[3], country)],
+              ['Incidentes', blocked, guardian],
+            ].map(([k, v, go]) => (
+              <button key={k as string} onClick={go as () => void} className={k === 'Incidentes' && v ? 'warn' : ''}>
+                <dt>{k as string}</dt>
+                <dd>{num(v as number)}</dd>
+              </button>
+            ))}
+          </dl>
+        </div>
+      </motion.div>
+
+      <div className="finBottom">
+        <motion.article className="finBlock" {...enter(1)}>
+          <h2 className="finTitle">Entregas completadas</h2>
+          <strong className="midNum">{num(by[4])}</strong>
+          <div className="progress" role="progressbar" aria-valuenow={pct(by[4], total)} aria-valuemin={0} aria-valuemax={100} aria-label="Entregas completadas">
+            <i style={{ width: pct(by[4], total) + '%' }} />
+          </div>
+          <div className="progressLegend">
+            <span>Entregados {num(by[4])}</span>
+            <span>Meta {num(total)}</span>
+          </div>
+          <p className="finNote">
+            {total
+              ? `${num(gone)} de ${num(total)} regalos ya salieron del taller (${pct(gone, total)} %): ${num(by[3])} van en el trineo y ${num(by[4])} ya llegaron.`
+              : 'No hay solicitudes en este filtro.'}
+          </p>
+          <CredLink onClick={() => filter(states[4], country)}>Ver entregados</CredLink>
         </motion.article>
 
-        <motion.article className={'card watch' + (pending ? ' on' : '')} {...enter(7)}>
-          <Elf pose="peek" className="peekSide" />
-          <Elf className="watchElf" />
-          <div>
-            <span className="eyebrow">Guardian</span>
-            <h2 className="fancy">{pending ? 'El Grinch anduvo por aquí' : 'El taller está a salvo'}</h2>
-            <p>
-              {pending
-                ? `${num(pending)} ${pending === 1 ? 'solicitud no coincide' : 'solicitudes no coinciden'} con la copia autorizada.`
-                : 'Todas las solicitudes coinciden con la copia autorizada.'}
-            </p>
-            <button className="btn red" onClick={guardian}>
-              Ir a Guardian <ArrowRight size={16} />
-            </button>
+        <motion.article className="finBlock" {...enter(2)}>
+          <h2 className="finTitle">Solicitudes por día</h2>
+          <LineChart points={series} label="Solicitudes recibidas por día" />
+          <Rows
+            rows={[
+              { label: 'Solicitudes', value: num(total) },
+              { label: 'Día pico', value: peak.y ? `${peak.x} · ${num(peak.y)}` : '—' },
+              {
+                label: 'País con más pedidos',
+                value: topCountry ? `${show(topCountry[0])} · ${num(topCountry[1])}` : '—',
+                onClick: topCountry ? () => filter('', topCountry[0]) : undefined,
+              },
+            ]}
+          />
+        </motion.article>
+
+        <motion.article className="finBlock" {...enter(3)}>
+          <h2 className="finTitle">Estado de entrega</h2>
+          <Rows
+            rows={states.map((s, i) => ({
+              label: labels[i],
+              value: `${num(by[i])} · ${pct(by[i], total)} %`,
+              dot: dots[i],
+              onClick: () => filter(s, country),
+            }))}
+          />
+          <div className={'guardMini' + (pending ? ' on' : '')}>
+            <Elf pose="secret" className="guardElf" />
+            <div>
+              <span className="finLabel">Guardian</span>
+              <b>{pending ? `${num(pending)} ${pending === 1 ? 'incidente abierto' : 'incidentes abiertos'}` : 'Todo en orden'}</b>
+              <CredLink onClick={guardian}>Ir a Guardian</CredLink>
+            </div>
           </div>
         </motion.article>
       </div>

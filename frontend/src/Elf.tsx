@@ -1,16 +1,22 @@
-/* Elfos del taller: imágenes decorativas (alt vacío) en /public/elfos.
-   'peek' se asoma desde un borde; 'secret' es el elfo que guarda el secreto (Guardian, carga, héroe). */
-type Pose = 'peek' | 'secret'
+/* Elfos del taller: imágenes decorativas (alt vacío) en /public/elfos, con bordes suavizados.
+   peek: se asoma desde un borde · secret: guarda el secreto · hang: cuelga de cabeza
+   wave: saluda · pair: los dos juntos. */
+export type Pose = 'peek' | 'secret' | 'hang' | 'wave' | 'pair'
 
-const src = { peek: '/elfos/elfo-asoma.webp', secret: '/elfos/elfo-secreto.webp' }
-const size = { peek: [190, 615], secret: [395, 761] }
+const files: Record<Pose, [string, number, number]> = {
+  peek: ['elfo-asoma', 260, 660],
+  secret: ['elfo-secreto', 420, 810],
+  hang: ['elfo-colgado', 300, 510],
+  wave: ['elfo-saluda', 300, 972],
+  pair: ['elfos-pareja', 560, 946],
+}
 
 export function Elf({ pose = 'secret', className = '' }: { pose?: Pose; className?: string }) {
-  const [w, h] = size[pose]
+  const [name, w, h] = files[pose]
   return (
     <img
       className={'elf ' + pose + ' ' + className}
-      src={src[pose]}
+      src={`/elfos/${name}.webp`}
       alt=""
       aria-hidden
       width={w}

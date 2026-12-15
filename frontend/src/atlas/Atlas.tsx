@@ -346,7 +346,7 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
               <ArrowDown size={15} />
               Ir al taller
             </button>
-            {motionOn && phase === 'ready' && !city && (
+            {phase === 'ready' && !city && (
               <button className="replayAtlas" onClick={() => change({ ...initial }, true)}>
                 <RotateCcw size={14} />
                 Repetir intro
