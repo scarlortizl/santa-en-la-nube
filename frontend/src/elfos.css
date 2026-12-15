@@ -2250,4 +2250,8 @@ dialog .changes span {
 }
 .historyLine:hover {
   background: #f2ece40d !important;
+}/* Cifras aún más pesadas, como la referencia $226,74. */
+.bigNum, .midNum, .toyCard strong, .finStats dd, .mapTotals b, .mapSheet .destination b {
+  font-weight: 900 !important;
+  letter-spacing: -0.05em !important;
 }
