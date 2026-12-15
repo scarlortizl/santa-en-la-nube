@@ -14,7 +14,8 @@
     "test": "node --experimental-sqlite --import tsx --test tests/*.test.ts",
     "test:ui": "playwright test",
     "seed": "tsx scripts/seed.ts",
-    "archivar": "tsx scripts/archivar.ts"
+    "archivar": "tsx scripts/archivar.ts",
+    "restaurar-csv": "node --experimental-sqlite --import tsx scripts/restaurar-csv.ts"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1189.0",
