@@ -84,11 +84,11 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
   )
 }
 
-/* Intento bloqueado: el Grinch choca contra el escudo de Guardian, rebota y la base queda intacta. */
+/* Intento bloqueado: la mano del Grinch entra, intenta agarrar el saco, choca con el escudo de Guardian (409) y se retira. */
 export function BlockShow({ id, code, done }: { id: string; code: string; done: () => void }) {
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
   useEffect(() => {
-    const t = setTimeout(done, reduced ? 2600 : 4800)
+    const t = setTimeout(done, reduced ? 2600 : 5400)
     const k = (e: KeyboardEvent) => e.key === 'Escape' && done()
     addEventListener('keydown', k)
     return () => {
@@ -98,20 +98,17 @@ export function BlockShow({ id, code, done }: { id: string; code: string; done: 
   }, [])
   return (
     <div className={'gShow block' + (reduced ? ' still' : '')} role="alert">
-      <div className="gBlock">
-        {!reduced && (
-          <img className="gLunge" src="/grinch/grinch-manos.webp" alt="" aria-hidden width={420} height={746} />
-        )}
-        <span className="gShield" aria-hidden>
-          <ShieldCheck strokeWidth={1.6} />
+      <div className="bStage" aria-hidden>
+        <img className="bArm" src="/grinch/mano-garra.webp" alt="" width={496} height={358} />
+        <span className="bRipple" />
+        <span className="bShield">
+          <img src="/grinch/escudo.webp" alt="" width={274} height={386} />
+          <svg className="bOkWrap" viewBox="0 0 200 240">
+            <path className="bOk" d="M66 122 L90 146 L136 98" fill="none" stroke="#9be36a" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </span>
-        <span className="gRipple" aria-hidden />
-        <span className="gCode" aria-hidden>
-          {code.startsWith('409') ? '409' : '✕'}
-        </span>
-        <span className="gSafe">
-          <IconArt index={0} />
-        </span>
+        <span className="bCode">{code.startsWith('409') ? '409' : '✕'}</span>
+        <img className="bSack" src="/grinch/saco-regalos.webp" alt="" width={391} height={434} />
       </div>
       <div className="gTitle">
         <span className="gOh">¡Bloqueado!</span>

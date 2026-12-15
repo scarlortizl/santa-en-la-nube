@@ -2386,137 +2386,132 @@ dialog .changes span {
 .fin .finTop { padding-bottom: 0 !important; }
 .fin .finTop .stateStrip { margin: 26px -30.73px 0; padding: 24px 30.73px 28px; background: #e9e2d9e6; border-radius: 0; }
 .fin .finTop .finHead { align-items: end; }
-/* Intento bloqueado: el Grinch se lanza, choca con el escudo de Guardian (409) y rebota; el regalo sigue intacto. */
-.gBlock {
+/* Intento bloqueado: la mano entra, intenta agarrar el saco, choca con el escudo (409) y se retira. */
+.bStage {
   position: relative;
-  width: min(560px, 92vw);
-  height: 360px;
-  margin-top: 20vh;
+  width: min(980px, 96vw);
+  height: min(360px, 40vw);
+  margin-top: 22vh;
 }
-.gLunge {
+.bArm {
   position: absolute;
   left: -4%;
-  top: 2%;
-  width: min(250px, 30vw);
+  top: 4%;
+  width: 46%;
   height: auto;
-  -webkit-mask-image: radial-gradient(ellipse 48% 46% at 50% 42%, #000 58%, #0000 100%);
-  mask-image: radial-gradient(ellipse 48% 46% at 50% 42%, #000 58%, #0000 100%);
-  animation: gLunge 4.8s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  transform-origin: 0% 40%;
+  filter: drop-shadow(0 16px 24px #000a);
+  animation: bReach 5.4s cubic-bezier(0.35, 0.7, 0.3, 1) both;
 }
-.gShield {
+.bShield {
   position: absolute;
-  left: 52%;
+  left: 50%;
   top: 50%;
+  width: 22%;
+  display: block;
+  height: auto;
   translate: -50% -50%;
-  width: 190px;
-  height: 190px;
-  display: grid;
-  place-items: center;
-  color: #e8c873;
-  filter: drop-shadow(0 0 22px #e8c87388);
   z-index: 2;
-  animation: gShieldUp 4.8s ease-out both;
+  filter: drop-shadow(0 18px 28px #000c);
+  animation: bShield 5.4s ease-out both;
 }
-.gShield svg {
-  width: 100%;
-  height: 100%;
-}
-.gRipple {
+.bShield img { display: block; width: 100%; height: auto; }
+.bOkWrap { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bOk { opacity: 0; stroke-dasharray: 120; stroke-dashoffset: 120; animation: bOk 5.4s ease-out both; }
+.bRipple {
   position: absolute;
-  left: 52%;
+  left: 50%;
   top: 50%;
-  width: 220px;
-  height: 220px;
+  width: 26%;
+  aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  border: 3px solid #e8c873;
+  border: 4px solid #ff5a5a;
   opacity: 0;
   z-index: 1;
-  animation: gRipple 4.8s ease-out both;
+  animation: bRipple 5.4s ease-out both;
 }
-.gCode {
+.bCode {
   position: absolute;
-  left: 52%;
-  top: 50%;
+  left: 50%;
+  top: 46%;
   translate: -50% -50%;
   z-index: 3;
-  font: 700 46px/1 var(--font-num, DM), sans-serif;
+  font: 800 clamp(34px, 5vw, 58px)/1 var(--font-num, DM), sans-serif;
   color: #fff;
-  text-shadow: 0 2px 10px #7b1c25, 0 0 2px #7b1c25;
+  text-shadow: 0 3px 14px #b0141c, 0 0 2px #7b1c25;
   opacity: 0;
-  animation: gCodeIn 4.8s ease-out both;
+  animation: bCode 5.4s ease-out both;
 }
-.gSafe {
+.bSack {
   position: absolute;
   right: 0;
-  top: 50%;
-  translate: 0 -50%;
-  z-index: 2;
+  top: 0;
+  width: 32%;
+  height: auto;
+  filter: drop-shadow(0 18px 26px #000b);
+  animation: bSack 5.4s ease-in-out both;
 }
-.gSafe .toy {
-  width: 140px;
-  max-width: none;
-  animation: gSafe 4.8s ease-in-out both;
-}
-.gShow.block.still .gShield,
-.gShow.block.still .gSafe .toy {
-  animation: none;
-}
-.gShow.block.still .gCode {
-  animation: none;
-  opacity: 1;
-}
-.verdict.ok {
-  animation: vIn 0.5s ease-out both;
-}
+.gShow.block.still .bArm { display: none; }
+.gShow.block.still .bShield,
+.gShow.block.still .bSack { animation: none; }
+.gShow.block.still .bCode { animation: none; opacity: 1; }
+.verdict.ok { animation: vIn 0.5s ease-out both; }
 .verdict.ok .vMatch {
   display: inline-block;
   color: #1f5b2f;
   font-weight: 700;
   animation: vMatch 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.35s both;
 }
-@keyframes gLunge {
-  0% { transform: translate(-60vw, 10%) rotate(-6deg); }
-  24% { transform: translate(0, 0) rotate(4deg); }
-  30% { transform: translate(14%, 0) rotate(8deg); }
-  34% { transform: translate(-10%, -4%) rotate(-10deg); }
-  40% { transform: translate(-6%, 0) rotate(-4deg); }
-  70% { transform: translate(-8%, 0) rotate(-2deg); }
-  100% { transform: translate(-70vw, 6%) rotate(-12deg); }
+/* Brazo: entra, se acerca despacio, se lanza, choca, retrocede y se va. */
+@keyframes bReach {
+  0% { transform: translateX(-70vw) rotate(-6deg); }
+  20% { transform: translateX(-4%) rotate(-2deg); }
+  28% { transform: translateX(-6%) rotate(-8deg); }
+  35% { transform: translateX(16%) rotate(6deg); }
+  38% { transform: translateX(4%) rotate(-6deg); }
+  41% { transform: translateX(9%) rotate(3deg); }
+  44% { transform: translateX(5%) rotate(-3deg); }
+  47% { transform: translateX(7%) rotate(1deg); }
+  66% { transform: translateX(3%) rotate(-2deg); }
+  84%, 100% { transform: translateX(-75vw) rotate(-10deg); }
 }
-@keyframes gShieldUp {
-  0%, 10% { opacity: 0; transform: scale(0.3); }
-  20% { opacity: 1; transform: scale(1.08); }
-  26%, 29% { transform: scale(1); color: #e8c873; }
-  31% { transform: scale(1.18) rotate(-4deg); color: #ff6b6b; filter: drop-shadow(0 0 34px #ff4d4dcc); }
-  38% { transform: scale(1) rotate(0); color: #e8c873; filter: drop-shadow(0 0 22px #e8c87388); }
-  82% { opacity: 1; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1); color: #9be36a; filter: drop-shadow(0 0 26px #9be36a88); }
+@keyframes bShield {
+  0%, 6% { opacity: 0; transform: scale(0.4); }
+  16% { opacity: 1; transform: scale(1.06); }
+  22%, 35% { transform: scale(1); filter: drop-shadow(0 18px 28px #000c); }
+  37% { transform: scale(1.12) rotate(4deg); filter: drop-shadow(0 0 30px #ff3030) brightness(1.5) sepia(1) saturate(6) hue-rotate(-30deg); }
+  41% { transform: scale(0.98) rotate(-3deg); }
+  56% { filter: drop-shadow(0 18px 28px #000c); }
+  46%, 100% { opacity: 1; transform: none; }
+  90%, 100% { filter: drop-shadow(0 0 26px #9be36a99); }
 }
-@keyframes gRipple {
-  0%, 30% { opacity: 0; transform: scale(0.8); }
-  32% { opacity: 1; border-color: #ff6b6b; }
-  56%, 100% { opacity: 0; transform: scale(2.2); }
+@keyframes bOk {
+  0%, 78% { opacity: 0; stroke-dashoffset: 120; }
+  80% { opacity: 1; }
+  90%, 100% { opacity: 1; stroke-dashoffset: 0; }
 }
-@keyframes gCodeIn {
-  0%, 30% { opacity: 0; transform: scale(0.4); }
-  36% { opacity: 1; transform: scale(1.2); }
-  42%, 74% { opacity: 1; transform: scale(1); }
-  84%, 100% { opacity: 0; transform: scale(0.8); }
+@keyframes bRipple {
+  0%, 35% { opacity: 0; transform: scale(0.8); }
+  37% { opacity: 1; }
+  60%, 100% { opacity: 0; transform: scale(2.4); }
 }
-@keyframes gSafe {
-  0%, 30% { transform: none; }
-  33% { transform: translateX(6px) rotate(3deg); }
-  36% { transform: translateX(-4px) rotate(-2deg); }
-  40%, 80% { transform: none; filter: drop-shadow(0 0 0 #0000); }
-  92%, 100% { transform: none; filter: drop-shadow(0 0 18px #9be36a99); }
+@keyframes bCode {
+  0%, 36% { opacity: 0; transform: scale(0.4); }
+  41% { opacity: 1; transform: scale(1.2); }
+  46%, 72% { opacity: 1; transform: scale(1); }
+  78%, 100% { opacity: 0; transform: scale(0.8); }
 }
-@keyframes vIn {
-  from { opacity: 0; transform: translateY(10px); }
+@keyframes bSack {
+  0%, 6% { opacity: 0; transform: translateY(20px); }
+  16%, 36% { opacity: 1; transform: none; }
+  38% { transform: translateX(6px) rotate(2deg); }
+  42% { transform: translateX(-3px) rotate(-1deg); }
+  46%, 82% { transform: none; filter: drop-shadow(0 18px 26px #000b); }
+  92%, 100% { opacity: 1; transform: none; filter: drop-shadow(0 18px 26px #000b) drop-shadow(0 0 22px #9be36a88); }
 }
-@keyframes vMatch {
-  from { opacity: 0; transform: scale(0.4); }
-}
+@keyframes vIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes vMatch { from { opacity: 0; transform: scale(0.4); } }
 @media (prefers-reduced-motion: reduce) {
   .verdict.ok,
   .verdict.ok .vMatch { animation: none; }
