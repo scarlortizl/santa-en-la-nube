@@ -110,13 +110,19 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
         fail('No se pudo leer el taller. Revisa la conexión o la referencia autorizada.')
     }
   }
+  const [fast, watch] = useState(false)
   useEffect(() => {
     refresh()
-    const t = setInterval(() => {
-      if (!document.hidden && !lock.current) refresh()
-    }, 20000)
-    return () => clearInterval(t)
   }, [])
+  useEffect(() => {
+    const t = setInterval(
+      () => {
+        if (!document.hidden && !lock.current) refresh()
+      },
+      fast ? 5000 : 20000,
+    )
+    return () => clearInterval(t)
+  }, [fast])
   function toast(msg: string, error = false) {
     clearTimeout(timer.current)
     say({ msg, error })
@@ -443,7 +449,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
               )}
               {screen === 2 ? (
                 <div className="finTheme">
-                  <Guardian report={report} board={board} run={run} />
+                  <Guardian report={report} board={board} run={run} refresh={refresh} watch={watch} />
                 </div>
               ) : screen === 3 ? (
                 <Reports all={tickets} filter={(c) => navigate(1, c)} />
