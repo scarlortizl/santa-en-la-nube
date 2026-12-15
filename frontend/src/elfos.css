@@ -14,11 +14,12 @@
   --granate-hover: #8e2530;
   --elf-gold: #e8c873;
   --elf-cream: #f3ebd3;
-  --crema: #f2ece4;
-  --rosado: #ebdcd6;
+  --crema: #ddd2c4f0;
+  --rosado: #d3c0b8f2;
+  --crema-solido: #ddd2c4;
   --tinta: #2a2420;
-  --gris: #6f6a64;
-  --linea: #2a24201f;
+  --gris: #5c564f;
+  --linea: #2a242026;
   --font-ornamental: 'Mountains of Christmas', cursive;
   --font-editorial: 'Playfair Display', serif;
   --font-script: 'Pinyon Script', cursive;
@@ -655,10 +656,10 @@ dialog h2 {
   margin-top: 22px;
   padding: 16px 18px;
   border-radius: 20px;
-  background: #e7efe4;
+  background: #c9d3c3;
 }
 .guardMini.on {
-  background: #f5dfdc;
+  background: #e2c4bf;
 }
 .guardMini b {
   display: block;
@@ -740,7 +741,7 @@ dialog h2 {
 .records .search,
 .records .statusFilter,
 .records .select {
-  background: #e9e1d6;
+  background: #e8e0d5;
   border: 0;
   border-radius: 999px;
   color: var(--tinta);
@@ -777,10 +778,10 @@ dialog h2 {
   background: transparent;
 }
 .records tbody tr:hover td {
-  background: #ebe3d8;
+  background: #d3c7b8;
 }
 .records tr.bad td {
-  background: #f5e3e0;
+  background: #e2c4bf;
 }
 .records .id {
   font: 500 14px var(--font-num);
@@ -918,4 +919,106 @@ dialog .modal {
 .records .select svg,
 .records .search svg {
   color: var(--gris);
+}
+
+/* Cuarta ronda: tonos más apagados, desplegable legible y tarjetas con ilustraciones. */
+.finTop,
+.finBottom,
+.paper.records,
+.finTheme .paper,
+.finTheme .guardianSummary {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.finTheme .guardianSummary.warning {
+  background: #d9b9b4f2;
+}
+.line .peak {
+  box-shadow: 0 0 0 3px var(--crema-solido);
+}
+.pillSelect {
+  background: #ece4da;
+}
+.pillSelect select,
+.records select {
+  color-scheme: light;
+}
+.pillSelect option,
+.records option {
+  background: #f2ece4;
+  color: #2a2420;
+}
+.pillSelect option:checked,
+.records option:checked {
+  background: #7b1c25;
+  color: #fff;
+}
+.finScope {
+  font-size: 14px;
+  color: var(--gris);
+}
+.finSub {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--gris);
+}
+.toyCards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+}
+.toyCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px 18px 16px 22px;
+  border-radius: 22px;
+  background: #e4dacde6;
+  border: 1px solid #2a24201a;
+  text-align: left;
+  color: var(--tinta);
+}
+.toyCard:hover {
+  border-color: #7b1c2566;
+  background: #e9e0d4;
+}
+.toyCard > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.toyCard small {
+  font: 600 13.5px var(--font-functional, DM, sans-serif);
+  color: var(--gris);
+}
+.toyCard strong {
+  font: 500 40px/1.05 var(--font-num);
+  letter-spacing: -0.035em;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+.toyCard .toy {
+  width: 74px;
+}
+.toyCard:hover .toy {
+  scale: 1.08;
+  rotate: 5deg;
+}
+.toyCard:nth-child(1) strong {
+  color: var(--granate);
+}
+@media (prefers-reduced-motion: reduce) {
+  .toyCard .toy {
+    animation: none;
+  }
+}
+@media (max-width: 1100px) {
+  .toyCards {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

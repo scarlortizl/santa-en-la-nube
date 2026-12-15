@@ -425,6 +425,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                 <Dashboard
                   tickets={tickets}
                   pending={pending.length}
+                  incidents={board.incidents.filter((i) => !i.closed).length}
                   motionOn={motionOn}
                   guardian={() => navigate(2)}
                   filter={(s, c = '') => {

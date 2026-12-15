@@ -2,26 +2,16 @@ import { useMemo, useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { states, type Ticket } from '../../backend/shared/model'
-import { Count, labels, num, show } from './ui'
+import { Count, IconArt, labels, num, show } from './ui'
 import { Elf } from './Elf'
 
 /* Resumen minimalista (estilo app financiera) con datos reales del tablero. */
 export const dots = ['#c9a227', '#7b1c25', '#a8766f', '#6f6a64', '#2a2420']
 const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
-const periods = [
-  ['Todo', 0],
-  ['30 días', 30],
-  ['7 días', 7],
-  ['Hoy', 1],
-] as const
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0)
 const day = (iso: string) => {
   const [, m, d] = iso.split('-')
   return Number(d) + ' ' + months[Number(m) - 1]
-}
-const today = () => {
-  const d = new Date()
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 }
 const addDays = (iso: string, n: number) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10)
 
@@ -99,31 +89,30 @@ export function CredLink({ children, onClick }: { children: React.ReactNode; onC
 export function Dashboard({
   tickets,
   pending,
+  incidents,
   motionOn,
   filter,
   guardian,
 }: {
   tickets: Ticket[]
   pending: number
+  incidents: number
   motionOn: boolean
   filter: (state: string, country?: string) => void
   guardian: () => void
 }) {
   const [country, setCountry] = useState('')
-  const [period, setPeriod] = useState(0)
   const countries = useMemo(() => [...new Set(tickets.map((t) => t.ref.data!.pais))].sort(), [tickets])
-  const now = today()
-  const from = period ? addDays(now, 1 - period) : ''
   const list = useMemo(
-    () =>
-      tickets.filter((t) => {
-        const g = t.ref.data!
-        return (!country || g.pais === country) && (!from || g.fecha_solicitud >= from)
-      }),
-    [tickets, country, from],
+    () => tickets.filter((t) => !country || t.ref.data!.pais === country),
+    [tickets, country],
   )
+  const data = list.map((t) => t.ref.data!)
   const total = list.length
-  const by = states.map((s) => list.filter((t) => t.ref.data!.estado_entrega === s).length)
+  const units = data.reduce((n, g) => n + g.cantidad, 0)
+  const cities = new Set(data.map((g) => g.pais + '|' + g.ciudad)).size
+  const nations = new Set(data.map((g) => g.pais)).size
+  const by = states.map((s) => data.filter((g) => g.estado_entrega === s).length)
   const blocked = list.filter((t) => t.problem).length
   const series = useMemo(() => {
     const map = new Map<string, number>()
@@ -138,14 +127,21 @@ export function Dashboard({
     return out
   }, [list])
   const peak = series.reduce((a, b) => (b.y > a.y ? b : a), { x: '—', y: 0 })
-  const topCountry = useMemo(() => {
+  const days = series.length
+  const topGift = useMemo(() => {
     const m = new Map<string, number>()
-    for (const t of list) m.set(t.ref.data!.pais, (m.get(t.ref.data!.pais) ?? 0) + 1)
+    for (const g of data) m.set(g.regalo, (m.get(g.regalo) ?? 0) + g.cantidad)
     return [...m.entries()].sort((a, b) => b[1] - a[1])[0]
-  }, [list])
-  const gone = by[3] + by[4]
+  }, [data])
+  const done = pct(by[4], total)
   const enter = (i: number) =>
     motionOn ? { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.06 * i } } : {}
+  const cards = [
+    { label: 'Solicitudes', value: total, art: 0, go: () => filter('', country) },
+    { label: 'En preparación', value: by[1], art: 1, go: () => filter(states[1], country) },
+    { label: 'Enviados', value: by[3], art: 2, go: () => filter(states[3], country) },
+    { label: 'Entregados', value: by[4], art: 3, go: () => filter(states[4], country) },
+  ]
 
   return (
     <section className="fin" aria-label="Resumen del taller">
@@ -163,74 +159,91 @@ export function Dashboard({
             </select>
             <ChevronDown size={15} />
           </label>
-          <div className="pills" role="tablist" aria-label="Periodo">
-            {periods.map(([name, n]) => (
-              <button key={name} role="tab" aria-selected={period === n} onClick={() => setPeriod(n)}>
-                {name}
-              </button>
-            ))}
-          </div>
+          <span className="finScope">
+            {num(nations)} {nations === 1 ? 'país' : 'países'} · {num(cities)} {cities === 1 ? 'ciudad' : 'ciudades'}
+          </span>
         </div>
         <div className="finHead">
           <div className="finHero">
-            <span className="finLabel">Solicitudes {country ? 'en ' + show(country) : 'en el taller'}</span>
+            <span className="finLabel">Regalos solicitados {country ? 'en ' + show(country) : 'en total'}</span>
             <strong className="bigNum">
-              <Count value={total} />
+              <Count value={units} />
               <sup>regalos</sup>
             </strong>
+            <span className="finSub">en {num(total)} solicitudes</span>
           </div>
           <dl className="finStats">
             {[
-              ['Pendientes', by[0], () => filter(states[0], country)],
-              ['En preparación', by[1], () => filter(states[1], country)],
-              ['Enviados', by[3], () => filter(states[3], country)],
-              ['Incidentes', blocked, guardian],
+              ['Pendientes', num(by[0]), () => filter(states[0], country)],
+              ['Listo para envío', num(by[2]), () => filter(states[2], country)],
+              ['Entregado', done + ' %', () => filter(states[4], country)],
+              ['Incidentes abiertos', num(incidents), guardian],
             ].map(([k, v, go]) => (
-              <button key={k as string} onClick={go as () => void} className={k === 'Incidentes' && v ? 'warn' : ''}>
+              <button
+                key={k as string}
+                onClick={go as () => void}
+                className={k === 'Incidentes abiertos' && incidents ? 'warn' : ''}
+              >
                 <dt>{k as string}</dt>
-                <dd>{num(v as number)}</dd>
+                <dd>{v as string}</dd>
               </button>
             ))}
           </dl>
         </div>
+        <div className="toyCards">
+          {cards.map((c, i) => (
+            <motion.button key={c.label} className="toyCard" onClick={c.go} {...enter(i + 1)}>
+              <span>
+                <small>{c.label}</small>
+                <strong>
+                  <Count value={c.value} />
+                </strong>
+              </span>
+              <IconArt index={c.art} />
+            </motion.button>
+          ))}
+        </div>
       </motion.div>
 
       <div className="finBottom">
-        <motion.article className="finBlock" {...enter(1)}>
-          <h2 className="finTitle">Entregas completadas</h2>
-          <strong className="midNum">{num(by[4])}</strong>
-          <div className="progress" role="progressbar" aria-valuenow={pct(by[4], total)} aria-valuemin={0} aria-valuemax={100} aria-label="Entregas completadas">
-            <i style={{ width: pct(by[4], total) + '%' }} />
+        <motion.article className="finBlock" {...enter(5)}>
+          <h2 className="finTitle">Avance de la entrega</h2>
+          <strong className="midNum">{done} %</strong>
+          <div
+            className="progress"
+            role="progressbar"
+            aria-valuenow={done}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Solicitudes entregadas"
+          >
+            <i style={{ width: done + '%' }} />
           </div>
           <div className="progressLegend">
-            <span>Entregados {num(by[4])}</span>
-            <span>Meta {num(total)}</span>
+            <span>Entregadas {num(by[4])}</span>
+            <span>Total {num(total)}</span>
           </div>
           <p className="finNote">
             {total
-              ? `${num(gone)} de ${num(total)} regalos ya salieron del taller (${pct(gone, total)} %): ${num(by[3])} van en el trineo y ${num(by[4])} ya llegaron.`
+              ? `${num(by[4])} solicitudes ya llegaron a su destino, ${num(by[3])} van en el trineo y ${num(by[2])} esperan en el muelle de carga.`
               : 'No hay solicitudes en este filtro.'}
           </p>
-          <CredLink onClick={() => filter(states[4], country)}>Ver entregados</CredLink>
+          <CredLink onClick={() => filter(states[3], country)}>Ver lo que va en el trineo</CredLink>
         </motion.article>
 
-        <motion.article className="finBlock" {...enter(2)}>
-          <h2 className="finTitle">Solicitudes por día</h2>
+        <motion.article className="finBlock" {...enter(6)}>
+          <h2 className="finTitle">Cartas recibidas por día</h2>
           <LineChart points={series} label="Solicitudes recibidas por día" />
           <Rows
             rows={[
-              { label: 'Solicitudes', value: num(total) },
-              { label: 'Día pico', value: peak.y ? `${peak.x} · ${num(peak.y)}` : '—' },
-              {
-                label: 'País con más pedidos',
-                value: topCountry ? `${show(topCountry[0])} · ${num(topCountry[1])}` : '—',
-                onClick: topCountry ? () => filter('', topCountry[0]) : undefined,
-              },
+              { label: 'Día con más cartas', value: peak.y ? `${peak.x} · ${num(peak.y)}` : '—' },
+              { label: 'Promedio diario', value: days ? (total / days).toFixed(1).replace('.', ',') : '—' },
+              { label: 'Regalo más pedido', value: topGift ? `${show(topGift[0])} · ${num(topGift[1])}` : '—' },
             ]}
           />
         </motion.article>
 
-        <motion.article className="finBlock" {...enter(3)}>
+        <motion.article className="finBlock" {...enter(7)}>
           <h2 className="finTitle">Estado de entrega</h2>
           <Rows
             rows={states.map((s, i) => ({
@@ -240,11 +253,15 @@ export function Dashboard({
               onClick: () => filter(s, country),
             }))}
           />
-          <div className={'guardMini' + (pending ? ' on' : '')}>
+          <div className={'guardMini' + (pending || incidents ? ' on' : '')}>
             <Elf pose="secret" className="guardElf" />
             <div>
               <span className="finLabel">Guardian</span>
-              <b>{pending ? `${num(pending)} ${pending === 1 ? 'incidente abierto' : 'incidentes abiertos'}` : 'Todo en orden'}</b>
+              <b>
+                {blocked
+                  ? `${num(blocked)} ${blocked === 1 ? 'solicitud bloqueada' : 'solicitudes bloqueadas'}`
+                  : 'Ninguna solicitud bloqueada'}
+              </b>
               <CredLink onClick={guardian}>Ir a Guardian</CredLink>
             </div>
           </div>
