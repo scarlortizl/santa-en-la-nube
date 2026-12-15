@@ -2255,3 +2255,134 @@ dialog .changes span {
   font-weight: 900 !important;
   letter-spacing: -0.05em !important;
 }
+
+/* Cifras: grotesca limpia y bien espaciada (reemplaza la negrita 900 apretada). */
+.bigNum, .midNum, .toyCard strong, .finStats dd, .rows b, .mapTotals b, .mapSheet .destination b, .timer {
+  font-family: 'Inter Tight', sans-serif !important;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.bigNum {
+  font-weight: 600 !important;
+  letter-spacing: -0.055em !important;
+  line-height: 0.88 !important;
+}
+.bigNum sup {
+  font: 500 15px 'DM Sans', DM, sans-serif;
+  letter-spacing: 0;
+  color: var(--gris);
+  margin-left: 10px;
+  vertical-align: 2.4em;
+}
+.midNum, .toyCard strong {
+  font-weight: 600 !important;
+  letter-spacing: -0.04em !important;
+}
+.finStats dd, .mapTotals b {
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+}
+.finStats dd small {
+  margin-left: 5px;
+  font: 500 14px DM, sans-serif;
+  letter-spacing: 0;
+  color: var(--gris);
+}
+.rows b, .mapSheet .destination b {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  font-size: 17px;
+}
+.rows b small {
+  display: inline-block;
+  min-width: 3.4em;
+  margin-left: 10px;
+  text-align: right;
+  font: 500 13.5px 'Inter Tight', sans-serif;
+  color: var(--gris);
+  font-variant-numeric: tabular-nums;
+}
+/* Sistema de cifras (referencia): Inter Tight 600, -0.035em, tabulares; unidades aparte; % en superíndice. */
+.bigNum, .midNum, .toyCard strong, .finStats dd, .rows b, .mapTotals b, .mapSheet .destination b, .countryGrid b {
+  font-family: 'Inter Tight', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.finHero .bigNum { font-size: clamp(84px, 9vw, 120px) !important; line-height: 0.86 !important; }
+.finStats dd, .midNum { font-size: 40px !important; line-height: 1 !important; }
+.bigNum sup, .finStats dd small {
+  font: 500 15px 'DM Sans', DM, sans-serif !important;
+  letter-spacing: 0 !important;
+  color: #6f6a64 !important;
+  margin-left: 6px;
+}
+.rows b { font-size: 19px !important; }
+.rows b sup {
+  margin-left: 2px;
+  font: 600 13px 'Inter Tight', sans-serif;
+  letter-spacing: 0;
+  color: #6f6a64;
+  vertical-align: 0.6em;
+}
+
+/* Solicitudes por país: tarjeta a dos columnas. */
+.countryCard .cardHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.countryCard .cardHead span { font: 500 14px 'DM Sans', DM, sans-serif; color: #6f6a64; }
+.countryGrid {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 36px;
+}
+.countryGrid li { border-bottom: 1px solid rgba(42, 36, 32, 0.12); }
+.countryGrid button {
+  width: 100%; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding: 12px 0; background: none; border: 0; color: inherit; cursor: pointer; text-align: left;
+}
+.countryGrid .isoCode {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 11px 'DM Sans', DM, sans-serif; letter-spacing: 0.08em; font-variant: small-caps; color: #6f6a64;
+}
+.countryGrid .countryName { display: grid; gap: 7px; font: 500 14px 'DM Sans', DM, sans-serif; color: #2a2420; }
+.countryGrid .countryName i { display: block; height: 3px; border-radius: 3px; background: #8e2a35; }
+.countryGrid b { font-size: 18px; color: #2a2420; }
+.countryGrid button:hover .countryName { color: #8e2a35; }
+/* Resumen: unidades y nombres junto a la cifra, sin separadores. */
+.rows b .rowUnit { margin-left: 5px; font: 500 14px 'DM Sans', DM, sans-serif; letter-spacing: 0; color: #6f6a64; }
+.rows b .rowPre { margin-right: 8px; font: 500 15px 'DM Sans', DM, sans-serif; font-style: normal; letter-spacing: 0; color: #2a2420; }
+.midNum { font-size: 72px !important; line-height: 0.9 !important; letter-spacing: -0.045em !important; }
+.midNum sup { margin-left: 3px; font: 600 22px 'Inter Tight', sans-serif; letter-spacing: 0; color: #6f6a64; vertical-align: 1.6em; }
+/* Filas: complemento en la línea base (como "66 uds"), todas las cifras en tinta oscura. */
+.rows b { font-size: 20px !important; color: #2a2420 !important; }
+.rows b sup, .rows b .rowUnit {
+  vertical-align: baseline !important;
+  margin-left: 4px !important;
+  font: 500 12px 'DM Sans', DM, sans-serif !important;
+  letter-spacing: 0 !important;
+  color: #6f6a64 !important;
+}.rows b .rowPre { background: none !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #2a2420 !important; font: 500 15px 'DM Sans', DM, sans-serif !important; font-style: normal !important; margin-right: 8px !important; }
+.toyCard strong { color: #2a2420 !important; }
+/* Reportes: cabecera con cifra gigante y barra apilada de estados. */
+.fin .finHero .bigNum { font-size: clamp(90px, 10vw, 130px) !important; letter-spacing: -0.045em !important; }
+.fin .finHero .finSub { margin: 10px 0 0; font: 400 14px 'DM Sans', DM, sans-serif; color: #6f6a64; }
+.fin .finHero .finSub b { color: #2a2420; font-weight: 600; }
+.fin .finStats dd small { vertical-align: baseline; }
+.stateStrip { position: relative; padding: 26px 40px 30px; background: #e6ddd2d9; border-top: 1px solid rgba(42, 36, 32, 0.12); }
+.stripHead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.stripHead span { font: 400 13.5px 'DM Sans', DM, sans-serif; color: #6f6a64; }
+.stripHead b { color: #2a2420; font-weight: 600; }
+.stackBar { display: flex; gap: 2px; height: 14px; margin: 18px 0 20px; border-radius: 8px; overflow: hidden; }
+.stackBar i { display: block; min-width: 4px; }
+.stackLegend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.stackLegend span { display: flex; align-items: center; gap: 7px; font: 500 13px 'DM Sans', DM, sans-serif; color: #4a443e; }
+.stackLegend span i { width: 9px; height: 9px; border-radius: 2px; }
+.stackLegend strong { display: block; margin-top: 6px; font: 600 34px/1 'Inter Tight', sans-serif; letter-spacing: -0.035em; color: #2a2420; font-variant-numeric: tabular-nums; }
+.stackLegend sup { margin-left: 2px; font: 600 12px 'Inter Tight', sans-serif; letter-spacing: 0; color: #6f6a64; vertical-align: 1.5em; }
+@media (max-width: 760px) { .stackLegend { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stateStrip { padding: 22px; } }
+/* Filas tipo "66 uds.": cifra y complemento juntos en la línea base; ranking 01–06. */
+.rows b { display: inline-flex !important; align-items: baseline !important; gap: 0 !important; }
+.rows b sup, .rows b .rowUnit { margin-left: 4px !important; }
+.rows .rowRank { display: inline-block; min-width: 26px; font: 500 12px 'Inter Tight', sans-serif; color: #9a938b; font-variant-numeric: tabular-nums; }.rows b small.rowUnit, .rows b sup { min-width: 0 !important; text-align: left !important; }
+/* La franja de estados ocupa todo el ancho de la tarjeta, como la referencia. */
+.fin .finTop { padding-bottom: 0 !important; }
+.fin .finTop .stateStrip { margin: 26px -30.73px 0; padding: 24px 30.73px 28px; background: #e9e2d9e6; border-radius: 0; }
+.fin .finTop .finHead { align-items: end; }

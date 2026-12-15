@@ -60,17 +60,27 @@ export function LineChart({ points, label }: { points: { x: string; y: number }[
   )
 }
 
-export function Rows({ rows }: { rows: { label: string; value: string; dot?: string; onClick?: () => void }[] }) {
+export function Rows({
+  rows,
+}: {
+  rows: { label: string; value: string; note?: string; unit?: string; rank?: string; pre?: string; dot?: string; onClick?: () => void }[]
+}) {
   return (
     <ul className="rows">
       {rows.map((r) => (
         <li key={r.label}>
           <button onClick={r.onClick} disabled={!r.onClick}>
             <span>
+              {r.rank && <small className="rowRank">{r.rank}</small>}
               {r.dot && <i style={{ background: r.dot }} />}
               {r.label}
             </span>
-            <b>{r.value}</b>
+            <b>
+              {r.pre && <em className="rowPre">{r.pre}</em>}
+              {r.value}
+              {r.unit && <small className="rowUnit">{r.unit}</small>}
+              {r.note && <sup>{r.note}</sup>}
+            </b>
           </button>
         </li>
       ))}
@@ -208,7 +218,10 @@ export function Dashboard({
       <div className="finBottom">
         <motion.article className="finBlock" {...enter(5)}>
           <h2 className="finTitle">Avance de la entrega</h2>
-          <strong className="midNum">{done} %</strong>
+          <strong className="midNum">
+              {done}
+              <sup>%</sup>
+            </strong>
           <div
             className="progress"
             role="progressbar"
@@ -236,9 +249,14 @@ export function Dashboard({
           <LineChart points={series} label="Solicitudes recibidas por día" />
           <Rows
             rows={[
-              { label: 'Día con más cartas', value: peak.y ? `${peak.x} · ${num(peak.y)}` : '—' },
-              { label: 'Promedio diario', value: days ? (total / days).toFixed(1).replace('.', ',') : '—' },
-              { label: 'Regalo más pedido', value: topGift ? `${show(topGift[0])} · ${num(topGift[1])}` : '—' },
+              { label: 'Día con más cartas', value: peak.y ? num(peak.y) : '—', unit: peak.y ? peak.x : undefined },
+              { label: 'Promedio diario', value: days ? (total / days).toFixed(1).replace('.', ',') : '—', unit: days ? 'por día' : undefined },
+              {
+              label: 'Regalo más pedido',
+              value: topGift ? num(topGift[1]) : '—',
+              pre: topGift ? show(topGift[0]) : undefined,
+              unit: topGift ? 'uds.' : undefined,
+            },
             ]}
           />
         </motion.article>
@@ -248,7 +266,8 @@ export function Dashboard({
           <Rows
             rows={states.map((s, i) => ({
               label: labels[i],
-              value: `${num(by[i])} · ${pct(by[i], total)} %`,
+              value: num(by[i]),
+              note: pct(by[i], total) + '%',
               dot: dots[i],
               onClick: () => filter(s, country),
             }))}
