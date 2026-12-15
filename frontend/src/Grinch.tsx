@@ -84,6 +84,43 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
   )
 }
 
+/* Intento bloqueado: la mano del Grinch entra, intenta agarrar el saco, choca con el escudo de Guardian (409) y se retira. */
+export function BlockShow({ id, code, done }: { id: string; code: string; done: () => void }) {
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  useEffect(() => {
+    const t = setTimeout(done, reduced ? 2600 : 5400)
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && done()
+    addEventListener('keydown', k)
+    return () => {
+      clearTimeout(t)
+      removeEventListener('keydown', k)
+    }
+  }, [])
+  return (
+    <div className={'gShow block' + (reduced ? ' still' : '')} role="alert">
+      <div className="bStage" aria-hidden>
+        <img className="bArm" src="/grinch/mano-garra.webp" alt="" width={496} height={358} />
+        <span className="bRipple" />
+        <span className="bShield">
+          <img src="/grinch/escudo.webp" alt="" width={274} height={386} />
+          <svg className="bOkWrap" viewBox="0 0 200 240">
+            <path className="bOk" d="M66 122 L90 146 L136 98" fill="none" stroke="#9be36a" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+        <span className="bCode">{code.startsWith('409') ? '409' : '✕'}</span>
+        <img className="bSack" src="/grinch/saco-regalos.webp" alt="" width={391} height={434} />
+      </div>
+      <div className="gTitle">
+        <span className="gOh">¡Bloqueado!</span>
+        <span className="gSub">Guardian rechazó el cambio en {id} · la base no cambió</span>
+      </div>
+      <button className="gSkip" onClick={done}>
+        Saltar
+      </button>
+    </div>
+  )
+}
+
 function Code({ text }: { text: string }) {
   const [done, set] = useState(false)
   return (
@@ -131,6 +168,8 @@ export function GrinchLab({
   const [since, setSince] = useState<number | null>(null)
   const [found, setFound] = useState<{ ms: number; ids: string[] } | null>(null)
   const [tick, setTick] = useState(0)
+  /* Animación del escudo cuando el API rechaza la escritura y el hash no cambió. */
+  const [shield, setShield] = useState<null | { id: string; code: string }>(null)
   const base = useRef<Set<string>>(new Set())
   const [defA, defB] = pickTargets(board.tickets)
   const free = board.tickets.filter((t) => !t.problem && t.live)
@@ -242,7 +281,7 @@ export function GrinchLab({
       }
       const after = await getBoard()
       const u = after.tickets.find((x) => x.id === t.id)
-      setBlocked({
+      const result = {
         id: t.id,
         code,
         error,
@@ -250,7 +289,10 @@ export function GrinchLab({
         after: u?.ref.hash ?? '',
         beforeLive: t.live?.hash ?? '',
         afterLive: u?.live?.hash ?? '',
-      })
+      }
+      setBlocked(result)
+      if (code !== '200' && result.before === result.after && result.beforeLive === result.afterLive)
+        setShield({ id: t.id, code })
     } catch (e) {
       setMsg({ ok: false, text: (e as Error).message })
     } finally {
@@ -263,6 +305,8 @@ export function GrinchLab({
   return (
     <section className="paper grinch" aria-label="Ataque del Grinch">
       {scenes.length > 0 && createPortal(<GrinchShow scenes={scenes} done={() => setScenes([])} />, document.body)}
+      {shield &&
+        createPortal(<BlockShow id={shield.id} code={shield.code} done={() => setShield(null)} />, document.body)}
       <div className="row">
         <div>
           <span className="micro">Laboratorio de Guardian</span>
@@ -359,7 +403,7 @@ export function GrinchLab({
             <ShieldCheck size={16} /> Intentar el cambio
           </button>
           {blocked && (
-            <div className={'verdict' + (same ? ' ok' : ' bad')}>
+            <div className={'verdict' + (same ? ' ok' : ' bad')} key={blocked.before + blocked.code + String(shield)}>
               <h3>{same ? 'Intento bloqueado: la base no cambió' : 'Atención: el registro cambió'}</h3>
               <p>
                 {blocked.id} · {blocked.code} · «{blocked.error}»
@@ -369,7 +413,7 @@ export function GrinchLab({
                 <dd>{short(blocked.before)}</dd>
                 <dt>SHA-256 después</dt>
                 <dd>
-                  {short(blocked.after)} {same ? '✓ idénticos' : '✗ distintos'}
+                  {short(blocked.after)} <span className="vMatch">{same ? '✓ idénticos' : '✗ distintos'}</span>
                 </dd>
               </dl>
             </div>

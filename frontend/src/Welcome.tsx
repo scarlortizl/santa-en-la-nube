@@ -278,16 +278,6 @@ export function Welcome({ enter, moving, flip }: { enter: () => void; moving: bo
                               />{' '}
                               Recordarme
                             </label>
-                            <button
-                              className="forgot"
-                              type="button"
-                              onClick={() => {
-                                warn('')
-                                hint(!help)
-                              }}
-                            >
-                              ¿Olvidaste la clave?
-                            </button>
                           </div>
                         </>
                       )}

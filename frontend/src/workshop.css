@@ -173,7 +173,7 @@ nav button[aria-current] {
 .santa {
   width: 40px;
   aspect-ratio: 1;
-  background: #153b37 url(/interior.webp) 67% 35% /442% auto no-repeat;
+  background: #fff url(/elfos/perfil-elfo.webp) center / cover no-repeat;
   border-radius: 50%;
   border: 1.5px solid #e2b26a;
   transition: transform 0.3s;

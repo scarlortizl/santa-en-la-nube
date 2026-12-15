@@ -267,7 +267,6 @@ export function Dashboard({
             rows={states.map((s, i) => ({
               label: labels[i],
               value: num(by[i]),
-              note: pct(by[i], total) + '%',
               dot: dots[i],
               onClick: () => filter(s, country),
             }))}

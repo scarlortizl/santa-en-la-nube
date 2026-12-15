@@ -304,7 +304,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
               >
                 <Santa />
                 <span className="profileName">
-                  {sessionStorage.getItem('elfAlias') || (cloud ? 'Ayudante' : 'Santa Claus')}
+                  {sessionStorage.getItem('elfAlias') || (cloud ? 'Ayudante' : 'Elfo')}
                   <small>{board.source}</small>
                 </span>
                 <ChevronDown size={15} />

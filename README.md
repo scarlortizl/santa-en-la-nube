@@ -89,9 +89,15 @@ El proyecto incluye la cartografía de detalle de las 210 paradas de las 44 ciud
 
 1. Edita una solicitud (por ejemplo, la bicicleta de NAV-0129) y cambia la cantidad a dos. El cambio legítimo actualiza la copia operativa y la versión autorizada en la misma transacción.
 2. En **Guardian → Ataque del Grinch** elige uno de los tres modos:
-   - **Por la terminal**: el panel muestra los comandos de la CLI de AWS para modificar un registro y borrar otro directamente en DynamoDB, sin pasar por la aplicación. Al pulsar **Ya ataqué**, Guardian se consulta cada 5 s y un cronómetro mide el tiempo hasta la detección.
+   - **Por la terminal**: el panel muestra los comandos de la CLI de AWS para modificar un registro (bicicleta de NAV-0129 a carbón) y borrar otro (NAV-0002) directamente en DynamoDB, sin pasar por la aplicación. El orden es:
+     1. Comprueba que NAV-0129 y NAV-0002 están sanos; si quedaron de un ensayo anterior, recupéralos antes desde Guardian.
+     2. Pulsa **Ya ataqué**: guarda los incidentes que ya existen y arranca el cronómetro. Se pulsa *antes* de atacar; si el ataque ocurre primero, su incidente cuenta como previo y el cronómetro no se detiene.
+     3. Ejecuta los comandos en una terminal con credenciales de AWS. El panel consulta Guardian cada 5 s y el cronómetro se detiene en «Detectado en X s» con la animación del Grinch.
+     4. Recupera los dos registros desde Guardian para dejar la demo lista para repetirse.
+
+     Si un antivirus inspecciona HTTPS y la CLI responde `CERTIFICATE_VERIFY_FAILED`, añade `--ca-bundle <certificado raíz del antivirus>` a cada comando `aws`.
    - **Por un botón**: la operación `simulate` de la API modifica (cambia el regalo por carbón), elimina o hace ambas cosas sobre los IDs elegidos. Requiere el grupo de Cognito `demostradores`.
-   - **Intento bloqueado**: el Grinch intenta editar por la API con una versión falsa. La escritura condicional lo rechaza (409) y las huellas SHA-256 antes y después son idénticas.
+   - **Intento bloqueado**: el Grinch intenta editar por la API con una versión falsa. La escritura condicional lo rechaza (409) y las huellas SHA-256 antes y después son idénticas. Una animación lo muestra: la mano del Grinch intenta agarrar el saco de regalos, choca contra el escudo de Guardian (409) y se retira; el saco queda intacto. Aquí no hay nada que reparar porque el daño nunca ocurre: es la prevención, frente a la detección y recuperación de los otros dos modos.
    Cada incidente nuevo dispara una animación: el Grinch se lleva el saco de regalos (eliminación) o convierte el regalo en carbón (modificación).
 3. Intenta despachar el pedido alterado. La API lo bloquea. En **Ver evidencia** se comparan la versión autorizada (Confiable) y lo que hay ahora (Operativa), con los campos cambiados resaltados y las huellas SHA-256.
 4. Recupera cada caso desde Guardian. La recuperación copia la versión autorizada solo en los pedidos afectados (vuelven las dos bicicletas, no la versión del CSV). **Verificar datos** compara la huella SHA-256 del conjunto autorizado con la del operativo, muestra cero diferencias y descarga el informe.
@@ -131,5 +137,13 @@ npm run test:ui
 Para devolver los datos al dataset oficial cuando quieras: `npm run restaurar-csv` muestra en simulación qué solicitudes difieren de `.local/dataset.csv`, y `npm run restaurar-csv -- --aplicar` las corrige con cambios autorizados de la propia app (nueva versión y hash SHA-256 en Operativa, Confiable y Outbox). No toca solicitudes con incidentes abiertos; `--incluir-nuevas` da de baja las solicitudes creadas que no están en el CSV. Con `LIVE_TABLE`, `TRUSTED_TABLE` y `OUTBOX_TABLE` definidas actúa sobre DynamoDB; si no, sobre la base local.
 
 Las pruebas del navegador usan un servidor separado con una base en memoria. Para probar con Google Chrome instalado se puede usar `TEST_CHROME=1 npm run test:ui` en macOS o Linux. Los casos del backend usan un conjunto sintético. Las pruebas del mapa verifican la proyección, el encuadre de las ciudades, la selección de países, los controles, la navegación móvil sin WebGL y que los vuelos no escriban en la API.
+
+Para publicar una nueva versión del frontend en la pila existente, compila con las salidas de la pila (`VITE_API_URL` = `Endpoint`, `VITE_CLIENT_ID` = `ClientId`, `VITE_REGION`), sube `frontend/dist/` a `SiteBucket` e invalida la caché de `DistributionId`:
+
+```powershell
+npx vite build --config frontend/vite.config.ts
+aws s3 sync frontend/dist s3://<SiteBucket>/
+aws cloudfront create-invalidation --distribution-id <DistributionId> --paths "/*"
+```
 
 La [plantilla CloudFormation](infrastructure/taller.yaml) y la [guía del laboratorio](docs/aws.md) preparan el despliegue. Ejecutar la versión local no crea infraestructura. La [dirección de arte](docs/arte.md) incluye los prompts y el origen del material. La credencial y la apertura del globo se dibujan en tiempo real. Los videos en `docs/` son grabaciones de la demostración.
