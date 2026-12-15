@@ -2378,3 +2378,7 @@ dialog .changes span {
 .stackLegend strong { display: block; margin-top: 6px; font: 600 34px/1 'Inter Tight', sans-serif; letter-spacing: -0.035em; color: #2a2420; font-variant-numeric: tabular-nums; }
 .stackLegend sup { margin-left: 2px; font: 600 12px 'Inter Tight', sans-serif; letter-spacing: 0; color: #6f6a64; vertical-align: 1.5em; }
 @media (max-width: 760px) { .stackLegend { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stateStrip { padding: 22px; } }
+/* Filas tipo "66 uds.": cifra y complemento juntos en la línea base; ranking 01–06. */
+.rows b { display: inline-flex !important; align-items: baseline !important; gap: 0 !important; }
+.rows b sup, .rows b .rowUnit { margin-left: 4px !important; }
+.rows .rowRank { display: inline-block; min-width: 26px; font: 500 12px 'Inter Tight', sans-serif; color: #9a938b; font-variant-numeric: tabular-nums; }.rows b small.rowUnit, .rows b sup { min-width: 0 !important; text-align: left !important; }

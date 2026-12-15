@@ -63,7 +63,7 @@ export function LineChart({ points, label }: { points: { x: string; y: number }[
 export function Rows({
   rows,
 }: {
-  rows: { label: string; value: string; note?: string; unit?: string; pre?: string; dot?: string; onClick?: () => void }[]
+  rows: { label: string; value: string; note?: string; unit?: string; rank?: string; pre?: string; dot?: string; onClick?: () => void }[]
 }) {
   return (
     <ul className="rows">
@@ -71,6 +71,7 @@ export function Rows({
         <li key={r.label}>
           <button onClick={r.onClick} disabled={!r.onClick}>
             <span>
+              {r.rank && <small className="rowRank">{r.rank}</small>}
               {r.dot && <i style={{ background: r.dot }} />}
               {r.label}
             </span>
@@ -254,7 +255,7 @@ export function Dashboard({
               label: 'Regalo más pedido',
               value: topGift ? num(topGift[1]) : '—',
               pre: topGift ? show(topGift[0]) : undefined,
-              unit: topGift ? 'uds' : undefined,
+              unit: topGift ? 'uds.' : undefined,
             },
             ]}
           />

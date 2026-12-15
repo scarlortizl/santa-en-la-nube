@@ -123,7 +123,7 @@ export function Reports({ all, filter }: { all: Ticket[]; filter: (country: stri
         </article>
         <article className="finBlock">
           <h2 className="finTitle">Regalos más pedidos</h2>
-          <Rows rows={gifts.map(([k, n]) => ({ label: show(k), value: num(n), unit: 'uds' }))} />
+          <Rows rows={gifts.map(([k, n], i) => ({ rank: String(i + 1).padStart(2, '0'), label: show(k), value: num(n), unit: 'uds.' }))} />
         </article>
       </div>
     </section>
