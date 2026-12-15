@@ -27,6 +27,7 @@ import {
   Bell,
   Ellipsis,
   ArrowDownToLine,
+  ArrowUpRight,
 } from 'lucide-react'
 import { type Board, type Ticket, states } from '../../backend/shared/model'
 import {
@@ -43,6 +44,7 @@ import {
   norm,
   num,
   flags,
+  Wave,
 } from './ui'
 import { getBoard, act, cloud } from './api'
 import { Details, GiftForm, Guardian, Reports, Simulator, download, type Run } from './panels'
@@ -197,7 +199,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
   if (!board)
     return (
       <div className={motionOn ? 'start' : 'start still'}>
-        <Elf pose="wave" className="loadingElf" label="Un elfo prepara el taller" />
+        <Elf className="loadingElf" />
         <Brand />
         {fault ? (
           <button className="btn" onClick={refresh}>
@@ -251,6 +253,15 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
               })}
             </nav>
             <div className="tools">
+              <button
+                className="cta"
+                onClick={() => {
+                  navigate(0)
+                  setTimeout(() => document.getElementById('taller')?.scrollIntoView({ behavior: motionOn ? 'smooth' : 'instant' }), 350)
+                }}
+              >
+                Ir al taller <ArrowUpRight size={16} />
+              </button>
               <button
                 className="square replay"
                 aria-label="Repetir presentación"
@@ -408,6 +419,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                   </>
                 )}
               </Room>
+              <Wave />
               {screen === 0 && (
                 <Dashboard
                   tickets={tickets}
@@ -564,7 +576,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                   </div>
                   {!matches.length && (
                     <div className="empty">
-                      <Elf pose="wave" tone="green" hair="#c58a3c" className="emptyElf" />
+                      <Elf pose="peek" className="emptyElf" />
                       No hay solicitudes con esos filtros.
                       <button className="link" onClick={() => navigate(screen)}>
                         Limpiar filtros

@@ -92,7 +92,6 @@ export function Flourish() {
 export function Brand() {
   return (
     <span className="brand">
-      <IconArt index={0} />
       <span className="brandName">
         Santa <i>en la</i> Nube
       </span>
@@ -127,34 +126,25 @@ export function Room({
           <i className="shine e" />
         </div>
       </div>
-      <Elf
-        pose={screen === 2 ? 'guard' : 'wave'}
-        tone={screen % 2 ? 'green' : 'red'}
-        hair={screen % 2 ? '#c58a3c' : '#6b3f2a'}
-        className="heroElf"
-      />
+      <Elf pose={screen % 2 ? 'peek' : 'secret'} className="heroElf" />
       <div className="intro">
         <div className="season">
           <Snowflake size={17} />
           {eyebrow}
           <Snowflake size={17} />
         </div>
-        <h1 aria-label={title}>
-          {screen === 0 ? (
-            <>
-              Taller de{' '}
-              <i>
-                Santa
-                <Flourish />
-              </i>
-            </>
-          ) : (
-            <>
-              {title}
-              <Flourish />
-            </>
-          )}
-        </h1>
+        {screen === 0 ? (
+          <h1 className="lockup" aria-label="Santa en la Nube">
+            <span className="lockTop">
+              Santa<i>en la</i>
+            </span>
+            <span className="lockBottom">Nube</span>
+          </h1>
+        ) : (
+          <h1 className="fancy" aria-label={title}>
+            {title}
+          </h1>
+        )}
         <p>{subtitle}</p>
         {children && <div className="flex">{children}</div>}
       </div>
@@ -349,4 +339,16 @@ export function Confetti({ active }: { active: boolean }) {
       ))}
     </div>
   ) : null
+}
+/* Separador ondulado entre secciones (granate y crema). */
+export function Wave({ flip = false }: { flip?: boolean }) {
+  return (
+    <div className={'wave' + (flip ? ' flip' : '')} aria-hidden>
+      <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
+        <path d="M0 40 C240 4 480 70 720 38 C960 8 1200 62 1440 26 L1440 58 C1200 92 960 44 720 72 C480 98 240 44 0 74 Z" fill="#7b1c25" />
+        <path d="M0 57 C240 24 480 86 720 55 C960 26 1200 78 1440 42" fill="none" stroke="#f2d586" strokeWidth="1.6" strokeDasharray="2 7" strokeLinecap="round" />
+        <path d="M0 30 C260 -2 470 58 720 26 C980 -4 1190 50 1440 14" fill="none" stroke="#fbf6ee" strokeWidth="1.2" opacity=".55" />
+      </svg>
+    </div>
+  )
 }

@@ -85,7 +85,6 @@ export function Dashboard({
       <div className="kpis">
         {kpis.map(({ label, value, note, Icon, state }, i) => (
           <motion.button key={label} className="card kpi" onClick={() => filter(state)} {...enter(i)}>
-            {i === 0 && <Elf pose="peek" className="peekTop" />}
             <span className="kpiIcon">
               <Icon size={18} />
             </span>
@@ -115,8 +114,9 @@ export function Dashboard({
 
       <div className="dashGrid">
         <motion.article className="card states" {...enter(5)}>
+          <Elf pose="peek" className="peekSide left" />
           <header>
-            <h2>Estado de entrega</h2>
+            <h2 className="fancy">Estado de entrega</h2>
           </header>
           <div className="donutWrap">
             <Donut values={byState} />
@@ -139,9 +139,8 @@ export function Dashboard({
         </motion.article>
 
         <motion.article className="card chart" {...enter(6)}>
-          <Elf pose="peek" tone="green" hair="#c58a3c" className="peekTop right" />
           <header>
-            <h2>Solicitudes {tab === 'pais' ? 'por país' : 'por mes'}</h2>
+            <h2 className="fancy">Solicitudes {tab === 'pais' ? 'por país' : 'por mes'}</h2>
             <div className="pills" role="tablist" aria-label="Agrupar por">
               <button role="tab" aria-selected={tab === 'pais'} onClick={() => setTab('pais')}>
                 País
@@ -180,10 +179,11 @@ export function Dashboard({
         </motion.article>
 
         <motion.article className={'card watch' + (pending ? ' on' : '')} {...enter(7)}>
-          <Elf pose="guard" tone={pending ? 'red' : 'green'} className="watchElf" />
+          <Elf pose="peek" className="peekSide" />
+          <Elf className="watchElf" />
           <div>
             <span className="eyebrow">Guardian</span>
-            <h2>{pending ? 'El Grinch anduvo por aquí' : 'El taller está a salvo'}</h2>
+            <h2 className="fancy">{pending ? 'El Grinch anduvo por aquí' : 'El taller está a salvo'}</h2>
             <p>
               {pending
                 ? `${num(pending)} ${pending === 1 ? 'solicitud no coincide' : 'solicitudes no coinciden'} con la copia autorizada.`

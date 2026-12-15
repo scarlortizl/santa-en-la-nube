@@ -1,124 +1,244 @@
-/* Tema "Taller de los elfos": fondo del pueblo nocturno, títulos de la credencial,
-   tarjetas redondeadas y elfos propios como protagonistas. Va después de workshop.css. */
+/* Tema "Taller de los elfos": fondo de pino de la credencial, barra semitransparente tipo portafolio,
+   rojo granate, títulos caligráficos y elfos como protagonistas. Va después de workshop.css. */
+@import '@fontsource/pinyon-script/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+
 :root {
-  --elf-red: #bf333b;
-  --elf-red-dark: #931927;
+  --granate: #7b1c25;
+  --granate-hover: #8e2530;
   --elf-gold: #f2d586;
-  --elf-cream: #fbf6ee;
+  --elf-cream: #f3ebd3;
+  --card: #fbf6ee;
   --elf-ink: #2a2118;
   --elf-muted: #5e5347;
   --font-ornamental: 'Mountains of Christmas', cursive;
   --font-editorial: 'Playfair Display', serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-caps: 'Cormorant Garamond', Georgia, serif;
   --radius: 24px;
 }
 
-/* Fondo: el pueblo navideño de la pantalla de carga domina todas las secciones. */
+/* ---------- Fondo: ramas de pino con lucecitas (pantalla de credencial) ---------- */
 .winter {
   background:
-    linear-gradient(180deg, #031e29c7 0%, #00262999 45%, #021b22d9 100%),
-    url(/noche.webp) center / cover no-repeat;
+    radial-gradient(ellipse at 50% 0%, #0000 0%, #050d0799 75%),
+    linear-gradient(180deg, #0b160dad 0%, #0b160d8c 50%, #070f09c7 100%),
+    url(/portal/assets/pine-bg.jpg) center / cover no-repeat;
+}
+.start {
+  background:
+    linear-gradient(#0b160db3, #070f09cc),
+    url(/portal/assets/pine-bg.jpg) center / cover;
 }
 .hero .stage {
   display: none;
 }
 
-/* Barra superior translúcida. */
-header {
-  background: #04202acc;
-  backdrop-filter: blur(12px);
-  border-bottom-color: #f2d58640;
+/* ---------- Barra superior semitransparente, estilo portafolio ---------- */
+.workshop > header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #f3ece2c7;
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid #7b1c2526;
+  box-shadow: 0 6px 24px #0000002e;
+}
+.workshop > header .bar {
+  height: 74px;
+}
+.workshop > header .faculty {
+  filter: brightness(0) saturate(100%);
+  opacity: 0.78;
+  border-left-color: #7b1c2540;
 }
 .brand {
-  font-family: var(--font-ornamental);
-  font-weight: 700;
-  font-size: 27px;
+  gap: 0;
+  color: var(--granate);
+  font-weight: 400;
   letter-spacing: 0;
-  color: var(--elf-cream);
+}
+.brandName {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font: 700 29px/1 var(--font-ornamental);
 }
 .brandName i {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 0.62em;
-  color: var(--elf-gold);
-  margin: 0 2px;
+  font: italic 500 15px/1 var(--font-editorial);
+  color: var(--elf-ink);
 }
 .start .brand {
-  font-size: 40px;
+  color: var(--elf-cream);
 }
-
-/* Navegación en píldoras: activa en rojo navideño, el resto con contorno dorado al pasar. */
-.bar nav {
-  gap: 8px;
-  height: auto;
+.start .brandName {
+  font-size: 46px;
 }
-.bar nav button {
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  color: #e8efe9;
-}
-.bar nav button:hover {
-  border-color: #f2d58673;
+.start .brandName i {
+  font-size: 22px;
   color: var(--elf-gold);
 }
-.bar nav button[aria-current] {
-  background: linear-gradient(var(--elf-red), var(--elf-red-dark));
-  border-color: #efc17761;
-  color: #ffe5b0;
-  box-shadow: 0 6px 16px #5e0b1640;
+
+/* Enlaces de texto en negrita (DM Sans, la letra legible de "Una Navidad extraordinaria"). */
+.bar nav {
+  gap: clamp(18px, 2.4vw, 40px);
+  height: 100%;
+  width: auto;
+  justify-content: center;
 }
-.bar nav .underline {
+.bar nav button {
+  height: 100%;
+  padding: 0;
+  gap: 7px;
+  font: 700 15px var(--font-functional, DM, sans-serif);
+  color: #2f2620;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.bar nav button svg {
   display: none;
 }
+.bar nav button:hover {
+  color: var(--granate);
+}
+.bar nav button[aria-current] {
+  color: var(--granate);
+}
+.bar nav .underline {
+  display: block;
+  inset: auto 0 18px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--granate);
+}
+.bar nav .underline:after {
+  display: none;
+}
+.bar nav em {
+  background: var(--granate);
+  color: #fff;
+}
 
-/* Tipografía de títulos: la misma de la credencial. */
+/* Botón principal de la barra y herramientas. */
+.cta {
+  height: 44px;
+  padding: 0 20px;
+  margin-right: 10px;
+  border-radius: 999px;
+  background: var(--granate);
+  color: #fff7ee;
+  font: 700 14.5px var(--font-functional, DM, sans-serif);
+  white-space: nowrap;
+  box-shadow: 0 6px 16px #7b1c2540;
+}
+.cta:hover {
+  background: var(--granate-hover);
+}
+.workshop > header .tools .square,
+.workshop > header .profile,
+.workshop > header .music button {
+  color: #3a2f27;
+}
+.workshop > header .tools .square:hover,
+.workshop > header .profile:hover,
+.workshop > header .effects[aria-pressed='true'] {
+  color: var(--granate);
+  background-color: #7b1c2514;
+}
+.workshop > header .profileName,
+.workshop > header .profileName small {
+  color: #2f2620;
+}
+
+/* ---------- Títulos ---------- */
 .workshop h1,
 .workshop h2,
 dialog h2 {
-  font-family: var(--font-ornamental);
-  font-weight: 700;
   letter-spacing: 0;
 }
-.hero h1 {
-  font-size: clamp(54px, 5.4vw, 84px);
-  line-height: 1;
+/* Lockup igual que la credencial: Santa / en la / Nube. */
+.hero h1.lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font: 700 1em/0.9 var(--font-ornamental);
+  color: var(--elf-cream);
+  text-shadow: 0 8px 28px #0009;
+  margin-top: 6px;
 }
-.hero h1 i {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 600;
+.lockTop {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: clamp(74px, 8.4vw, 124px);
+}
+.lockTop i {
+  font: italic 500 clamp(34px, 3.8vw, 54px) / 1 var(--font-editorial);
+  color: var(--elf-cream);
+}
+.lockBottom {
+  font-size: clamp(80px, 9vw, 134px);
+  margin-top: -6px;
+}
+/* Estilo portafolio: inicial caligráfica grande sobre versales serif. */
+.fancy {
+  font-family: var(--font-caps) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em !important;
+}
+.fancy::first-letter {
+  font-family: var(--font-script);
+  font-weight: 400;
+  text-transform: none;
+  font-size: 1.9em;
+  line-height: 0.8;
+  margin-right: -0.06em;
+  letter-spacing: 0;
+}
+.hero h1.fancy {
+  font-size: clamp(46px, 5vw, 72px);
+  line-height: 1.05;
+  color: var(--elf-cream);
+  margin-top: 14px;
+}
+.hero h1.fancy::first-letter {
   color: var(--elf-gold);
 }
-.workshop h2,
+.workshop .paper h2,
 dialog h2 {
-  font-size: 30px;
-  line-height: 1.1;
+  font-family: var(--font-ornamental);
+  font-weight: 700;
+  font-size: 28px;
 }
 
-/* Botones: principal rojo ("Ir al taller"), secundario con contorno dorado ("Repetir intro"),
-   enlaces dorados subrayados ("Fijar credencial"). */
+/* ---------- Botones ---------- */
 .btn {
   border-radius: 999px;
 }
-.btn.red {
-  background: linear-gradient(var(--elf-red), var(--elf-red-dark));
-  color: #ffe5b0;
-  border-color: #efc17761;
-  box-shadow: 0 6px 18px #5e0b1640;
+.btn.red,
+.openWorkshop {
+  background: var(--granate);
+  color: #fff7ee;
+  border-color: #c9737a66;
+  box-shadow: 0 6px 18px #3a070d4d;
 }
-.btn.red:hover {
-  background: #be2938;
-  box-shadow: 0 8px 22px #be29384d;
+.btn.red:hover,
+.openWorkshop:hover {
+  background: var(--granate-hover);
+  box-shadow: 0 8px 22px #8e253059;
 }
 .btn.glass {
-  background: #04202a99;
+  background: transparent;
   border-color: #f2d58673;
   color: var(--elf-gold);
 }
 .btn.glass:hover {
-  background: #0a2e37cc;
+  background: #f2d5861a;
   border-color: var(--elf-gold);
 }
 .link {
@@ -137,65 +257,87 @@ dialog h2 {
 .paper,
 .guardianSummary {
   border-radius: var(--radius);
-  background: #062a32d1;
+  background: #0c1a10d6;
   backdrop-filter: blur(14px);
   border-color: #f2d58633;
-  box-shadow: 0 18px 40px #0013184d;
+  box-shadow: 0 18px 40px #0000004d;
 }
 dialog .modal {
   border-radius: var(--radius);
 }
 
+/* ---------- Separador ondulado ---------- */
+.wave {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: clamp(46px, 6vw, 84px);
+  margin-top: -6px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px #0006);
+}
+.wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wave.flip {
+  transform: scaleY(-1);
+}
+
 /* ---------- Elfos ---------- */
 .elf {
   display: block;
-  overflow: visible;
-  filter: drop-shadow(0 8px 10px #00141a59);
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 12px #0007);
 }
 .heroElf {
   position: absolute;
-  right: 2%;
+  right: 3%;
   bottom: 0;
-  width: clamp(96px, 9vw, 140px);
+  height: 86%;
+  width: auto;
+  max-height: 300px;
   z-index: 1;
 }
+.heroElf.peek {
+  right: 0;
+  height: 78%;
+}
 .loadingElf {
-  width: 120px;
+  width: 116px;
+  height: auto;
 }
 .emptyElf {
-  width: 86px;
+  height: 150px;
+  width: auto;
 }
-.peek {
+.peekSide {
   position: absolute;
-  width: 74px;
-  pointer-events: none;
+  top: 26px;
+  left: 100%;
+  width: 54px;
+  height: auto;
+  margin-left: -2px;
 }
-.peekTop {
-  bottom: calc(100% - 12px);
-  left: 22px;
-}
-.peekTop.right {
+.peekSide.left {
   left: auto;
-  right: 34px;
+  right: 100%;
+  margin: 0 -2px 0 0;
+  transform: scaleX(-1);
 }
 
-/* Movimiento suave: solo si la persona no pidió reducirlo y las animaciones están activas. */
 @media (prefers-reduced-motion: no-preference) {
-  .animated .peek,
-  .start:not(.still) .loadingElf {
+  .animated .peekSide {
+    animation: elfPeek 5s ease-in-out infinite;
+  }
+  .animated .peekSide.left {
+    animation-name: elfPeekLeft;
+    animation-delay: 2.2s;
+  }
+  .start:not(.still) .loadingElf,
+  .animated .watchElf {
     animation: elfBob 3.6s ease-in-out infinite;
-  }
-  .animated .peekTop.right {
-    animation-delay: 1.2s;
-  }
-  .animated .waveArm,
-  .start:not(.still) .waveArm {
-    transform-box: view-box;
-    transform-origin: 80px 116px;
-    animation: elfWave 2.4s ease-in-out infinite;
-  }
-  .animated .guard {
-    animation: elfBob 4.2s ease-in-out infinite;
   }
 }
 @keyframes elfBob {
@@ -207,38 +349,44 @@ dialog .modal {
     transform: translateY(-5px);
   }
 }
-@keyframes elfWave {
+@keyframes elfPeek {
   0%,
-  60%,
   100% {
-    transform: rotate(0deg);
+    transform: translateX(-30%);
   }
-  20% {
-    transform: rotate(-14deg);
+  30%,
+  70% {
+    transform: translateX(0);
   }
-  40% {
-    transform: rotate(8deg);
+}
+@keyframes elfPeekLeft {
+  0%,
+  100% {
+    transform: scaleX(-1) translateX(-30%);
+  }
+  30%,
+  70% {
+    transform: scaleX(-1) translateX(0);
   }
 }
 
 /* ---------- Panel de resumen (tarjetas claras) ---------- */
 .elfDash {
-  margin: 34px 0 26px;
+  margin: 30px 0 26px;
 }
 .elfDash .card {
   position: relative;
-  background: #fbf6eef2;
+  background: #fbf6eef5;
   color: var(--elf-ink);
   border: 1px solid #ffffff99;
   border-radius: var(--radius);
   box-shadow:
-    0 18px 40px #00131a4d,
+    0 18px 40px #0000004d,
     inset 0 1px #fff;
-  backdrop-filter: blur(14px);
 }
 .elfDash h2 {
-  color: var(--elf-ink);
-  font-size: 28px;
+  color: var(--granate);
+  font-size: 26px;
 }
 .elfDash small {
   color: var(--elf-muted);
@@ -260,7 +408,7 @@ dialog .modal {
 }
 .kpi:hover {
   box-shadow:
-    0 22px 44px #00131a66,
+    0 22px 44px #00000066,
     0 0 0 2px var(--elf-gold);
 }
 .kpiIcon {
@@ -275,7 +423,7 @@ dialog .modal {
 }
 .kpiLabel {
   font-size: 13.5px;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--elf-muted);
 }
 .kpi strong {
@@ -291,18 +439,18 @@ dialog .modal {
   background: linear-gradient(160deg, #fff1ee, #fbe3df);
 }
 .kpi.alert.on .kpiIcon {
-  background: var(--elf-red);
+  background: var(--granate);
   color: #fff;
 }
 .kpi.alert.on strong {
-  color: #a3182a;
+  color: var(--granate);
 }
 
 .dashGrid {
   display: grid;
   grid-template-columns: 1fr 1.55fr 1fr;
   gap: 16px;
-  margin-top: 40px;
+  margin-top: 18px;
 }
 .dashGrid .card {
   padding: 22px 22px 20px;
@@ -316,10 +464,10 @@ dialog .modal {
   margin-bottom: 14px;
   background: none;
   border: 0;
+  box-shadow: none;
   backdrop-filter: none;
   position: static;
 }
-
 .donutWrap {
   position: relative;
   width: min(190px, 80%);
@@ -368,7 +516,6 @@ dialog .modal {
   margin-left: auto;
   font-variant-numeric: tabular-nums;
 }
-
 .pills {
   display: inline-flex;
   padding: 4px;
@@ -379,12 +526,12 @@ dialog .modal {
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--elf-muted);
 }
 .pills button[aria-selected='true'] {
-  background: linear-gradient(var(--elf-red), var(--elf-red-dark));
-  color: #ffe5b0;
+  background: var(--granate);
+  color: #fff7ee;
 }
 .bars {
   display: flex;
@@ -423,13 +570,13 @@ dialog .modal {
   display: block;
   width: 100%;
   border-radius: 12px;
-  background: linear-gradient(#d8434b, var(--elf-red-dark));
+  background: linear-gradient(#a4313c, var(--granate));
 }
 .barCol:nth-child(even) .barTrack i {
-  background: linear-gradient(#2c9a6c, #145a3e);
+  background: linear-gradient(#2c8a60, #145a3e);
 }
 .barCol:not(:disabled):hover .barTrack i {
-  filter: brightness(1.12);
+  filter: brightness(1.15);
 }
 .barCol small {
   font-size: 11.5px;
@@ -438,33 +585,37 @@ dialog .modal {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .watch {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: linear-gradient(160deg, #fbf6eef2, #e9f4ecf2) !important;
+  background: linear-gradient(160deg, #fbf6eef5, #eef5eef5) !important;
 }
 .watch.on {
-  background: linear-gradient(160deg, #fff4f0f2, #fbe3dff2) !important;
+  background: linear-gradient(160deg, #fff4f0f5, #fbe3dff5) !important;
 }
 .watchElf {
-  width: 112px;
+  width: 104px;
+  height: auto;
   align-self: center;
-  margin-top: -6px;
 }
 .eyebrow {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8a5a0b;
+  color: var(--granate);
 }
 .watch p {
   color: var(--elf-muted);
   margin: 6px 0 16px;
 }
 
+@media (max-width: 1360px) {
+  .peekSide {
+    display: none;
+  }
+}
 @media (max-width: 1100px) {
   .kpis {
     grid-template-columns: repeat(3, 1fr);
@@ -475,6 +626,9 @@ dialog .modal {
   .dashGrid .chart {
     grid-column: 1 / -1;
     order: -1;
+  }
+  .cta {
+    display: none;
   }
 }
 @media (max-width: 700px) {
