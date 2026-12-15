@@ -103,6 +103,23 @@ El proyecto incluye la cartografía de detalle de las 210 paradas de las 44 ciud
 
 ## Arquitectura
 
+```mermaid
+flowchart LR
+  U[Usuario] --> CF[CloudFront] --> S3W[S3 sitio privado OAC]
+  U --> COG[Cognito JWT]
+  U --> API[API Gateway HTTP] --> OP[Lambda Operaciones]
+  OP -->|transaccion| LIVE[(DynamoDB Operativa)]
+  OP -->|transaccion| TRUST[(DynamoDB Confiable)]
+  OP -->|transaccion| OUT[(DynamoDB Outbox)]
+  G[Grinch: escritura directa] -.-> LIVE
+  LIVE -->|Stream| GUA[Lambda Guardian]
+  GUA --> INC[(DynamoDB Incidentes)]
+  GUA --> SNS[SNS alerta correo]
+  OUT -->|Stream| ARC[Lambda Archivista] --> S3A[S3 archivo Object Lock]
+  EB[EventBridge 10 min] --> AUD[Lambda Auditor]
+  AUD --> LIVE & TRUST & S3A
+  AUD --> INC
+```
 | Componente | Responsabilidad |
 |---|---|
 | React, Vite, Motion, MapLibre GL JS y Three.js | Panel, filtros, animación, formularios, reportes y revisión de incidentes. |
