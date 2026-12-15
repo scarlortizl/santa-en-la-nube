@@ -1,5 +1,7 @@
 # Acceso y publicación en AWS
 
+**Estado:** desplegado en us-east-1 (pila CloudFormation). Sitio: https://dtbhgmyu8n27w.cloudfront.net
+
 ## Actualizar el portal del equipo
 
 Para integrar el portal en el entorno existente, reutiliza el grupo de usuarios de Cognito y la API que ya utiliza el sitio. Conserva las cuentas, las tablas y los datos actuales. La publicación del frontend se hace por separado del push a GitHub.
