@@ -2521,3 +2521,4 @@ dialog .changes span {
   .verdict.ok,
   .verdict.ok .vMatch { animation: none; }
 }
+.fin .finTop:has(.toyCards) { padding-bottom: 28px !important; margin-bottom: 20px; }
