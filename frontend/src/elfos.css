@@ -2382,3 +2382,7 @@ dialog .changes span {
 .rows b { display: inline-flex !important; align-items: baseline !important; gap: 0 !important; }
 .rows b sup, .rows b .rowUnit { margin-left: 4px !important; }
 .rows .rowRank { display: inline-block; min-width: 26px; font: 500 12px 'Inter Tight', sans-serif; color: #9a938b; font-variant-numeric: tabular-nums; }.rows b small.rowUnit, .rows b sup { min-width: 0 !important; text-align: left !important; }
+/* La franja de estados ocupa todo el ancho de la tarjeta, como la referencia. */
+.fin .finTop { padding-bottom: 0 !important; }
+.fin .finTop .stateStrip { margin: 26px -30.73px 0; padding: 24px 30.73px 28px; background: #e9e2d9e6; border-radius: 0; }
+.fin .finTop .finHead { align-items: end; }
