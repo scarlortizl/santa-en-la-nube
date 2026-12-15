@@ -1,4 +1,4 @@
-import { Flag } from './Flag'
+import { Flag, iso } from './Flag'
 import { motion } from 'motion/react'
 import { states, type Ticket } from '../../backend/shared/model'
 import { Count, labels, num, show } from './ui'
@@ -50,17 +50,26 @@ export function Reports({ all, filter }: { all: Ticket[]; filter: (country: stri
         </div>
       </motion.div>
       <div className="finBottom">
-        <article className="finBlock">
-          <h2 className="finTitle">Distribución por país</h2>
-          <ul className="rows meter">
+        <article className="finBlock countryCard">
+          <div className="cardHead">
+            <h2 className="finTitle">Solicitudes por país</h2>
+            <span>
+              {num(countries.length)} {countries.length === 1 ? 'país' : 'países'}
+            </span>
+          </div>
+          <ul className="countryGrid">
             {countries.map(([k, n]) => (
               <li key={k}>
                 <button onClick={() => filter(k)}>
-                  <span>
-                    <Flag name={k} /> {show(k)}
+                  <small className="isoCode">
+                    <Flag name={k} />
+                    {iso(k)}
+                  </small>
+                  <span className="countryName">
+                    {show(k)}
+                    <i style={{ width: (n / top) * 100 + '%' }} />
                   </span>
                   <b>{num(n)}</b>
-                  <i style={{ width: (n / top) * 100 + '%' }} />
                 </button>
               </li>
             ))}
@@ -74,7 +83,7 @@ export function Reports({ all, filter }: { all: Ticket[]; filter: (country: stri
               return {
                 label: labels[i],
                 value: num(n),
-                note: (data.length ? Math.round((n / data.length) * 100) : 0) + ' %',
+                note: (data.length ? Math.round((n / data.length) * 100) : 0) + '%',
                 dot: dots[i],
               }
             })}

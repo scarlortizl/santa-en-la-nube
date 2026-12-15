@@ -86,6 +86,7 @@ const art: Record<string, ReactNode> = {
     </>
   ),
 }
+export const iso = (name: string) => byName[name] ?? ''
 export function Flag({ name, code }: { name?: string; code?: string }) {
   const c = (code || byName[name ?? ''] || '').toUpperCase()
   if (!art[c]) return null

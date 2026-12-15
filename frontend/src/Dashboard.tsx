@@ -76,7 +76,7 @@ export function Rows({
             </span>
             <b>
               {r.value}
-              {r.note && <small>{r.note}</small>}
+              {r.note && <sup>{r.note}</sup>}
             </b>
           </button>
         </li>
@@ -256,7 +256,7 @@ export function Dashboard({
             rows={states.map((s, i) => ({
               label: labels[i],
               value: num(by[i]),
-              note: pct(by[i], total) + ' %',
+              note: pct(by[i], total) + '%',
               dot: dots[i],
               onClick: () => filter(s, country),
             }))}
