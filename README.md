@@ -35,7 +35,7 @@ El taller gestiona destinatarios, regalos y entregas. Guardian compara cada pedi
 
 [Guion ilustrado en PDF](docs/Guion-Santa-en-la-nube-E01.pdf) · [Texto editable](docs/guion.md) · [Video de la ruta a Guayaquil](docs/atlas.mp4)
 
-El guion propone cinco minutos y tres voces. Incluye la demostración del bloqueo, la recuperación de dos solicitudes, los cambios desde el ZIP inicial, la arquitectura prevista en AWS y preguntas del jurado.
+El guion está pensado para 4 minutos de exposición y demo más 2 de preguntas. Incluye la demostración del bloqueo, la recuperación de dos solicitudes, los cambios desde el ZIP inicial, la arquitectura prevista en AWS y preguntas del jurado.
 
 ## Abrir el taller
 
@@ -87,10 +87,14 @@ El proyecto incluye la cartografía de detalle de las 210 paradas de las 44 ciud
 
 ## Demostración
 
-1. Edita NAV-0001 y cambia la cantidad de bicicletas a dos. Verifica el cambio en la ficha.
-2. Abre **Simular incidente** y elige ambos casos. Modifica NAV-0001 y elimina NAV-0002. Deja la autorreparación apagada para ver el daño.
-3. Intenta despachar el primer pedido. La API lo bloquea. En **Ver evidencia** compara los campos y las huellas SHA-256.
-4. Recupera ambos desde Guardian. Pulsa **Verificar datos** y descarga el informe. Comprueba que volvieron las dos bicicletas y la otra solicitud completa.
+1. Edita una solicitud (por ejemplo, la bicicleta de NAV-0129) y cambia la cantidad a dos. El cambio legítimo actualiza la copia operativa y la versión autorizada en la misma transacción.
+2. En **Guardian → Ataque del Grinch** elige uno de los tres modos:
+   - **Por la terminal**: el panel muestra los comandos de la CLI de AWS para modificar un registro y borrar otro directamente en DynamoDB, sin pasar por la aplicación. Al pulsar **Ya ataqué**, Guardian se consulta cada 5 s y un cronómetro mide el tiempo hasta la detección.
+   - **Por un botón**: la operación `simulate` de la API modifica (cambia el regalo por carbón), elimina o hace ambas cosas sobre los IDs elegidos. Requiere el grupo de Cognito `demostradores`.
+   - **Intento bloqueado**: el Grinch intenta editar por la API con una versión falsa. La escritura condicional lo rechaza (409) y las huellas SHA-256 antes y después son idénticas.
+   Cada incidente nuevo dispara una animación: el Grinch se lleva el saco de regalos (eliminación) o convierte el regalo en carbón (modificación).
+3. Intenta despachar el pedido alterado. La API lo bloquea. En **Ver evidencia** se comparan la versión autorizada (Confiable) y lo que hay ahora (Operativa), con los campos cambiados resaltados y las huellas SHA-256.
+4. Recupera cada caso desde Guardian. La recuperación copia la versión autorizada solo en los pedidos afectados (vuelven las dos bicicletas, no la versión del CSV). **Verificar datos** compara la huella SHA-256 del conjunto autorizado con la del operativo, muestra cero diferencias y descarga el informe.
 5. Repite la simulación con autorreparación y confirma la revisión en el historial. La decisión queda asociada a quien la registró.
 
 ## Arquitectura
@@ -103,13 +107,18 @@ El proyecto incluye la cartografía de detalle de las 210 paradas de las 44 ciud
 | Lambda de operaciones | Validación, edición, cambios de estado y recuperación selectiva mediante transacciones condicionales. |
 | DynamoDB | Operativa contiene la copia de trabajo, Confiable la última versión válida e Incidentes la evidencia de cada caso. |
 | DynamoDB Streams y Lambda Guardian | El flujo de claves de Operativa dispara una lectura de ambas copias. Los reintentos reutilizan el incidente abierto. |
+| Outbox y Lambda Archivista | Cada versión autorizada pasa por la tabla Outbox y se archiva en S3. |
+| S3 con Object Lock | Archivo inmutable de versiones autorizadas (modo Governance, retención de 30 días). |
+| Lambda Auditor y EventBridge Scheduler | Auditoría completa cada 10 minutos, por si un evento de Streams se pierde. |
+| SNS | Alertas por correo cuando Guardian detecta un incidente. |
+| PITR en DynamoDB | Recuperación a un punto en el tiempo de las tablas como último recurso. |
 | CloudWatch | Registros de ejecución de las funciones cuando los roles tienen permisos para escribirlos. |
 
 La implementación local usa SQLite y la misma lógica de negocio de las funciones. El simulador invoca al detector inmediatamente para que el bloqueo se pueda mostrar sin esperar la entrega asíncrona. La autorreparación es una opción explícita de esa simulación. El consumidor de Streams registra discrepancias independientemente del panel. La pantalla vuelve a leer el estado cada 20 segundos y al terminar cada acción.
 
 Las escrituras comparan las imágenes completas observadas. El hash se calcula sobre el ID, la versión y los campos validados. La transacción de recuperación repone el registro y archiva el incidente. Una lectura posterior confirma el resultado. Las operaciones de listado y la huella general usan recorridos paginados en AWS, sin garantía de una instantánea global durante cambios simultáneos. Para comparar el conjunto completo, pausa las demás ediciones durante la demostración.
 
-**Límite de confianza**. El escenario supone que la alteración afecta a Operativa. Si también se puede reescribir Confiable y recalcular sus hashes, hace falta una tercera fuente protegida e independiente. Una referencia con formato o hash inválido detiene la carga y las reparaciones hasta su revisión. El aislamiento de las tablas en la demo local es lógico.
+**Límite de confianza**. Guardian compara Operativa con Confiable. Si el atacante también reescribe Confiable y recalcula sus hashes, existe una tercera fuente independiente: el archivo inmutable en S3 con Object Lock, que no se puede borrar ni sobrescribir durante la retención salvo con un permiso explícito de omisión (modo Governance). Cuando Confiable no coincide con ese archivo, Guardian registra el caso como **Referencia comprometida** y no restaura automáticamente: la recuperación requiere aprobación humana. Una referencia con formato o hash inválido detiene la carga y las reparaciones hasta su revisión. El aislamiento de las tablas en la demo local es lógico.
 
 ## Verificación y despliegue
 

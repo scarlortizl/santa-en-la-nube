@@ -27,15 +27,14 @@ import {
   Bell,
   Ellipsis,
   ArrowDownToLine,
+  ArrowUpRight,
 } from 'lucide-react'
 import { type Board, type Ticket, states } from '../../backend/shared/model'
 import {
   Brand,
   Faculty,
   Room,
-  Count,
   Confetti,
-  IconArt,
   labels,
   Santa,
   Snow,
@@ -44,12 +43,17 @@ import {
   show,
   norm,
   num,
-  flags,
+  Wave,
 } from './ui'
 import { getBoard, act, cloud } from './api'
-import { Details, GiftForm, Guardian, Reports, Simulator, download, type Run } from './panels'
+import { Details, GiftForm, Guardian, Simulator, download, type Run } from './panels'
+import { Reports } from './Reports'
 import './style.css'
 import './workshop.css'
+import './elfos.css'
+import { Dashboard } from './Dashboard'
+import { Elf } from './Elf'
+import { Flag } from './Flag'
 const loadAtlas = () => import('./atlas/Atlas')
 const Atlas = lazy(loadAtlas)
 function prepareAtlas() {
@@ -106,13 +110,19 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
         fail('No se pudo leer el taller. Revisa la conexión o la referencia autorizada.')
     }
   }
+  const [fast, watch] = useState(false)
   useEffect(() => {
     refresh()
-    const t = setInterval(() => {
-      if (!document.hidden && !lock.current) refresh()
-    }, 20000)
-    return () => clearInterval(t)
   }, [])
+  useEffect(() => {
+    const t = setInterval(
+      () => {
+        if (!document.hidden && !lock.current) refresh()
+      },
+      fast ? 5000 : 20000,
+    )
+    return () => clearInterval(t)
+  }, [fast])
   function toast(msg: string, error = false) {
     clearTimeout(timer.current)
     say({ msg, error })
@@ -171,7 +181,6 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
   }
   const tickets = board?.tickets ?? []
   const pending = tickets.filter((t) => t.problem)
-  const statusCount = states.map((s) => tickets.filter((t) => t.ref.data!.estado_entrega === s).length)
   const matches = useMemo(
     () =>
       tickets.filter((t) => {
@@ -197,6 +206,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
   if (!board)
     return (
       <div className={motionOn ? 'start' : 'start still'}>
+        <Elf pose="wave" className="loadingElf" />
         <Brand />
         {fault ? (
           <button className="btn" onClick={refresh}>
@@ -207,12 +217,6 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
         )}
       </div>
     )
-  const items = [
-    ['Solicitudes', tickets.length],
-    ['En preparación', statusCount[1]],
-    ['Enviados', statusCount[3]],
-    ['Entregados', statusCount[4]],
-  ] as const
   return (
     <MotionConfig
       reducedMotion={motionOn ? 'never' : 'always'}
@@ -227,7 +231,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
         <header>
           <div className="container bar">
             <div className="identity">
-              <button aria-label="Polo Norte" onClick={() => navigate(0)}>
+              <button aria-label="Santa en la Nube" onClick={() => navigate(0)}>
                 <Brand />
               </button>
               <Faculty />
@@ -256,6 +260,15 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
               })}
             </nav>
             <div className="tools">
+              <button
+                className="cta"
+                onClick={() => {
+                  navigate(0)
+                  setTimeout(() => document.getElementById('taller')?.scrollIntoView({ behavior: motionOn ? 'smooth' : 'instant' }), 350)
+                }}
+              >
+                Ir al taller <ArrowUpRight size={16} />
+              </button>
               <button
                 className="square replay"
                 aria-label="Repetir presentación"
@@ -413,32 +426,19 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                   </>
                 )}
               </Room>
+              <Wave />
               {screen === 0 && (
-                <section className="metrics">
-                  {items.map(([label, n], i) => (
-                    <motion.button
-                      key={label}
-                      className={'metric m' + i}
-                      initial={motionOn ? { opacity: 0, y: 14 } : false}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: motionOn ? 0.08 * i : 0 }}
-                      whileHover={motionOn ? { y: -4 } : undefined}
-                      whileTap={motionOn ? { scale: 0.97 } : undefined}
-                      onClick={() => {
-                        navigate(1)
-                        filter(i ? states[[0, 1, 3, 4][i]] : '')
-                      }}
-                    >
-                      <div>
-                        <span>{label}</span>
-                        <strong>
-                          <Count value={n} />
-                        </strong>
-                      </div>
-                      <IconArt index={i} />
-                    </motion.button>
-                  ))}
-                </section>
+                <Dashboard
+                  tickets={tickets}
+                  pending={pending.length}
+                  incidents={board.incidents.filter((i) => !i.closed).length}
+                  motionOn={motionOn}
+                  guardian={() => navigate(2)}
+                  filter={(s, c = '') => {
+                    navigate(1, c)
+                    filter(s)
+                  }}
+                />
               )}
               {screen !== 2 && pending.length > 0 && (
                 <button onClick={() => navigate(2)} className="alertbar">
@@ -448,7 +448,9 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                 </button>
               )}
               {screen === 2 ? (
-                <Guardian report={report} board={board} run={run} />
+                <div className="finTheme">
+                  <Guardian report={report} board={board} run={run} refresh={refresh} watch={watch} />
+                </div>
               ) : screen === 3 ? (
                 <Reports all={tickets} filter={(c) => navigate(1, c)} />
               ) : (
@@ -558,7 +560,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                               </td>
                               <td>
                                 <div className="place">
-                                  <span>{flags[g.pais]}</span>
+                                  <Flag name={g.pais} />
                                   {g.ciudad}, {show(g.pais)}
                                 </div>
                               </td>
@@ -584,7 +586,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                   </div>
                   {!matches.length && (
                     <div className="empty">
-                      <Search />
+                      <Elf pose="peek" className="emptyElf" />
                       No hay solicitudes con esos filtros.
                       <button className="link" onClick={() => navigate(screen)}>
                         Limpiar filtros
@@ -597,8 +599,8 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                       {num(matches.length)}
                     </span>
                     {screen === 0 ? (
-                      <button className="link" onClick={() => navigate(1)}>
-                        Ver todas <ArrowRight size={15} />
+                      <button className="credLink" onClick={() => navigate(1)}>
+                        Ver todas <ArrowUpRight size={16} />
                       </button>
                     ) : (
                       <div className="flex">
@@ -627,7 +629,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
             </motion.div>
           </AnimatePresence>
           <footer className="row">
-            <span>Polo Norte · E01 · Quien es JSON</span>
+            <span>Santa en la Nube · E01 · Quien es JSON</span>
             <span>
               <ShieldCheck size={15} /> Guardian {pending.length ? 'en alerta' : 'activo'}
             </span>

@@ -20,7 +20,9 @@ import {
   type Incident,
   states,
 } from '../../backend/shared/model'
-import { Modal, Select, Status, labels, show, IconArt, num, Count, flags } from './ui'
+import { Modal, Select, Status, labels, show, IconArt, num, Count } from './ui'
+import { GrinchLab, short } from './Grinch'
+import { Flag } from './Flag'
 export type Run = (a: Action, message: string) => Promise<boolean>
 export function GiftForm({ ticket, close, run }: { ticket?: Ticket; close: () => void; run: Run }) {
   const g = ticket?.ref.data
@@ -320,7 +322,11 @@ export function Guardian({
   board,
   run,
   report,
+  refresh,
+  watch,
 }: {
+  refresh: () => Promise<void>
+  watch: (fast: boolean) => void
   report: {
     expected: string
     observed: string
@@ -380,6 +386,7 @@ export function Guardian({
           </div>
         </motion.div>
       )}
+      <GrinchLab board={board} refresh={refresh} watch={watch} />
       {pending.map((e) => {
         const r = e.expected.data!,
           a = e.actual?.data
@@ -461,7 +468,11 @@ export function Guardian({
         </div>
         {!done.length && <p>Aquí aparecerán las recuperaciones verificadas con su fecha y huella digital.</p>}
         {done.map((e) => (
-          <button key={e.key} className="historyLine" onClick={() => set(e)}>
+          <button
+            key={e.key}
+            className={'historyLine k' + ['Modificación', 'Eliminación', 'Referencia comprometida'].indexOf(e.kind)}
+            onClick={() => set(e)}
+          >
             <ShieldCheck size={20} />
             <b>{e.id}</b>
             <span>{e.kind}</span>
@@ -478,32 +489,53 @@ export function Guardian({
           title="Evidencia del incidente"
           close={() => set(null)}
         >
-          <p>
-            {new Date(view.detected).toLocaleString('es-EC')} · Versión {view.expected.v}
+          <p className="evTimes">
+            Detectado {new Date(view.detected).toLocaleString('es-EC')}
+            {view.closed &&
+              ` · recuperado en ${Math.max(0, Math.round((Date.parse(view.closed) - Date.parse(view.detected)) / 1000))} s`}
           </p>
-          <div className="changes">
-            <div>
-              <b>Campo</b>
-              <b>Observado</b>
-              <b>Autorizado</b>
+          <div className="evidence">
+            <div className="evHead">
+              <span>Campo</span>
+              <span>Versión autorizada (Confiable) · v{view.expected.v}</span>
+              <span>Lo que hay ahora (Operativa)</span>
             </div>
-            {Object.entries(view.expected.data!).map(([k, v]) => (
-              <div key={k}>
-                <span>{k.replace('_', ' ')}</span>
-                <span>{view.actual?.data?.[k as keyof Gift] ?? '—'}</span>
-                <b>{v}</b>
-              </div>
-            ))}
+            {Object.entries(view.expected.data!).map(([k, v]) => {
+              const now = view.actual?.data?.[k as keyof Gift]
+              const diff = String(now ?? '') !== String(v)
+              return (
+                <div key={k} className={diff ? 'diff' : ''}>
+                  <span>{k.replace('_', ' ')}</span>
+                  <b>{String(v)}</b>
+                  <span>{now === undefined ? 'Registro eliminado' : String(now)}</span>
+                </div>
+              )
+            })}
           </div>
-          <Hash title="SHA-256 autorizado" value={view.expected.hash} />
-          <Hash title="SHA-256 observado" value={view.observed ?? 'Registro ausente'} />
+          <dl className="evHashes">
+            <dt>SHA-256 autorizado</dt>
+            <dd>
+              <code>{short(view.expected.hash)}</code>
+            </dd>
+            <dt>SHA-256 observado</dt>
+            <dd>
+              <code>{view.observed ? short(view.observed) : 'Registro ausente'}</code>{' '}
+              {view.observed === view.expected.hash ? '✓ coinciden' : '✗ no coinciden'}
+            </dd>
+            {view.closed && (
+              <>
+                <dt>SHA-256 recuperado</dt>
+                <dd>
+                  <code>{short(view.verified)}</code>{' '}
+                  {view.verified === view.expected.hash ? '✓ coincide con el autorizado' : '✗ no coincide'}
+                </dd>
+              </>
+            )}
+          </dl>
           {view.closed && (
-            <>
-              <Hash title="SHA-256 recuperado" value={view.verified!} />
-              <p>
-                Recuperado por {view.by} · {new Date(view.closed).toLocaleString('es-EC')}
-              </p>
-            </>
+            <p>
+              Recuperado por {view.by} · {new Date(view.closed).toLocaleString('es-EC')}
+            </p>
           )}
           {view.closed &&
             (view.reviewed ? (
@@ -543,7 +575,7 @@ export function Reports({ all, filter }: { all: Ticket[]; filter: (country: stri
           {countries.map(([k, n], i) => (
             <button key={k} className="chartLine" onClick={() => filter(k)}>
               <span>
-                {flags[k]} {show(k)}
+                <Flag name={k} /> {show(k)}
               </span>
               <div>
                 <i style={{ width: (100 * n) / countries[0][1] + '%', animationDelay: i * 45 + 'ms' }} />
