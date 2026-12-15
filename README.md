@@ -132,6 +132,8 @@ npx playwright install chromium
 npm run test:ui
 ```
 
+Para devolver los datos al dataset oficial cuando quieras: `npm run restaurar-csv` muestra en simulación qué solicitudes difieren de `.local/dataset.csv`, y `npm run restaurar-csv -- --aplicar` las corrige con cambios autorizados de la propia app (nueva versión y hash SHA-256 en Operativa, Confiable y Outbox). No toca solicitudes con incidentes abiertos; `--incluir-nuevas` da de baja las solicitudes creadas que no están en el CSV. Con `LIVE_TABLE`, `TRUSTED_TABLE` y `OUTBOX_TABLE` definidas actúa sobre DynamoDB; si no, sobre la base local.
+
 Las pruebas del navegador usan un servidor separado con una base en memoria. Para probar con Google Chrome instalado se puede usar `TEST_CHROME=1 npm run test:ui` en macOS o Linux. Los casos del backend usan un conjunto sintético. Las pruebas del mapa verifican la proyección, el encuadre de las ciudades, la selección de países, los controles, la navegación móvil sin WebGL y que los vuelos no escriban en la API.
 
 Para publicar una nueva versión del frontend en la pila existente, compila con las salidas de la pila (`VITE_API_URL` = `Endpoint`, `VITE_CLIENT_ID` = `ClientId`, `VITE_REGION`), sube `frontend/dist/` a `SiteBucket` e invalida la caché de `DistributionId`:
