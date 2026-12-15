@@ -32,7 +32,7 @@ Elige Sudamérica, Ecuador y Guayaquil. Deja sonar el «¡Jo, jo, jo!» sin habl
 
 ## 1:30 a 2:20 · Voz 2 · Una edición que debe sobrevivir
 
-Antes de enviar un regalo, necesitamos saber cuál es la última versión que aprobó el taller. Aquí tenemos la solicitud NAV-0001, una bicicleta lista para envío. Vamos a cambiar la cantidad a dos y a guardar.
+Antes de enviar un regalo, necesitamos saber cuál es la última versión que aprobó el taller. Aquí tenemos la solicitud NAV-0129, una bicicleta para Guayaquil. Vamos a cambiar la cantidad a dos y a guardar.
 
 Este cambio es legítimo. La aplicación actualiza la copia de trabajo y la referencia autorizada en una misma operación. En una base recién cargada, acabamos de crear la versión dos.
 
@@ -40,9 +40,11 @@ Recuerden ese número. Si al final de la prueba vuelve una sola bicicleta, habre
 
 **En pantalla**
 
-Pulsa Ir al taller. Abre NAV-0001, elige Editar, cambia Cantidad a 2 y pulsa Guardar cambios. Abre la ficha de nuevo para mostrar las dos bicicletas y ciérrala.
+Pulsa Ir al taller. Abre NAV-0129, elige Editar, cambia Cantidad a 2 y pulsa Guardar cambios. Abre la ficha de nuevo para mostrar las dos bicicletas y ciérrala.
 
 *Si el pedido ya fue editado, anota su versión y elige una cantidad distinta. Usa ese valor al verificar la recuperación.*
+
+*Antes de ensayar con el conjunto oficial, comprueba que ambos pedidos estén disponibles. Si usas la muestra de 120 pedidos, elige la bicicleta que aparezca y usa el mismo ID durante toda la demostración.*
 
 ## 2:20 a 3:15 · Voz 2 · Dos incidentes y un despacho bloqueado
 
@@ -54,7 +56,7 @@ Ahora intentemos despachar el carbón. El servidor vuelve a comparar los datos y
 
 **En pantalla**
 
-Pulsa Simular incidente y elige Ambos casos. Cambia NAV-0001 y elimina NAV-0002. Pulsa Iniciar simulación. Abre Ver evidencia de NAV-0001, cierra y pulsa Intentar despacho en esa ficha.
+Entra en **Guardian** y pulsa **Ataque Grinch**. En **Por un botón**, elige **Ambos casos**. Comprueba que el cambio a carbón corresponda a NAV-0129 y el robo a NAV-0002. Deja la autorreparación apagada y pulsa **Lanzar ataque**. Cuando termine la animación, pulsa **Ver los pedidos bloqueados**. Abre **Ver evidencia** en NAV-0129, cierra el detalle y pulsa **Intentar despacho** en esa fila.
 
 *Señala el aviso rojo antes de que desaparezca. Si cambia el orden de los casos, guíate por el identificador del pedido.*
 
@@ -68,9 +70,9 @@ Volvamos a la ficha. Ahí están las dos bicicletas. Ese detalle demuestra que c
 
 **En pantalla**
 
-Pulsa Recuperar en cada caso y luego Verificar datos. Muestra Las huellas coinciden y pulsa Descargar informe. Abre la evidencia del historial. Vuelve a Solicitudes y busca NAV-0001.
+Pulsa Recuperar en cada caso y luego Verificar datos. Muestra Las huellas coinciden y pulsa Descargar informe. Abre la evidencia del historial. Vuelve a Solicitudes y busca NAV-0129.
 
-*El informe de verificación se descarga en JSON. Para conservar el ejemplo de ensayo, deja la solicitud lista para envío.*
+*El informe de verificación se descarga en JSON. Para repetir el ensayo, conserva el estado original de la solicitud y anota la cantidad que quedó guardada.*
 
 ## 4:10 a 5:00 · Voz 3 · Qué protegemos y cómo lo probamos
 
@@ -85,3 +87,8 @@ Al principio preguntamos qué pasaría si alguien reemplazara las bicicletas por
 En Reportes señala la distribución por país. Regresa a Guardian y deja visible el historial. Si preguntan por AWS, abre el diagrama de la página 8.
 
 *No presentes la infraestructura como desplegada. La aplicación local y sus pruebas son la evidencia disponible para esta exposición.*
+
+
+## Prueba opcional para el jurado
+
+En **Intento bloqueado**, pulsa **Intentar el cambio**. La mano del Grinch choca contra el escudo. Enseña la respuesta 409 y las dos huellas. Aquí Guardian impidió el cambio antes de que se guardara. En la prueba anterior detectó un cambio en la copia operativa, bloqueó el despacho y permitió la recuperación. Para esta presentación basta con los botones del taller.

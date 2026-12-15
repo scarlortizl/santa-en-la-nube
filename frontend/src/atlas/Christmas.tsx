@@ -22,7 +22,7 @@ export default function Christmas({ city, place, ticket, moving, done }: Film) {
     const el = ref.current!
     let stage: ReturnType<typeof diorama> | undefined
     try {
-      stage = diorama(el, city)
+      stage = diorama(el, city, place)
     } catch {
       poster(true)
     }
@@ -103,12 +103,12 @@ export default function Christmas({ city, place, ticket, moving, done }: Film) {
       stop?.()
       stage?.dispose()
     }
-  }, [city, audio, round, moving])
+  }, [city, place, audio, round, moving])
   return (
-    <div className="filmStage" data-chapter={chapter}>
+    <div className="filmStage" data-city={city} data-chapter={chapter}>
       <canvas
         ref={ref}
-        aria-label="Escena navideña de Santa entregando un regalo. Arrastra para girar la cámara."
+        aria-label={`Santa entrega un regalo en ${place}, ${city}. Arrastra para girar la cámara.`}
       />
       {flat && <div className="storyFallback" />}
       <div className="filmBar">
@@ -137,7 +137,7 @@ export default function Christmas({ city, place, ticket, moving, done }: Film) {
         </div>
       )}
       <div className="filmLabel" aria-live="polite">
-        <small>{city} · Escena simulada</small>
+        <small>{city} · Entrega simulada</small>
         <strong>{chapter === 3 ? '¡Regalo entregado!' : place}</strong>
         <span>
           {ticket.id} · {detail.cantidad} × {show(detail.regalo)}

@@ -324,7 +324,9 @@ export function Guardian({
   report,
   refresh,
   watch,
+  moving,
 }: {
+  moving: boolean
   refresh: () => Promise<void>
   watch: (fast: boolean) => void
   report: {
@@ -386,7 +388,7 @@ export function Guardian({
           </div>
         </motion.div>
       )}
-      <GrinchLab board={board} refresh={refresh} watch={watch} />
+      <GrinchLab board={board} refresh={refresh} watch={watch} moving={moving} />
       {pending.map((e) => {
         const r = e.expected.data!,
           a = e.actual?.data
@@ -396,6 +398,7 @@ export function Guardian({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             key={e.key}
+            id={"issue-"+e.id}
             className="paper issue"
           >
             <div className="row">

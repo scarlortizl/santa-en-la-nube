@@ -57,7 +57,7 @@ export default function City({ city, ticket, running, moving, autoplay, back, pi
   selected.current = stop
   const data = ticket.ref.data!
   const visible = running && onStage
-  const cinematic = step === 'arrival' && visible
+  const cinematic = step === 'arrival' && visible && !ticket.problem
   useEffect(() => {
     if (!stop) return
     let m: StreetMap
@@ -131,9 +131,9 @@ export default function City({ city, ticket, running, moving, autoplay, back, pi
   useEffect(() => {
     if (!running || !ready || step !== 'approach') return
     const m = map.current
-    if (!moving || !autoplay || !m || !visible) {
+    if (!moving || !autoplay || ticket.problem || !m || !visible) {
       m?.jumpTo({ center: [stop.lon, stop.lat], zoom: 17.25, bearing: -23, pitch: 57 })
-      set(moving && autoplay && visible ? 'arrival' : 'explore')
+      set(moving && autoplay && visible && !ticket.problem ? 'arrival' : 'explore')
       return
     }
     play('flight')
@@ -153,7 +153,7 @@ export default function City({ city, ticket, running, moving, autoplay, back, pi
     }
     anim.current = requestAnimationFrame(draw)
     return () => cancelAnimationFrame(anim.current)
-  }, [running, moving, step, stop, ready, visible, spots, play, autoplay])
+  }, [running, moving, step, stop, ready, visible, spots, play, autoplay, ticket.problem])
   useEffect(() => {
     if (moving) void film().catch(() => {})
   }, [moving])
@@ -225,7 +225,7 @@ export default function City({ city, ticket, running, moving, autoplay, back, pi
               data-n={spots.indexOf(p)}
               title={p.name + ' · ' + orders.length + ' pedidos'}
               aria-label={'Ver parada ' + p.name}
-              onClick={() => (current ? move('center') : pick(orders[0]))}
+              onClick={() => (current ? move('center') : pick(orders.find((t) => !t.problem) ?? orders[0]))}
             >
               <span>{current ? <Snowflake size={18} /> : orders.length}</span>
             </button>
@@ -285,14 +285,21 @@ export default function City({ city, ticket, running, moving, autoplay, back, pi
       <div className="dropInfo" aria-live="polite">
         <div>
           <small>
-            {step === 'approach' ? 'Sobrevolando' : 'Entrega simulada'} · {ticket.id}
+            {ticket.problem
+              ? 'Despacho bloqueado'
+              : step === 'approach'
+                ? 'Sobrevolando'
+                : 'Entrega simulada'}{' '}
+            · {ticket.id}
           </small>
           <strong>{stop.name}</strong>
           <span>
             {data.cantidad} × {show(data.regalo)}
           </span>
         </div>
-        {step === 'approach' ? (
+        {ticket.problem ? (
+          <span className="blockedCity">Guardian</span>
+        ) : step === 'approach' ? (
           <button onClick={end}>Explorar</button>
         ) : (
           <button onClick={() => set('arrival')}>Ver a Santa</button>

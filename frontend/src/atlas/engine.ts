@@ -102,7 +102,7 @@ export async function start(
   function endOpening() {
     waiting = false
     show = undefined
-    viewport.removeAttribute('data-arriving')
+    // Mantener la hoja y el título visibles hasta que React quite «opening».
     dock()
   }
   function update(next: Scene, first = false) {
@@ -114,6 +114,7 @@ export async function start(
       shot = scene.intro ? 'intro' : scene.fly ? 'flight' : 'move'
       duration = !scene.motion ? 0 : scene.intro ? seconds * 1000 : scene.fly ? 4900 : 930
       endOpening()
+      viewport.removeAttribute('data-arriving')
       waiting = !!duration && scene.intro
       started = performance.now()
       view = duration ? camera(shot, scene.target, origin, 0) : scene.target
@@ -199,7 +200,25 @@ export async function start(
           intro: clamp((intro - 2.86) / 1.58, 0, 1),
         },
       )
-      if (show && intro < seconds) show(intro, viewport, r)
+      if (show && intro < seconds) {
+        show(intro, viewport, r)
+        // La esfera ya está en su destino. Congelamos una única imagen en la
+        // cortina y recolocamos el WebGL debajo, con varios frames de solape.
+        if (intro >= 4.55) {
+          const film = screen()
+          if (film) {
+            const g = film.getContext('2d')!
+            const rect = viewport.getBoundingClientRect()
+            for (const canvas of surface.querySelectorAll<HTMLCanvasElement>('canvas:not([hidden])'))
+              g.drawImage(canvas, rect.left, rect.top, rect.width, rect.height)
+            film.style.transition = 'opacity 90ms linear'
+            film.style.opacity = '0'
+          }
+          dock()
+          show = undefined
+          dirty = true
+        }
+      }
     }
     if (scene.motion) raf = requestAnimationFrame(render)
   }

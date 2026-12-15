@@ -1,16 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, Copy, FlaskConical, ShieldCheck, Terminal, TriangleAlert } from 'lucide-react'
+import {
+  ArrowDown,
+  ShieldAlert,
+  ShieldCheck,
+  Radio,
+  TriangleAlert,
+  Flame,
+  PackageMinus,
+  Layers,
+} from 'lucide-react'
 import type { Board, Ticket } from '../../backend/shared/model'
-import { act, getBoard } from './api'
+import { act, ApiError, getBoard } from './api'
 import { IconArt, show } from './ui'
 
-/* Tabla Operativa del despliegue en AWS (pila "santa"). Se puede cambiar con VITE_TABLA_OPERATIVA. */
-export const TABLA_OPERATIVA = import.meta.env.VITE_TABLA_OPERATIVA || 'santa-Operativa-CN5JO72L1F4D'
+import { useSound } from './Music'
+import { GuardScene } from './GuardScene'
+import './guardian-lab.css'
 const MODIFY = 'NAV-0129',
   DELETE = 'NAV-0002'
 
-export const short = (h?: string | null) => (h && h.length > 20 ? h.slice(0, 8) + '…' + h.slice(-8) : (h ?? '—'))
+export const short = (h?: string | null) =>
+  h && h.length > 20 ? h.slice(0, 8) + '…' + h.slice(-8) : (h ?? '—')
 const secs = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',') + ' s'
 
 function pickTargets(tickets: Ticket[]) {
@@ -24,12 +35,15 @@ type Kind = 'delete' | 'modify'
 type Scene = { kind: Kind; id: string; gift: string }
 
 /* Escena animada: el Grinch se roba los regalos (eliminación) o convierte uno en carbón (modificación). */
-export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void }) {
+export function GrinchShow({ scenes, done, moving }: { moving: boolean; scenes: Scene[]; done: () => void }) {
   const [i, step] = useState(0)
-  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduced = !moving
   const s = scenes[i]
   useEffect(() => {
-    const t = setTimeout(() => (i + 1 < scenes.length ? step(i + 1) : done()), reduced ? 2600 : s?.kind === 'delete' ? 4600 : 4400)
+    const t = setTimeout(
+      () => (i + 1 < scenes.length ? step(i + 1) : done()),
+      reduced ? 2600 : s?.kind === 'delete' ? 4600 : 4400,
+    )
     return () => clearTimeout(t)
   }, [i])
   useEffect(() => {
@@ -56,13 +70,27 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
             ))}
           </div>
           <div className="gWalk">
-            <img className="gGrinch" src="/grinch/grinch-jala.webp" alt="" aria-hidden width={360} height={553} />
+            <img
+              className="gGrinch"
+              src="/grinch/grinch-jala.webp"
+              alt=""
+              aria-hidden
+              width={360}
+              height={553}
+            />
           </div>
         </div>
       )}
       {!reduced && s.kind === 'modify' && (
         <div className="gMorph">
-          <img className="gRise" src="/grinch/grinch-manos.webp" alt="" aria-hidden width={420} height={746} />
+          <img
+            className="gRise"
+            src="/grinch/grinch-manos.webp"
+            alt=""
+            aria-hidden
+            width={420}
+            height={746}
+          />
           <span className="gAura" aria-hidden />
           <span className="gGift">
             <IconArt index={0} />
@@ -70,11 +98,10 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
           <img className="gCoal" src="/grinch/carbon.webp" alt="" aria-hidden width={318} height={320} />
           <span className="gSpark" aria-hidden />
         </div>
-      )}      {reduced && <img className="gStill" src="/grinch/grinch.webp" alt="" aria-hidden />}
+      )}{' '}
+      {reduced && <img className="gStill" src="/grinch/grinch.webp" alt="" aria-hidden />}
       <div className="gTitle">
-        <span className="gOh">
-          ¡Oh no!
-        </span>
+        <span className="gOh">¡Oh no!</span>
         <span className="gSub">{caption}</span>
       </div>
       <button className="gSkip" onClick={done}>
@@ -85,8 +112,18 @@ export function GrinchShow({ scenes, done }: { scenes: Scene[]; done: () => void
 }
 
 /* Intento bloqueado: la mano del Grinch entra, intenta agarrar el saco, choca con el escudo de Guardian (409) y se retira. */
-export function BlockShow({ id, code, done }: { id: string; code: string; done: () => void }) {
-  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+export function BlockShow({
+  id,
+  code,
+  done,
+  moving,
+}: {
+  moving: boolean
+  id: string
+  code: string
+  done: () => void
+}) {
+  const reduced = !moving
   useEffect(() => {
     const t = setTimeout(done, reduced ? 2600 : 5400)
     const k = (e: KeyboardEvent) => e.key === 'Escape' && done()
@@ -104,7 +141,15 @@ export function BlockShow({ id, code, done }: { id: string; code: string; done: 
         <span className="bShield">
           <img src="/grinch/escudo.webp" alt="" width={274} height={386} />
           <svg className="bOkWrap" viewBox="0 0 200 240">
-            <path className="bOk" d="M66 122 L90 146 L136 98" fill="none" stroke="#9be36a" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              className="bOk"
+              d="M66 122 L90 146 L136 98"
+              fill="none"
+              stroke="#9be36a"
+              strokeWidth="14"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </span>
         <span className="bCode">{code.startsWith('409') ? '409' : '✕'}</span>
@@ -121,38 +166,21 @@ export function BlockShow({ id, code, done }: { id: string; code: string; done: 
   )
 }
 
-function Code({ text }: { text: string }) {
-  const [done, set] = useState(false)
-  return (
-    <div className="cmd">
-      <pre>
-        <code>{text}</code>
-      </pre>
-      <button
-        className="copy"
-        aria-label="Copiar comandos"
-        onClick={async () => {
-          await navigator.clipboard?.writeText(text)
-          set(true)
-          setTimeout(() => set(false), 1600)
-        }}
-      >
-        {done ? <Check size={15} /> : <Copy size={15} />} {done ? 'Copiado' : 'Copiar'}
-      </button>
-    </div>
-  )
-}
-
 export function GrinchLab({
   board,
   refresh,
   watch,
+  moving,
 }: {
+  moving: boolean
   board: Board
   refresh: () => Promise<void>
   watch: (fast: boolean) => void
 }) {
-  const [mode, setMode] = useState(0)
+  const play = useSound()
+  const [choice, setMode] = useState(1)
+  const mode = board.simulation ? choice : 0
+  const [auto, repair] = useState(false)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [blocked, setBlocked] = useState<null | {
@@ -161,20 +189,21 @@ export function GrinchLab({
     error: string
     before: string
     after: string
+    problem: boolean
     beforeLive: string
     afterLive: string
   }>(null)
-  /* Modo terminal: cronómetro desde "Ya ataqué" hasta que aparece un incidente nuevo. */
+  /* Medir desde que se inicia la observación, sin enviar escrituras. */
   const [since, setSince] = useState<number | null>(null)
   const [found, setFound] = useState<{ ms: number; ids: string[] } | null>(null)
-  const [tick, setTick] = useState(0)
+  const [elapsed, setElapsed] = useState(0)
   /* Animación del escudo cuando el API rechaza la escritura y el hash no cambió. */
   const [shield, setShield] = useState<null | { id: string; code: string }>(null)
   const base = useRef<Set<string>>(new Set())
   const [defA, defB] = pickTargets(board.tickets)
   const free = board.tickets.filter((t) => !t.problem && t.live)
   /* Por un botón: tipo de ataque (0 ambos, 1 robar, 2 carbón) e IDs elegidos. */
-  const [kind, setKind] = useState(0)
+  const [kind, setKind] = useState(defB ? 0 : 2)
   const [modId, setModId] = useState(defA?.id ?? '')
   const [delId, setDelId] = useState(defB?.id ?? '')
   const a = kind !== 1 ? free.find((t) => t.id === modId.trim().toUpperCase()) : undefined
@@ -190,9 +219,11 @@ export function GrinchLab({
     }
     const fresh = open.filter((e) => !seen.current!.has(e.key))
     fresh.forEach((e) => seen.current!.add(e.key))
-    if (fresh.length)
+    if (fresh.length && moving) {
+      play('warning')
       setScenes(
         fresh
+          .filter((e) => e.kind === 'Modificación' || e.kind === 'Eliminación')
           .map((e) => ({
             kind: (e.kind === 'Eliminación' ? 'delete' : 'modify') as Kind,
             id: e.id,
@@ -200,99 +231,50 @@ export function GrinchLab({
           }))
           .sort((x, y) => (x.kind === y.kind ? 0 : x.kind === 'delete' ? -1 : 1)),
       )
-  }, [board])
+    }
+  }, [board, moving, play])
 
   useEffect(() => {
-    watch(mode === 0)
+    watch(mode === 0 && since !== null && !found)
     return () => watch(false)
-  }, [mode])
+  }, [mode, since, found, watch])
   useEffect(() => {
     if (since === null || found) return
-    const t = setInterval(() => setTick((n) => n + 1), 250)
+    const t = setInterval(() => setElapsed(Date.now() - since), 250)
     return () => clearInterval(t)
   }, [since, found])
   useEffect(() => {
     if (since === null || found) return
-    const fresh = board.incidents.filter((e) => !e.closed && !base.current.has(e.key))
+    const fresh = board.incidents.filter((e) => !base.current.has(e.key))
     if (fresh.length) setFound({ ms: Date.now() - since, ids: fresh.map((e) => e.id) })
   }, [board, since, found])
 
-  const commands = [
-    `$t = '${TABLA_OPERATIVA}'`,
-    `'{"id":{"S":"${MODIFY}"}}' | Set-Content k.json -Encoding ascii`,
-    `$body = aws dynamodb get-item --table-name $t --key file://k.json --query Item.body.S --output text`,
-    `@{ id = @{ S = '${MODIFY}' }; body = @{ S = ($body -replace 'Bicicleta','Carbon') } } | ConvertTo-Json -Compress | Set-Content g.json -Encoding ascii`,
-    `aws dynamodb put-item --table-name $t --item file://g.json`,
-    `'{"id":{"S":"${DELETE}"}}' | Set-Content k.json -Encoding ascii`,
-    `aws dynamodb delete-item --table-name $t --key file://k.json`,
-  ].join('\n')
-
   async function launch() {
-    if (kind !== 1 && !a) return setMsg({ ok: false, text: 'Elige un ID válido y sin incidentes para cambiar a carbón.' })
-    if (kind !== 2 && !b) return setMsg({ ok: false, text: 'Elige un ID válido y sin incidentes para robar.' })
+    if (!board.simulation || busy) return
+    if (kind !== 1 && !a)
+      return setMsg({ ok: false, text: 'Elige un ID válido y sin incidentes para cambiar a carbón.' })
+    if (kind !== 2 && !b)
+      return setMsg({ ok: false, text: 'Elige un ID válido y sin incidentes para robar.' })
     if (a && b && a.id === b.id) return setMsg({ ok: false, text: 'Usa dos solicitudes distintas.' })
     setBusy(true)
     setMsg(null)
     try {
-      if (!board.simulation) throw Error('La simulación está desactivada en este despliegue (EnableSimulation=false).')
       await act({
         op: 'simulate',
+        auto,
         targets: [
           ...(a ? [{ id: a.id, v: a.ref.v, kind: 'modify' as const }] : []),
           ...(b ? [{ id: b.id, v: b.ref.v, kind: 'delete' as const }] : []),
         ],
       })
+      const ids = [a?.id, b?.id].filter((id): id is string => !!id)
+      if (auto) play('restore')
       setMsg({
         ok: true,
-        text: `Ataque lanzado sobre ${[a?.id, b?.id].filter(Boolean).join(' y ')}. Guardian ya lo registró abajo.`,
+        text: auto
+          ? 'Guardian restauró ' + ids.join(' y ') + '. Revisa el historial.'
+          : 'Simulación registrada para ' + ids.join(' y ') + '.',
       })
-    } catch (e) {
-      const m = (e as Error).message
-      setMsg({
-        ok: false,
-        text: /demostrador|grupo|permiso|autoriz/i.test(m)
-          ? 'Tu usuario no pertenece al grupo «demostradores»: el API no permite simular ataques. ' + m
-          : m,
-      })
-    } finally {
-      await refresh()
-      setBusy(false)
-    }
-  }
-
-  async function attempt() {
-    setBusy(true)
-    setBlocked(null)
-    setMsg(null)
-    try {
-      const before = await getBoard()
-      const t = before.tickets.find((x) => x.id === MODIFY) ?? before.tickets.find((x) => !x.problem)
-      if (!t?.ref.data) throw Error('No hay una solicitud disponible para el intento.')
-      let code = '200',
-        error = ''
-      try {
-        /* Versión falsa: el Grinch no conoce la versión vigente, así que la escritura condicional se rechaza. */
-        await act({ op: 'edit', id: t.id, v: t.ref.v + 7, data: { ...t.ref.data, regalo: 'Carbon' } })
-        error = 'El API aceptó el cambio (no debería ocurrir).'
-      } catch (e) {
-        const m = (e as Error).message
-        code = /cambió|versión/i.test(m) ? '409 Conflict' : 'Rechazado'
-        error = m
-      }
-      const after = await getBoard()
-      const u = after.tickets.find((x) => x.id === t.id)
-      const result = {
-        id: t.id,
-        code,
-        error,
-        before: t.ref.hash,
-        after: u?.ref.hash ?? '',
-        beforeLive: t.live?.hash ?? '',
-        afterLive: u?.live?.hash ?? '',
-      }
-      setBlocked(result)
-      if (code !== '200' && result.before === result.after && result.beforeLive === result.afterLive)
-        setShield({ id: t.id, code })
     } catch (e) {
       setMsg({ ok: false, text: (e as Error).message })
     } finally {
@@ -301,131 +283,283 @@ export function GrinchLab({
     }
   }
 
-  const same = blocked && blocked.before === blocked.after && blocked.beforeLive === blocked.afterLive
-  return (
-    <section className="paper grinch" aria-label="Ataque del Grinch">
-      {scenes.length > 0 && createPortal(<GrinchShow scenes={scenes} done={() => setScenes([])} />, document.body)}
-      {shield &&
-        createPortal(<BlockShow id={shield.id} code={shield.code} done={() => setShield(null)} />, document.body)}
-      <div className="row">
-        <div>
-          <span className="micro">Laboratorio de Guardian</span>
-          <h2>Ataque del Grinch</h2>
-        </div>
-      </div>
-      <div className="pills" role="tablist" aria-label="Tipo de ataque">
-        {['Por la terminal', 'Por un botón', 'Intento bloqueado'].map((n, i) => (
-          <button key={n} role="tab" aria-selected={mode === i} onClick={() => setMode(i)}>
-            {n}
-          </button>
+  async function attempt() {
+    if (!board.simulation || busy) return
+    setBusy(true)
+    setBlocked(null)
+    setMsg(null)
+    try {
+      const before = await getBoard()
+      const [t] = pickTargets(before.tickets)
+      if (!t?.ref.data || !t.live) throw Error('Primero recupera una solicitud para hacer la prueba.')
+      let conflict: ApiError | undefined
+      try {
+        // El servidor debe rechazar la versión obsoleta, incluso si llega una edición concurrente.
+        await act({
+          op: 'edit',
+          id: t.id,
+          v: t.ref.v > 1 ? t.ref.v - 1 : Number.MAX_SAFE_INTEGER,
+          data: { ...t.ref.data, regalo: 'Carbón' },
+        })
+      } catch (err) {
+        if (!(err instanceof ApiError) || err.status !== 409) throw err
+        conflict = err
+      }
+      if (!conflict) throw Error('La operación se aceptó. Verifica la solicitud antes de continuar.')
+      const after = await getBoard()
+      const u = after.tickets.find((x) => x.id === t.id)
+      const result = {
+        id: t.id,
+        code: '409 Conflict',
+        error: conflict.message,
+        before: t.ref.hash,
+        after: u?.ref.hash ?? '',
+        problem: !u || u.problem,
+        beforeLive: t.live.hash,
+        afterLive: u?.live?.hash ?? '',
+      }
+      setBlocked(result)
+      if (u && !u.problem && result.before === result.after && result.beforeLive === result.afterLive) {
+        play('success')
+        if (moving) setShield({ id: t.id, code: result.code })
+      }
+    } catch (e) {
+      setMsg({ ok: false, text: (e as Error).message })
+    } finally {
+      await refresh()
+      setBusy(false)
+    }
+  }
+  const same =
+    blocked &&
+    !blocked.problem &&
+    blocked.before === blocked.after &&
+    blocked.beforeLive === blocked.afterLive
+  const openIds = board.incidents.filter((e) => !e.closed).map((e) => e.id)
+  const problem = (!a && kind !== 1) || (!b && kind !== 2) || (a && b && a.id === b.id)
+  const field = (
+    title: string,
+    selected: Ticket | undefined,
+    value: string,
+    change: (id: string) => void,
+  ) => (
+    <label>
+      {title}
+      <select value={value} onChange={(e) => change(e.target.value)} disabled={busy}>
+        {!selected && <option value={value}>Elige otro pedido</option>}
+        {free.map((t) => (
+          <option key={t.id} value={t.id}>
+            {t.id} · {show(t.ref.data!.regalo)} · {t.ref.data!.ciudad}
+          </option>
         ))}
+      </select>
+      <small>
+        {selected
+          ? selected.ref.data!.nombre +
+            ' · ' +
+            selected.ref.data!.cantidad +
+            ' × ' +
+            show(selected.ref.data!.regalo)
+          : 'El pedido debe estar disponible.'}
+      </small>
+    </label>
+  )
+  return (
+    <section id="guardian-lab" tabIndex={-1} className="paper grinch" aria-label="Ataque del Grinch">
+      {moving &&
+        scenes.length > 0 &&
+        createPortal(
+          <GrinchShow moving={moving} scenes={scenes} done={() => setScenes([])} />,
+          document.body,
+        )}
+      {moving &&
+        shield &&
+        createPortal(
+          <BlockShow moving={moving} id={shield.id} code={shield.code} done={() => setShield(null)} />,
+          document.body,
+        )}
+      <div className="labView">
+        <div className="labBrand">
+          <ShieldCheck size={15} /> Guardian · Taller de Santa
+        </div>
+        <GuardScene
+          moving={moving}
+          state={busy ? 'scan' : mode === 2 && same ? 'safe' : openIds.length ? 'alert' : 'watch'}
+        />
+        <strong>
+          {busy
+            ? 'Verificando…'
+            : mode === 2 && same
+              ? 'Cambio bloqueado'
+              : openIds.length
+                ? 'Despacho bloqueado'
+                : 'Copia protegida'}
+        </strong>
+        <span>
+          {board.source} · {board.tickets.length.toLocaleString('es-EC')} pedidos
+        </span>
       </div>
-
-      {mode === 0 && (
-        <div className="grinchBody">
-          <p>
-            El Grinch entra directo a DynamoDB con la consola, sin pasar por la app: cambia la bicicleta de{' '}
-            <b>{MODIFY}</b> por carbón y borra <b>{DELETE}</b>. Mientras este modo está abierto, Guardian se
-            consulta cada 5 s.
-          </p>
-          <Code text={commands} />
-          <div className="row wrap">
-            <button
-              className="btn red"
-              onClick={() => {
-                base.current = new Set(board.incidents.filter((e) => !e.closed).map((e) => e.key))
-                setFound(null)
-                setSince(Date.now())
-              }}
-            >
-              <Terminal size={16} /> Ya ataqué
-            </button>
-            {since !== null && (
-              <span className={'timer' + (found ? ' hit' : '')} aria-live="polite">
-                {found
-                  ? `Detectado en ${secs(found.ms)} · ${found.ids.join(', ')}`
-                  : `Esperando al Grinch… ${secs(Date.now() - since + tick * 0)}`}
-              </span>
-            )}
-          </div>
-        </div>
-      )}
-
-      {mode === 1 && (
-        <div className="grinchBody">
-          <p>
-            La app hace el ataque por ti sobre la copia operativa. La versión autorizada no se toca. Elige qué
-            hará el Grinch:
-          </p>
-          <div className="choices grinchKinds" role="radiogroup" aria-label="Qué hace el Grinch">
-            {['Ambos', 'Robar regalos (eliminación)', 'Cambiar a carbón (modificación)'].map((n, i) => (
-              <button key={n} role="radio" aria-checked={kind === i} onClick={() => setKind(i)}>
-                {n}
-              </button>
-            ))}
-          </div>
-          <datalist id="grinchIds">
-            {free.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.ref.data!.nombre} {t.ref.data!.apellido} · {show(t.ref.data!.regalo)} · {t.ref.data!.ciudad}
-              </option>
-            ))}
-          </datalist>
-          <div className="grinchIds">
-            {kind !== 1 && (
-              <label>
-                Cambiar a carbón
-                <input list="grinchIds" value={modId} onChange={(e) => setModId(e.target.value)} />
-                <small>{a ? `${a.ref.data!.nombre} · ${show(a.ref.data!.regalo)}` : 'ID no disponible'}</small>
-              </label>
-            )}
-            {kind !== 2 && (
-              <label>
-                Robar
-                <input list="grinchIds" value={delId} onChange={(e) => setDelId(e.target.value)} />
-                <small>{b ? `${b.ref.data!.nombre} · ${show(b.ref.data!.regalo)}` : 'ID no disponible'}</small>
-              </label>
-            )}
-          </div>
-          <button className="btn red" disabled={busy} onClick={launch}>
-            <FlaskConical size={16} /> Lanzar ataque
-          </button>
-        </div>
-      )}
-
-      {mode === 2 && (
-        <div className="grinchBody">
-          <p>
-            El Grinch usa el API con una versión falsa para cambiar la bicicleta de {MODIFY} por carbón. La
-            escritura es condicional: si la versión no coincide con la vigente, la base no se toca.
-          </p>
-          <button className="btn red" disabled={busy} onClick={attempt}>
-            <ShieldCheck size={16} /> Intentar el cambio
-          </button>
-          {blocked && (
-            <div className={'verdict' + (same ? ' ok' : ' bad')} key={blocked.before + blocked.code + String(shield)}>
-              <h3>{same ? 'Intento bloqueado: la base no cambió' : 'Atención: el registro cambió'}</h3>
-              <p>
-                {blocked.id} · {blocked.code} · «{blocked.error}»
-              </p>
-              <dl>
-                <dt>SHA-256 antes</dt>
-                <dd>{short(blocked.before)}</dd>
-                <dt>SHA-256 después</dt>
-                <dd>
-                  {short(blocked.after)} <span className="vMatch">{same ? '✓ idénticos' : '✗ distintos'}</span>
-                </dd>
-              </dl>
-            </div>
+      <div className="labForm">
+        <span className="micro">Laboratorio de Guardian</span>
+        <h2>Ataque del Grinch</h2>
+        <div className="pills" role="tablist" aria-label="Tipo de ataque">
+          {([1, 2, 0] as const).map(
+            (i) =>
+              (board.simulation || i === 0) && (
+                <button
+                  key={i}
+                  role="tab"
+                  disabled={busy}
+                  aria-selected={mode === i}
+                  onClick={() => {
+                    if (mode === i) return
+                    setMode(i)
+                    setMsg(null)
+                    setBlocked(null)
+                    setSince(null)
+                    setFound(null)
+                  }}
+                >
+                  {['Monitor externo', 'Por un botón', 'Intento bloqueado'][i]}
+                </button>
+              ),
           )}
         </div>
-      )}
-
-      {msg && (
-        <p className={'grinchMsg' + (msg.ok ? '' : ' bad')} role="status">
-          {!msg.ok && <TriangleAlert size={16} />} {msg.text}
-        </p>
-      )}
+        {mode === 0 && (
+          <div className="grinchBody">
+            <p>
+              Pulsa Iniciar monitor antes de que el equipo comience la prueba externa. Guardian consulta los
+              pedidos cada 5 segundos sin modificarlos. El cronómetro se detiene con el primer incidente
+              nuevo.
+            </p>
+            <div className="row wrap">
+              <button
+                className="btn red"
+                onClick={() => {
+                  if (since !== null && !found) {
+                    setSince(null)
+                    return
+                  }
+                  base.current = new Set(board.incidents.map((e) => e.key))
+                  setFound(null)
+                  setElapsed(0)
+                  setSince(Date.now())
+                }}
+              >
+                <Radio size={16} /> {since !== null && !found ? 'Detener monitor' : 'Iniciar monitor'}
+              </button>
+              {since !== null && (
+                <span className={'timer' + (found ? ' hit' : '')}>
+                  {found
+                    ? 'Detectado en ' + secs(found.ms) + ' · ' + found.ids.join(', ')
+                    : 'Observando · ' + secs(elapsed)}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+        {mode === 1 && board.simulation && (
+          <div className="grinchBody">
+            <p>
+              Elige qué pasará con los pedidos. Guardian conserva la última versión autorizada para
+              recuperarlos.
+            </p>
+            <div className="labKinds" role="group" aria-label="Tipo de incidente">
+              {[Layers, PackageMinus, Flame].map((Icon, i) => (
+                <button
+                  key={i}
+                  disabled={busy}
+                  aria-pressed={kind === i}
+                  onClick={() => {
+                    setKind(i)
+                    setMsg(null)
+                  }}
+                >
+                  <Icon size={18} />
+                  {['Ambos casos', 'Robar regalo', 'Cambiar a carbón'][i]}
+                </button>
+              ))}
+            </div>
+            <div className="labFields">
+              {kind !== 1 && field('Cambiar a carbón', a, modId, setModId)}
+              {kind !== 2 && field('Robar regalo', b, delId, setDelId)}
+            </div>
+            <label className="labAuto">
+              <input
+                type="checkbox"
+                checked={auto}
+                disabled={busy}
+                onChange={(e) => repair(e.target.checked)}
+              />{' '}
+              Autorreparación de esta simulación
+            </label>
+            <div className="labRun">
+              <button className="btn red" disabled={busy || !!problem} onClick={launch}>
+                <ShieldAlert size={17} />
+                {busy ? 'Verificando…' : 'Lanzar ataque'}
+              </button>
+              <small>
+                {problem
+                  ? a && b
+                    ? 'Usa dos pedidos distintos.'
+                    : 'Selecciona pedidos disponibles.'
+                  : auto
+                    ? 'Guardian recuperará los pedidos y dejará evidencia.'
+                    : 'Cambia la copia operativa y bloquea el despacho hasta la recuperación.'}
+              </small>
+            </div>
+          </div>
+        )}
+        {mode === 2 && board.simulation && (
+          <div className="grinchBody">
+            <p>
+              Envía un cambio con una versión incorrecta. Guardian comprobará la respuesta de la API y las
+              huellas de ambas copias antes y después.
+            </p>
+            <button className="btn red" disabled={busy || !defA} onClick={attempt}>
+              <ShieldCheck size={16} />
+              Intentar el cambio
+            </button>
+            {blocked && (
+              <div className={'verdict ' + (same ? 'ok' : 'bad')}>
+                <h3>
+                  {same
+                    ? 'Intento bloqueado. Las huellas coinciden.'
+                    : 'El registro cambió durante la comprobación.'}
+                </h3>
+                <p>
+                  {blocked.id} · {blocked.code} · {blocked.error}
+                </p>
+                <dl>
+                  <dt>SHA-256 antes</dt>
+                  <dd title={blocked.before}>{short(blocked.before)}</dd>
+                  <dt>SHA-256 después</dt>
+                  <dd title={blocked.after}>{short(blocked.after)}</dd>
+                </dl>
+              </div>
+            )}
+          </div>
+        )}
+        {msg && (
+          <p className={'grinchMsg' + (msg.ok ? '' : ' bad')} role="status">
+            {!msg.ok && <TriangleAlert size={16} />}
+            {msg.text}
+          </p>
+        )}
+        {openIds.length > 0 && (
+          <button
+            className="labEvidence"
+            onClick={() =>
+              document
+                .getElementById('issue-' + openIds[0])
+                ?.scrollIntoView({ block: 'center', behavior: moving ? 'smooth' : 'instant' })
+            }
+          >
+            <ArrowDown size={16} />
+            Ver los pedidos bloqueados
+          </button>
+        )}
+      </div>
     </section>
   )
 }

@@ -64,7 +64,7 @@ void main(){
  float detail=smoothstep(1.14,2.05,zoom);
  vec3 shade=mix(vec3(.39,.36,.51),vec3(1.06,1.04,.99),day);
  float terrain=clamp(dot(base,vec3(.49,1.2,.27)),0.,1.);
- vec3 forest=mix(vec3(.013,.24,.21),vec3(.25,.83,.48),terrain);
+ vec3 forest=mix(vec3(.013,.21,.19),vec3(.27,.69,.46),terrain);
  float ice=smoothstep(.65,.85,base.b)*smoothstep(.4,.68,base.r);
  forest=mix(forest,vec3(.92,.99,.95),ice);
  // La costa iluminada y su sombra siguen la geografía al arrastrar la esfera.
@@ -78,13 +78,19 @@ void main(){
  forest+=vec3(.36,.26,.07)*inland;
  // Las poblaciones costeras se iluminan en el lado nocturno.
  float lights=smoothstep(.31,.65,base.r)*smoothstep(.02,.24,base.r-base.b);
- forest+=gold*(lights*.56);
+ forest+=gold*(lights*.48);
+ // Luz rasante sobre el relieve. Las muestras se mueven con el terreno.
+ vec3 ridge = texture(atlas,uv+vec2(.0007,-.0011)).rgb - texture(atlas,uv-vec2(.0007,-.0011)).rgb;
+ forest *= 1. + clamp(dot(ridge,vec3(.36,1.12,.29)),-.21,.21);
  // Meridianos grabados en el esmalte, con antialiasing cerca de los polos.
  vec2 grid=uv*vec2(24.,12.);
  vec2 lines=abs(fract(grid-.5)-.5)/max(fwidth(grid),vec2(.0001));
  float hair=1.-smoothstep(.0,.85,min(lines.x,lines.y));
  vec3 sea=mix(vec3(.012,.05,.136),vec3(.01,.25,.33),.18+.82*day);
- sea+=base.b*vec3(.018,.16,.22)+hair*vec3(.16,.155,.105)*n.z;
+ sea+=base.b*vec3(.018,.16,.22)+hair*vec3(.123,.118,.083)*n.z;
+ float waterLight=pow(max(0.,dot(n,normalize(vec3(-.43,.4,.8)))),16.);
+ sea+=vec3(.08,.24,.24)*waterLight*(1.-detail);
+ sea+=vec3(.039,.19,.15)*step(.001,texture(borders,uv+stepUV*2.8).r)*(1.-drop);
  sea+=gold*.12*smoothstep(.93,1.,cos(lon*24.)*cos(lat*24.))*n.z;
  if(wrapped>0.){
    vec2 wrapUV=vec2(uv.x, uv.y+.057*sin(lon+.64)*cos(lat));
@@ -108,7 +114,7 @@ void main(){
  float glint=pow(max(0.,dot(n,normalize(vec3(-.44,.68,.63)))),48.);
  float fresnel=pow(rim,2.5);
  vec3 sky=mix(vec3(.05,.72,.98),vec3(1.,.76,.32),smoothstep(-.46,.64,n.y-.34*n.x));
- color+=vec3(.97,.95,.83)*glint*.30*(1.-detail);
+ color+=vec3(.97,.95,.83)*glint*.19*(1.-detail);
  color+=sky*fresnel*.79+vec3(1.,.94,.67)*pow(rim,9.);
  pixel=vec4(color,1);
 }`

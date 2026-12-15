@@ -20,6 +20,14 @@ export async function login(username: string, password: string) {
   sessionStorage.setItem('session', token)
   sessionStorage.setItem('elfAlias', username)
 }
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message)
+  }
+}
 async function request(a?: Action) {
   const r = await fetch(base + '/api/' + (a ? 'action' : 'board'), {
     method: a ? 'POST' : 'GET',
@@ -35,7 +43,7 @@ async function request(a?: Action) {
     location.reload()
   }
   const result = await r.json()
-  if (!r.ok) throw Error(result.error || 'No se completó la operación.')
+  if (!r.ok) throw new ApiError(r.status, result.error || 'No se completó la operación.')
   return result
 }
 export const getBoard = (): Promise<Board> => request()

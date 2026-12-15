@@ -87,3 +87,10 @@ Los archivos `frontend/public/ciudades/*.pbf.gz`, el índice `frontend/src/atlas
 La [grabación de Bollenator](https://freesound.org/people/Bollenator/sounds/325180/) se publicó bajo [CC0](https://creativecommons.org/publicdomain/zero/1.0/). El archivo `frontend/public/jo-jo-jo.mp3` contiene únicamente el fragmento de la risa con un ajuste de nivel y fundido. Se reproduce por el canal de efectos del taller y sigue los controles del altavoz.
 
 La escena de Three.js se construye con geometría, luces y materiales en `frontend/src/atlas/diorama.ts`. El personaje, el trineo y la casa son figuras de juguete originales. La casa es un decorado ficticio. Al finalizar se recupera el control de la misma vista urbana.
+
+
+## Maquetas de entrega y laboratorio
+
+Las 44 ciudades cuentan con una combinación de relieve, silueta y paleta en `frontend/src/atlas/cityProfiles.ts`. Los volúmenes, faroles, embarcaciones, edificios y elementos móviles se construyen en `skyline.ts`. La parada varía la trayectoria de cámara y la presentación del paquete. Son interpretaciones navideñas que acompañan a la cartografía y se generan localmente.
+
+El escudo interactivo, el regalo y sus órbitas se dibujan con Three.js en `guardModel.ts`. Las secuencias de incidentes y bloqueo conservan los recursos del equipo. El estado del laboratorio depende de la respuesta de la aplicación. Al pausar los efectos se mantienen visibles los resultados y la evidencia.

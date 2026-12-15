@@ -1,0 +1,105 @@
+import { test, expect } from '@playwright/test'
+import type { Board } from '../backend/shared/model'
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('entered', 'yes'))
+})
+test('Ataque Grinch pide confirmación, bloquea dos pedidos y permite recuperarlos', async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(44000)
+  const writes: string[] = []
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().endsWith('/api/action')) writes.push(r.postDataJSON().op)
+  })
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await page.goto('/')
+  await button('Omitir intro').click()
+  await button('Ataque Grinch').click()
+  const lab = page.locator('#guardian-lab')
+  await expect(lab).toBeInViewport()
+  await expect(lab.getByRole('tab', { name: 'Por un botón' })).toHaveAttribute('aria-selected', 'true')
+  await expect(lab.locator('.guardScene canvas')).toBeVisible()
+  const picks = lab.locator('select')
+  const ids = await picks.evaluateAll((all) => all.map((el) => (el as HTMLSelectElement).value))
+  await picks.last().selectOption(ids[0])
+  await expect(button('Lanzar ataque')).toBeDisabled()
+  await picks.last().selectOption(ids[1])
+  expect(writes).toEqual([])
+  const board = async (): Promise<Board> => (await request.get('/api/board')).json()
+  const before = (await board()).tickets.filter((t) => ids.includes(t.id))
+  await button('Lanzar ataque').click()
+  await expect(page.locator('.gShow')).toBeVisible()
+  await button('Saltar').click()
+  expect(writes).toEqual(['simulate'])
+  const after = (await board()).tickets.filter((t) => ids.includes(t.id))
+  expect(after.map((t) => t.ref)).toEqual(before.map((t) => t.ref))
+  expect(after.every((t) => t.problem)).toBeTruthy()
+  expect(after.find((t) => t.id === ids[0])?.live?.data?.regalo).toBe('Carbón')
+  expect(after.find((t) => t.id === ids[1])?.live).toBeNull()
+  await button('Ver los pedidos bloqueados').click()
+  for (const id of ids)
+    await page
+      .locator('#issue-' + id)
+      .getByRole('button', { name: 'Recuperar', exact: true })
+      .click()
+  await expect(page.locator('.issue')).toHaveCount(0)
+  expect((await board()).tickets.filter((t) => ids.includes(t.id))).toEqual(before)
+})
+test('Guardian confirma un conflicto real y distingue un error de red en móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Ataque Grinch' }).click()
+  const lab = page.locator('#guardian-lab')
+  const attempt = page.getByRole('button', { name: 'Intentar el cambio' })
+  await lab.getByRole('tab', { name: 'Intento bloqueado' }).click()
+  await attempt.click()
+  await expect(lab.locator('.verdict.ok')).toContainText('409 Conflict')
+  await expect(page.locator('.gShow')).toHaveCount(0)
+  await page.route('**/api/action', (r) => r.abort())
+  await attempt.click()
+  await expect(lab.locator('.grinchMsg.bad')).toBeVisible()
+  await expect(lab.locator('.verdict')).toHaveCount(0)
+  await lab.getByRole('tab', { name: 'Monitor externo' }).click()
+  await lab.getByRole('button', { name: 'Iniciar monitor' }).click()
+  await expect(lab.locator('.timer')).toContainText('Observando')
+  await lab.getByRole('button', { name: 'Detener monitor' }).click()
+  await expect(lab.locator('.timer')).toHaveCount(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+})
+test('el jurado puede observar pero no lanzar simulaciones', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.route('**/api/board', async (r) => {
+    const board = await (await r.fetch()).json()
+    await r.fulfill({ json: { ...board, simulation: false } })
+  })
+  await page.goto('/')
+  await page
+    .locator('nav')
+    .getByRole('button', { name: /Guardian/ })
+    .click()
+  const lab = page.locator('#guardian-lab')
+  await expect(lab.getByRole('button', { name: 'Iniciar monitor' })).toBeVisible()
+  await expect(lab.getByRole('button', { name: 'Lanzar ataque' })).toHaveCount(0)
+  await expect(lab.getByRole('tab', { name: 'Intento bloqueado' })).toHaveCount(0)
+})
+
+test('el escudo animado del equipo aparece solo tras el bloqueo confirmado', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Omitir intro' }).click()
+  await page.getByRole('button', { name: 'Ataque Grinch', exact: true }).click()
+  await page.getByRole('tab', { name: 'Intento bloqueado' }).click()
+  await page.getByRole('button', { name: 'Intentar el cambio' }).click()
+  await expect(page.locator('.bCode')).toHaveText('409')
+  await expect
+    .poll(() =>
+      page
+        .locator('.bStage img')
+        .evaluateAll((nodes) => nodes.filter((n) => (n as HTMLImageElement).naturalWidth > 0).length),
+    )
+    .toBe(3)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.gShow')).toHaveCount(0)
+  await expect(page.locator('.verdict.ok')).toContainText('Las huellas coinciden')
+})

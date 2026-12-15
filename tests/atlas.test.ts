@@ -110,3 +110,14 @@ test('cada destino tiene puntos públicos, cartografía local y un recorrido est
     }
   assert.ok(total >= 200)
 })
+
+import { cityArt, setting } from '../frontend/src/atlas/cityProfiles'
+import stops from '../frontend/src/atlas/stops.json'
+test('todas las ciudades tienen una maqueta y cada parada conserva su propia variante', () => {
+  assert.deepEqual(Object.keys(cityArt).sort(), Object.keys(stops).sort())
+  for (const [city, points] of Object.entries(stops)) {
+    const scenes = points.map((p) => setting(city, p.name))
+    assert.equal(new Set(scenes.map((s) => s.variant)).size, points.length)
+    assert.equal(new Set(scenes.map((s) => s.seed)).size, 1)
+  }
+})

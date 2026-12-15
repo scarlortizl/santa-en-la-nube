@@ -550,7 +550,6 @@ body:has(.atlasOpening) {
 }
 .opening .globe {
   pointer-events: none;
-  opacity: 0;
 }
 .opening :is(.atlasTitle, .skyCaption, .globeControls, .destinations) {
   pointer-events: none;

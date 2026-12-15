@@ -200,6 +200,12 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
     last = Math.max(0, Math.ceil(matches.length / size) - 1),
     cur = Math.min(page, last)
   const countries = [...new Set(tickets.map((t) => t.ref.data!.pais))].sort()
+  const jumpToLab = useRef(false)
+  const focusLab = () => {
+    const lab = document.getElementById('guardian-lab')
+    lab?.focus({ preventScroll: true })
+    lab?.scrollIntoView({ behavior: motionOn ? 'smooth' : 'instant', block: 'start' })
+  }
   const simulate = () => open({ type: 'simulate' })
   const close = () => open(null)
 
@@ -264,7 +270,13 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                 className="cta"
                 onClick={() => {
                   navigate(0)
-                  setTimeout(() => document.getElementById('taller')?.scrollIntoView({ behavior: motionOn ? 'smooth' : 'instant' }), 350)
+                  setTimeout(
+                    () =>
+                      document
+                        .getElementById('taller')
+                        ?.scrollIntoView({ behavior: motionOn ? 'smooth' : 'instant' }),
+                    350,
+                  )
                 }}
               >
                 Ir al taller <ArrowUpRight size={16} />
@@ -350,6 +362,11 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
           <AnimatePresence mode="wait">
             <motion.div
               key={screen}
+              onAnimationComplete={() => {
+                if (screen !== 2 || !jumpToLab.current) return
+                jumpToLab.current = false
+                focusLab()
+              }}
               initial={{ opacity: 0, y: motionOn ? 12 : 0 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: motionOn ? -6 : 0 }}
@@ -367,6 +384,14 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                   <Atlas
                     key={trip.serial}
                     targetId={trip.id}
+                    attack={
+                      board.simulation
+                        ? () => {
+                            jumpToLab.current = true
+                            navigate(2)
+                          }
+                        : undefined
+                    }
                     workshop={() =>
                       document
                         .getElementById('taller')
@@ -418,9 +443,12 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                       </button>
                     )}
                     {screen !== 1 && board.simulation && (
-                      <button className={screen === 2 ? 'btn red' : 'btn glass'} onClick={simulate}>
+                      <button
+                        className={screen === 2 ? 'btn red' : 'btn glass'}
+                        onClick={screen === 2 ? focusLab : simulate}
+                      >
                         <FlaskConical size={17} />
-                        Simular incidente
+                        {screen === 2 ? 'Ataque Grinch' : 'Simular incidente'}
                       </button>
                     )}
                   </>
@@ -449,7 +477,14 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
               )}
               {screen === 2 ? (
                 <div className="finTheme">
-                  <Guardian report={report} board={board} run={run} refresh={refresh} watch={watch} />
+                  <Guardian
+                    report={report}
+                    board={board}
+                    run={run}
+                    refresh={refresh}
+                    watch={watch}
+                    moving={motionOn}
+                  />
                 </div>
               ) : screen === 3 ? (
                 <Reports all={tickets} filter={(c) => navigate(1, c)} />

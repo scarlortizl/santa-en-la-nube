@@ -73,8 +73,8 @@ Al abrir **Resumen**, una franja de luz retira el papel de regalo desde el Polo 
 
 1. Arrastra el globo para girarlo. Usa la rueda, dos dedos o los botones de zoom. Con el foco en el globo puedes usar las flechas, las teclas de suma y resta e Inicio.
 2. Selecciona una zona, un país y una ciudad. Prueba **Sudamérica → Ecuador → Guayaquil**. Puedes elegir un destino sobre la esfera o en la lista de pedidos. El trineo sobrevuela la ciudad y se acerca a una parada simulada.
-3. Santa saluda y deja el regalo en una escena de juguete. Arrastra para girar la cámara y mantener la escena abierta. **Explorar ciudad** te devuelve al mapa. **Ver a Santa** reproduce la llegada otra vez.
-4. Prueba **Ciudad completa**, **Girar ciudad**, **Centrar entrega** y **Ampliar ciudad**. El selector de paradas muestra los puntos de referencia y cuántos pedidos corresponden a cada uno. Al elegir una parada se selecciona su primer pedido.
+3. Santa saluda y deja el regalo en una maqueta de la ciudad. Compara el faro y las casas de colores de Guayaquil con las montañas de Quito y la torre de París. Los pedidos bloqueados siguen disponibles para revisión, pero Santa no representa su entrega. Arrastra para girar la cámara y mantener la escena abierta. **Explorar ciudad** te devuelve al mapa. **Ver a Santa** reproduce la llegada otra vez.
+4. Prueba **Ciudad completa**, **Girar ciudad**, **Centrar entrega** y **Ampliar ciudad**. El selector de paradas muestra los puntos de referencia y cuántos pedidos corresponden a cada uno. Al elegir una parada se da prioridad a un pedido sin bloqueo.
 5. El avión de papel junto al regalo repite su ruta desde el Polo Norte. También puedes abrir **Ver recorrido de Santa** desde una ficha de solicitudes. Para volver a las ciudades de ese país, pulsa la flecha del mapa.
 
 ![Mapa urbano en perspectiva](docs/ciudad.jpg)
@@ -88,19 +88,15 @@ El proyecto incluye la cartografía de detalle de las 210 paradas de las 44 ciud
 ## Demostración
 
 1. Edita una solicitud (por ejemplo, la bicicleta de NAV-0129) y cambia la cantidad a dos. El cambio legítimo actualiza la copia operativa y la versión autorizada en la misma transacción.
-2. En **Guardian → Ataque del Grinch** elige uno de los tres modos:
-   - **Por la terminal**: el panel muestra los comandos de la CLI de AWS para modificar un registro (bicicleta de NAV-0129 a carbón) y borrar otro (NAV-0002) directamente en DynamoDB, sin pasar por la aplicación. El orden es:
-     1. Comprueba que NAV-0129 y NAV-0002 están sanos; si quedaron de un ensayo anterior, recupéralos antes desde Guardian.
-     2. Pulsa **Ya ataqué**: guarda los incidentes que ya existen y arranca el cronómetro. Se pulsa *antes* de atacar; si el ataque ocurre primero, su incidente cuenta como previo y el cronómetro no se detiene.
-     3. Ejecuta los comandos en una terminal con credenciales de AWS. El panel consulta Guardian cada 5 s y el cronómetro se detiene en «Detectado en X s» con la animación del Grinch.
-     4. Recupera los dos registros desde Guardian para dejar la demo lista para repetirse.
+2. Pulsa **Ataque Grinch** en el panel de países de **Resumen** o abre **Guardian**. Abrir el laboratorio no modifica los datos. En AWS la aplicación muestra la simulación solo si la API la habilita para esa cuenta. En la demo local los cambios se guardan en SQLite.
 
-     Si un antivirus inspecciona HTTPS y la CLI responde `CERTIFICATE_VERIFY_FAILED`, añade `--ca-bundle <certificado raíz del antivirus>` a cada comando `aws`.
-   - **Por un botón**: la operación `simulate` de la API modifica (cambia el regalo por carbón), elimina o hace ambas cosas sobre los IDs elegidos. Requiere el grupo de Cognito `demostradores`.
-   - **Intento bloqueado**: el Grinch intenta editar por la API con una versión falsa. La escritura condicional lo rechaza (409) y las huellas SHA-256 antes y después son idénticas. Una animación lo muestra: la mano del Grinch intenta agarrar el saco de regalos, choca contra el escudo de Guardian (409) y se retira; el saco queda intacto. Aquí no hay nada que reparar porque el daño nunca ocurre: es la prevención, frente a la detección y recuperación de los otros dos modos.
-   Cada incidente nuevo dispara una animación: el Grinch se lleva el saco de regalos (eliminación) o convierte el regalo en carbón (modificación).
+   - **Por un botón**. Selecciona **Ambos casos**, elige NAV-0129 para el cambio a carbón y NAV-0002 para el robo del regalo. Si están bloqueados, recupéralos primero o elige dos pedidos disponibles. Deja la autorreparación apagada y pulsa **Lanzar ataque**. El simulador altera la copia operativa y conserva la versión autorizada. También puedes probar cada caso por separado.
+   - **Intento bloqueado**. Pulsa **Intentar el cambio**. Una versión incorrecta debe producir un conflicto HTTP 409. La animación de la mano, el saco y el escudo aparece cuando se confirma que las dos copias siguen intactas. Un fallo de conexión muestra un error. En este modo no hay nada que recuperar.
+   - **Monitor externo**. Para una prueba independiente del equipo, pulsa **Iniciar monitor** antes de la prueba. El monitor guarda los incidentes existentes y consulta Guardian cada 5 segundos. El cronómetro mide el tiempo hasta la primera observación de un incidente nuevo e incluye la espera entre consultas. Pulsa **Detener monitor** para cancelar. La presentación por botón funciona sin abrir una terminal ni copiar comandos.
+
+   Si el movimiento está activo, los incidentes nuevos de modificación y eliminación tienen animaciones distintas. Pulsa **Saltar** o Escape para ver la evidencia.
 3. Intenta despachar el pedido alterado. La API lo bloquea. En **Ver evidencia** se comparan la versión autorizada (Confiable) y lo que hay ahora (Operativa), con los campos cambiados resaltados y las huellas SHA-256.
-4. Recupera cada caso desde Guardian. La recuperación copia la versión autorizada solo en los pedidos afectados (vuelven las dos bicicletas, no la versión del CSV). **Verificar datos** compara la huella SHA-256 del conjunto autorizado con la del operativo, muestra cero diferencias y descarga el informe.
+4. Recupera cada caso desde Guardian. La recuperación copia la versión autorizada solo en los pedidos afectados (vuelven las dos bicicletas, no la versión del CSV). **Verificar datos** compara la huella SHA-256 del conjunto autorizado con la del operativo, muestra las diferencias y permite descargar el informe. Para obtener cero diferencias recupera todos los incidentes abiertos.
 5. Repite la simulación con autorreparación y confirma la revisión en el historial. La decisión queda asociada a quien la registró.
 
 ## Arquitectura

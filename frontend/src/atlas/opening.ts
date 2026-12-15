@@ -2,7 +2,7 @@ import { clamp, ease, project, type View } from './geo'
 
 type Brush = CanvasRenderingContext2D
 const tau = Math.PI * 2
-export const seconds = 4.64
+export const seconds = 4.72
 const cream = '#fff9e9',
   evergreen = '#0b1d15',
   brass = '#edb864'
@@ -233,7 +233,7 @@ export function opening(canvas: HTMLCanvasElement, surface: HTMLDivElement) {
     c.clearRect(0, 0, w, h)
     const u = Math.min(w * 1.13, h),
       unit = u * 0.147
-    const slide = ease((t - 3.57) / 1.025)
+    const slide = ease((t - 3.57) / 0.94)
     const dawn = ease((t - 3.62) / 0.9)
     const pos = box.getBoundingClientRect()
     const finalR = (pos.width * r) / box.clientWidth

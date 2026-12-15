@@ -2517,3 +2517,34 @@ dialog .changes span {
   .verdict.ok .vMatch { animation: none; }
 }
 .fin .finTop:has(.toyCards) { padding-bottom: 28px !important; margin-bottom: 20px; }
+
+/* La segunda fila de navegación también forma parte del fondo de la cabecera. */
+@media(max-width:1270px){
+  .workshop > header .bar nav{gap:clamp(11px,1.6vw,21px)}
+  .workshop > header .bar nav button{font-size:clamp(12px,1.28vw,14px)}
+  .workshop > header .cta{display:none}
+}
+@media(max-width:900px){
+  .workshop > header .bar{height:auto;flex-wrap:wrap;gap:0;padding-top:7px}
+  .workshop > header .bar nav{order:3;width:100%;height:42px;gap:0;justify-content:space-around}
+  .workshop > header .bar nav button{font-size:clamp(11px,3.32vw,14px)}
+  .workshop > header .bar nav .underline{bottom:2px}
+  .workshop > header .bar nav em{position:static;font-size:9px}
+  .workshop > header{background:#f6eee1f2}
+  .workshop > header .tools{margin-left:auto}
+  .workshop > header .identity{min-width:0}
+  .workshop > header .brandName{font-size:clamp(19px,6.1vw,28px)}
+  .workshop #guardian-lab{scroll-margin-top:110px}
+}
+@media(max-width:425px){
+  .workshop > header .bar nav{justify-content:space-between}
+  .workshop > header .bar nav button{gap:3px}
+  .workshop > header .identity .faculty{width:clamp(68px,20vw,84px);padding-left:6px}
+  .workshop > header .tools{gap:1px}
+}
+@media(max-width:735px){
+  .fin .countryGrid{grid-template-columns:minmax(0,1fr)}
+  .fin .countryGrid button{grid-template-columns:50px minmax(0,1fr) auto;gap:8px}
+  .fin .countryGrid .countryName{overflow-wrap:anywhere}
+  .fin .finBlock{min-width:0;padding-inline:18px}
+}

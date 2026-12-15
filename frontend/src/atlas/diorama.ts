@@ -1,6 +1,8 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { setting } from './cityProfiles'
+import { skyline } from './skyline'
 import { ease } from './geo'
 
 type Node = T.Object3D
@@ -11,7 +13,7 @@ const gold = 0xffb633,
   leather = 0x30192b,
   green = 0x006959
 const step = (x: number, start: number, span: number) => ease((x - start) / span)
-export function diorama(el: HTMLCanvasElement, city: string) {
+export function diorama(el: HTMLCanvasElement, city: string, stop: string) {
   const renderer = new T.WebGLRenderer({
     canvas: el,
     antialias: true,
@@ -21,15 +23,14 @@ export function diorama(el: HTMLCanvasElement, city: string) {
   renderer.setPixelRatio(Math.min(1.65, window.devicePixelRatio))
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(35, 1, 0.1, 64)
-  scene.background = new T.Color('#06213a')
-  scene.fog = new T.FogExp2('#0e3652', 0.032)
   const materials = new Map<number, T.Material>()
   const ball = new T.SphereGeometry(1, 20, 15)
   const ring = new T.TorusGeometry(1, 0.078, 8, 32)
   const shapes = new Set<T.BufferGeometry>([ball, ring])
   const mats = new Set<T.Material>()
   const textures: T.Texture[] = []
-  let seed = 38 + city.charCodeAt(0)
+  const art = setting(city, stop)
+  let seed = (art.seed % 2147483646) + 1
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   function place<O extends Node>(parent: Node, obj: O, x: number, y: number, z: number) {
     obj.position.set(x, y, z)
@@ -197,79 +198,8 @@ export function diorama(el: HTMLCanvasElement, city: string) {
   place(scene, new T.DirectionalLight(0x6dbdfa, 2.15), -5, 6, -5)
   place(scene, new T.PointLight(0xffae58, 11, 6), 1.3, 1.85, 0.1)
   const village = group(scene)
-  box(village, 0xb6deef, 0, -0.23, 0, 90, 0.45, 64)
-  // Barrio de juguete, ventanas, nieve, guirnaldas y faroles.
-  for (let i = -13; i <= 13; i++) {
-    const x = i * 1.4,
-      h = 2 + random() * 6,
-      z = -7 - random() * 10
-    box(village, [0x103858, 0x123956, 0x174665][(i * i) % 3], x, h / 2, z, 1.32, h, 1.62)
-    box(village, 0x78afbf, x, h, z, 1.4, 0.12, 1.74)
-    for (let j = 0; j < 3; j++)
-      for (let k = 0; k < h - 0.57; k += 0.49)
-        if (random() > 0.55)
-          box(
-            village,
-            random() > 0.5 ? -0xffcf74 : -0xf39448,
-            x - 0.37 + j * 0.37,
-            0.26 + k,
-            z + 0.82,
-            0.16,
-            0.23,
-            0.03,
-          )
-  }
-  function house(x: number, z: number, wall: number, trim: number, scale: number) {
-    const cabin = group(village, x, 0, z)
-    cabin.scale.setScalar(scale)
-    box(cabin, wall, 0, 1.58, 0, 3.35, 3.22, 3.1)
-    box(cabin, trim, 0, 3.18, 0, 2.35, 2.35, 3.1).rotation.z = Math.PI / 4
-    for (const sign of [-1, 1]) {
-      const x = sign * 0.98
-      box(cabin, trim, x, 4.03, 0, 2.92, 0.21, 3.82, 0.045).rotation.z = -sign * 0.79
-      box(cabin, 0xe2f4ff, x, 4.17, 0, 2.97, 0.22, 3.93, 0.08).rotation.z = -sign * 0.79
-      for (let i = 0; i < 12; i++) {
-        const bulb = i % 3 === 0 ? -0xff6645 : i % 3 === 1 ? -0xffe291 : -0x49edc3
-        orb(cabin, bulb, sign * i * 0.17, 4.83 - i * 0.17, 1.966, 0.058)
-      }
-    }
-    box(cabin, trim, 1.14, 4.21, -0.52, 0.47, 1.62, 0.61)
-    box(cabin, cream, 1.14, 5.03, -0.52, 0.58, 0.17, 0.73, 0.04)
-    for (let i = 0; i < 20; i++) {
-      box(cabin, trim, 0, 0.11 + i * 0.158, 1.56, 3.35, 0.016, 0.015)
-    }
-    box(cabin, cream, -0.55, 1.1, 1.62, 1.25, 2.28, 0.2, 0.09)
-    box(cabin, green, -0.55, 1.04, 1.75, 1.054, 2.14, 0.16, 0.05)
-    box(cabin, 0x015245, -0.55, 0.52, 1.85, 0.78, 0.66, 0.065, 0.025)
-    orb(cabin, gold, -0.16, 1, 1.89, 0.075)
-    for (let i = 0; i < 20; i++)
-      orb(
-        cabin,
-        i % 2 ? 0x26844b : 0x0b5739,
-        -0.55 + 0.28 * Math.cos((i * tau) / 20),
-        1.51 + 0.28 * Math.sin((i * tau) / 20),
-        1.89,
-        0.087,
-      )
-    for (const s of [-1, 1]) orb(cabin, red, -0.55 + s * 0.1, 1.23, 2, 0.14, 0.092, 0.07)
-    box(cabin, 0x46627e, -0.55, 0.083, 1.98, 1.76, 0.19, 0.78, 0.05)
-    box(cabin, cream, -0.55, 0.18, 1.98, 1.77, 0.105, 0.8, 0.04)
-    for (const [x, y, w, h] of [
-      [0.79, 1.52, 0.89, 1.04],
-      [0, 3.61, 0.84, 0.82],
-    ]) {
-      box(cabin, cream, x, y, 1.61, w + 0.2, h + 0.2, 0.17, 0.045)
-      box(cabin, -0xffbf65, x, y, 1.71, w, h, 0.1)
-      box(cabin, trim, x, y, 1.8, w, 0.057, 0.12)
-      box(cabin, trim, x, y, 1.8, 0.051, h, 0.12)
-      box(cabin, cream, x, y - h * 0.5 - 0.1, 1.77, w + 0.3, 0.12, 0.24, 0.035)
-    }
-    for (const dx of [-1.59, 1.59]) box(cabin, trim, dx, 1.58, 1.59, 0.17, 3.18, 0.18)
-    return cabin
-  }
-  house(2.49, -2.62, 0x98603a, 0x84352a, 1.1)
-  house(-3.55, -5.5, 0x264561, 0x73293a, 1.3)
-  for (const x of [-6.4, 6.5]) house(x, -3.1, 0xad5845, 0x62293b, 1.2)
+  const panorama = skyline(scene, village, art, { group, mesh, box, orb, tube, halo, batch, random })
+  textures.push(panorama.bg)
   function pine(x: number, z: number, height: number, festive = false) {
     const tree = group(village, x, 0, z)
     tree.scale.setScalar(height / 4.3)
@@ -278,7 +208,7 @@ export function diorama(el: HTMLCanvasElement, city: string) {
       const y = 1.18 + i * 0.61,
         r = 1.24 - i * 0.201
       mesh(tree, new T.ConeGeometry(r, 1.75, 16), i % 2 ? green : 0x00544a, 0, y, 0)
-      mesh(tree, new T.ConeGeometry(r * 0.94, 1.25, 16), 0xe6f7ff, 0, y + 0.028, 0)
+      if (!art.tropical) mesh(tree, new T.ConeGeometry(r * 0.94, 1.25, 16), 0xe6f7ff, 0, y + 0.028, 0)
       if (festive)
         for (let j = 0; j < 15 - i * 2; j++) {
           const a = (j * tau) / (15 - i * 2) + i * 0.5
@@ -294,11 +224,9 @@ export function diorama(el: HTMLCanvasElement, city: string) {
     }
     if (festive) star(tree, 0, 4.47, 0, 0.32)
   }
-  pine(-2.56, -0.87, 4.14, true)
-  for (const x of [-6, -4.5, -1.7, 0.49, 4.8, 5.8]) pine(x, -5 + random() * 2.4, 3 + random() * 3.2)
-  for (let i = 0; i < 12; i++)
-    orb(village, 0xc4dfef, -5 + i * 0.91, 0.1, -2.27, 0.83, 0.24 + random() * 0.25, 0.78)
-  for (const x of [-3.6, 3.7]) {
+  pine(-3.65, -0.96, art.tropical ? 2.85 : 3.62, true)
+  if (!art.tropical) for (const x of [-6.1, 5.3, 6.15]) pine(x, -1.51, 2.3 + random() * 2)
+  for (const x of [-4.9, 4.62]) {
     const z = 0.26
     mesh(village, new T.CylinderGeometry(0.054, 0.091, 2.28, 9), leather, x, 1.14, z)
     box(village, gold, x, 2.22, z, 0.44, 0.1, 0.44)
@@ -310,7 +238,7 @@ export function diorama(el: HTMLCanvasElement, city: string) {
     present(village, [red, 0x12988c, 0x983970][i], -2.85 + i * 0.56, 0.22, 0.09 + i * 0.25, 0.65).rotation.y =
       i * 0.35
   // Trineo lacado y patines de latón.
-  const sled = group(village, -2.45, 0, 1.15)
+  const sled = group(scene, -2.45, 0, 1.15)
   sled.rotation.y = 0.62
   for (const z of [-0.39, 0.39]) {
     tube(sled, gold, 0.045, [
@@ -328,6 +256,7 @@ export function diorama(el: HTMLCanvasElement, city: string) {
   box(sled, red, -0.78, 0.81, 0, 0.16, 0.74, 0.94, 0.06).rotation.z = 0.25
   present(sled, green, -0.41, 1, 0, 0.85)
   present(sled, 0xcc2032, 0.26, 0.92, 0, 0.71)
+  batch(sled)
   batch(village)
   shadow(scene, -2.6, 0.008, 0.55, 4.4, 3.7)
   shadow(scene, 2.46, 0.01, -0.57, 5, 2.7)
@@ -430,10 +359,20 @@ export function diorama(el: HTMLCanvasElement, city: string) {
     )
   const puff = orb(head, cream, -0.817, 0.621, 0.065, 0.218)
   batch(face)
-  const parcel = present(scene, 0xdf132f, 0.32, 1.35, 1.12, 1.02)
+  const parcel = present(
+    scene,
+    [0xdf132f, 0x087f62, 0xb63e82, 0x1e63a7][art.variant % 4],
+    0.32,
+    1.35,
+    1.12,
+    1.02,
+  )
   batch(parcel)
+  const trail = Array.from({ length: 14 }, (_, i) =>
+    mesh(scene, ball, i % 2 ? -0xffcb43 : -0xffffbc, 0, 0, 0),
+  )
   const shade = shadow(scene, 0, 0.025, 0.86, 2.7, 1.44)
-  const parcelShade = shadow(scene, 1.86, 0.249, -0.14, 1.53, 0.85)
+  const parcelShade = shadow(scene, 1.86, 0.229, 0.265, 1.53, 0.85)
   const spark = halo(scene, 1.87, 0.65, 0.35, 1.96)
   const bursts = Array.from({ length: 38 }, (_, i) =>
     mesh(scene, ball, i % 2 ? -0xffda63 : -0xfffac4, 0, 0, 0),
@@ -447,8 +386,8 @@ export function diorama(el: HTMLCanvasElement, city: string) {
   const flakes = new T.BufferGeometry()
   flakes.setAttribute('position', new T.BufferAttribute(flurries, 3))
   const snow = new T.PointsMaterial({
-    color: 0xfffaf1,
-    size: 0.086,
+    color: art.tropical ? 0xffdc6e : 0xfffaf1,
+    size: art.tropical ? 0.06 : 0.086,
     map: glow,
     transparent: true,
     opacity: 0.94,
@@ -467,6 +406,14 @@ export function diorama(el: HTMLCanvasElement, city: string) {
     renderer.setSize(w, h, false)
   }
   function draw(t: number, yaw: number) {
+    panorama.draw(t)
+    const landing = 1 - step(t, 0, 1.42)
+    sled.position.set(
+      -2.45 - 2.69 * landing,
+      landing * (1.14 + Math.sin(landing * 2.6)),
+      1.15 - 2.35 * landing,
+    )
+    sled.rotation.z = -0.18 * Math.sin(landing * Math.PI)
     const walk = step(t, 0, 1.44),
       toss = step(t, 3.43, 1.24),
       throwing = Math.sin(Math.PI * toss)
@@ -489,14 +436,24 @@ export function diorama(el: HTMLCanvasElement, city: string) {
     const blink = Math.pow(Math.max(0, Math.cos(t * 4.1)), 56)
     eyes.forEach((e) => (e.scale.y = 1 - 0.8 * blink - 0.16 * laugh))
     mouth.scale.y = 0.36 + 0.84 * laugh
-    arms[0].rotation.z = -0.34 - wave * (2.05 + 0.26 * Math.sin(t * 9))
+    arms[0].rotation.z = -0.34 - wave * (2.05 + 0.26 * Math.sin(t * (art.water ? 9 : 6)))
     arms[0].rotation.x = -0.28 + 0.24 * stride
     arms[1].rotation.x = -1.32 + 0.96 * step(t, 4.52, 0.67) - 0.34 * throwing
     arms[1].rotation.z = 0.29 + 0.53 * bow
     const from = arms[1].localToWorld(new T.Vector3(0, -0.77, 0.29))
-    parcel.position.lerpVectors(from, new T.Vector3(1.88, 0.56, -0.19), toss)
-    parcel.position.y += 1.05 * throwing
-    parcel.rotation.y = -0.4 + toss * (tau + 0.13)
+    parcel.position.lerpVectors(from, new T.Vector3(1.88, 0.536, 0.265), toss)
+    const arc = art.water ? 1.58 : art.terrain === 'sierra' ? 0.85 : 1.12
+    parcel.position.y += arc * throwing
+    parcel.position.z += 0.39 * throwing * (art.water ? 1 : -1)
+    trail.forEach((o, i) => {
+      const u = Math.max(0, toss - (i + 1) * 0.02),
+        f = Math.sin(u * Math.PI)
+      o.position.lerpVectors(from, new T.Vector3(1.88, 0.536, 0.265), u)
+      o.position.y += arc * f + 0.058 * Math.sin(i * 1.4 + t * 7)
+      o.position.z += 0.39 * f * (art.water ? 1 : -1)
+      o.scale.setScalar((1 - i / 14) * 0.069 * throwing)
+    })
+    parcel.rotation.y = -0.4 + toss * ((art.variant % 2 ? tau : -tau) + 0.13)
     parcel.rotation.z = throwing * 0.29
     parcelShade.visible = toss > 0.8
     const pop = step(t, 4.47, 1.7),
@@ -511,17 +468,20 @@ export function diorama(el: HTMLCanvasElement, city: string) {
     for (let i = 1; i < flurries.length; i += 3)
       flurries[i] = (i * 3.193 + 100 - t * (0.3 + (i % 5) * 0.065)) % 10
     flakes.attributes.position.needsUpdate = true
-    const intro = 1 - step(t, 0, 1.52),
+    const intro = 1 - step(t, 0.31, 1.82),
       end = step(t, 3.25, 1.77)
-    const dist = Math.max(6.92, 6.98 / Math.max(0.32, aspect)) + 0.85 * end + 1.16 * intro
-    const angle = yaw - 0.23 * intro + 0.094 * end
-    const x = -0.32 + end * 0.66 - 0.38 * intro
+    const aspectScale = Math.max(1, 0.98 / Math.max(0.35, aspect))
+    const lagoon = art.water,
+      drift = ((art.variant % 7) - 3) * 0.019
+    const dist = (9.1 + 1.46 * end + 3.97 * intro) * aspectScale
+    const angle = yaw + (lagoon ? 0.43 : -0.29) * intro + (drift - 0.01) * end + 0.04 * Math.sin(t * 0.8)
+    const x = -0.29 + end * 0.53 - 0.32 * intro
     camera.position.set(
       x + Math.sin(angle) * dist,
-      2.35 + intro * 2.3 + end * 0.29,
+      2.16 + intro * (lagoon ? 0.93 : 1.86) + end * 0.21,
       Math.cos(angle) * dist + 0.67,
     )
-    camera.lookAt(x, 1.84 + 0.07 * end, 0.4)
+    camera.lookAt(x, 2.14 + 0.16 * end + 0.38 * intro, 0.4)
     renderer.render(scene, camera)
   }
   return {

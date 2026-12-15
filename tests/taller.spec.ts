@@ -162,17 +162,21 @@ test('el emblema, la música y las ilustraciones acompañan al visitante', async
   await expect(button('Activar música')).toBeVisible()
   await button('Cerrar ajustes').click()
   for (const [tab, asset] of [
-    ['Resumen', 'interior'],
-    ['Solicitudes', 'salas'],
-    ['Guardian', 'salas'],
-    ['Reportes', 'salas'],
+    ['Resumen', 'elfos-pareja'],
+    ['Solicitudes', 'elfo-colgado'],
+    ['Guardian', 'elfo-secreto'],
+    ['Reportes', 'elfo-saluda'],
   ]) {
     await button(tab).click()
     await expect(
-      page.getByRole('heading', { name: tab === 'Resumen' ? 'Taller de Santa' : tab, exact: true }),
+      page.getByRole('heading', { name: tab === 'Resumen' ? 'Santa en la Nube' : tab, exact: true }),
     ).toBeVisible()
-    const scene = page.locator('.scene')
-    await expect(scene).toHaveCSS('background-image', new RegExp(asset + '\\.webp'))
+    const illustration = page.locator('.heroElf')
+    await expect(illustration).toHaveAttribute('src', '/elfos/' + asset + '.webp')
+    await page.locator('.hero').scrollIntoViewIfNeeded()
+    await expect
+      .poll(() => illustration.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0)
     await expect(emblem).toBeVisible()
   }
 })
@@ -183,7 +187,7 @@ test('el gráfico conserva barras visibles y proporcionales con movimiento reduc
   await page.getByRole('button', { name: 'Entrar al taller' }).click()
   await expect(page.getByRole('button', { name: 'Activar animaciones' })).toBeVisible()
   await page.getByRole('button', { name: 'Reportes' }).click()
-  const bars = page.locator('.chartLine i')
+  const bars = page.locator('.countryGrid .countryName i')
   await expect(bars.first()).toBeVisible()
   for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 850 })
@@ -191,12 +195,13 @@ test('el gráfico conserva barras visibles y proporcionales con movimiento reduc
     const chart = await bars.evaluateAll((nodes) =>
       nodes.map((bar) => ({
         width: bar.getBoundingClientRect().width,
+        track: bar.parentElement!.getBoundingClientRect().width,
         count: Number(bar.closest('button')!.querySelector('b')!.textContent),
       })),
     )
     expect(chart[0].width).toBeGreaterThan(50)
-    for (const { width: w, count } of chart)
-      expect(Math.abs(w - (chart[0].width * count) / chart[0].count)).toBeLessThan(1)
+    for (const { width: w, track, count } of chart)
+      expect(Math.abs(w - (track * count) / chart[0].count)).toBeLessThan(1)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   }
 })
@@ -285,7 +290,7 @@ test('el audio responde a clics, escritura y navegación, y recuerda el silencio
   await button('Entrar al taller').click()
   await expect(page.locator('.snowPassage')).toHaveCount(0)
   await expect(page.locator('.atlasOpening')).toHaveCount(0)
-  await page.getByRole('heading', { name: 'Taller de Santa' }).waitFor()
+  await page.getByRole('heading', { name: 'Santa en la Nube' }).waitFor()
   await page.waitForTimeout(610)
   await reset()
   await page.getByLabel('Buscar solicitudes').pressSequentially('Luna', { delay: 84 })

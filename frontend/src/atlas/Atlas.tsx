@@ -1,6 +1,7 @@
 import { createPortal } from 'react-dom'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
+  ShieldAlert,
   ArrowLeft,
   ArrowDown,
   ArrowUpRight,
@@ -40,6 +41,7 @@ export function prepareAtlasAssets() {
 
 type Props = {
   targetId: string
+  attack?: () => void
   workshop: () => void
   tickets: Ticket[]
   motionOn: boolean
@@ -212,7 +214,7 @@ function Planet({
   )
 }
 
-export default function Atlas({ tickets, motionOn, details, requests, targetId, workshop }: Props) {
+export default function Atlas({ tickets, motionOn, details, requests, targetId, workshop, attack }: Props) {
   const play = useSound()
   const all = useMemo(() => destinations(tickets), [tickets])
   const [choice, choose] = useState<Choice>(() => (targetId && startTrip(all, targetId)) || initial)
@@ -231,14 +233,17 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
   const filtered = zone ? all.filter((n) => n.zone === zone) : all
   const country = filtered.find((n) => n.key === choice.nation)
   const city = country?.cities.find((s) => s.key === choice.city)
-  const ticket = city?.tickets.find((t) => t.id === choice.ticket) ?? city?.tickets[0]
+  const ticket =
+    city?.tickets.find((t) => t.id === choice.ticket) ??
+    city?.tickets.find((t) => !t.problem) ??
+    city?.tickets[0]
   const canVisit = !!(city?.point && ticket && dropFor(city, ticket))
   const urban = canVisit && arrived === choice.serial && phase === 'ready'
   const stops = country?.cities ?? filtered
   const here = city ?? country
   const orders = here?.tickets ?? filtered.flatMap((c) => c.tickets)
   const gifts = orders.reduce((a, t) => a + t.ref.data!.cantidad, 0)
-  const fly = !!city?.point && choice.action === 'fly'
+  const fly = !ticket?.problem && !!city?.point && choice.action === 'fly'
   const active = choice.action === 'intro' && motionOn
   const depth = [zone, country?.key, city?.key].join('/')
   const change = (next: Partial<Choice>, look = false) => {
@@ -325,7 +330,7 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
               </Suspense>
             )}
           </Planet>
-          <div className="skyCaption" aria-live="polite">
+          <div className="skyCaption" inert={playing} aria-live="polite">
             {city ? (
               <div className="skyJourney" key={choice.serial}>
                 {phase === 'flying' ? (
@@ -347,7 +352,7 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
               <ArrowDown size={15} />
               Ir al taller
             </button>
-            {phase === 'ready' && !city && (
+            {(playing || phase === 'ready') && !city && (
               <button className="replayAtlas" onClick={() => change({ ...initial }, true)}>
                 <RotateCcw size={14} />
                 Repetir intro
@@ -416,7 +421,10 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
                         aria-label="Parada simulada"
                         value={ticket && dropFor(city, ticket)?.name}
                         onChange={(e) => {
-                          const match = city.tickets.find((t) => dropFor(city, t)?.name === e.target.value)
+                          const matches = city.tickets.filter(
+                            (t) => dropFor(city, t)?.name === e.target.value,
+                          )
+                          const match = matches.find((t) => !t.problem) ?? matches[0]
                           if (match) change({ nation: country.key, city: city.key, ticket: match.id }, true)
                         }}
                       >
@@ -433,7 +441,7 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
                     </label>
                     <button
                       className="flyAgain"
-                      disabled={phase === 'flying' || !motionOn}
+                      disabled={phase === 'flying' || !motionOn || ticket?.problem}
                       title="Repetir vuelo"
                       aria-label="Repetir vuelo"
                       onClick={() => follow(ticket)}
@@ -483,7 +491,9 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
                         className="orderFlight"
                         title={'Seguir ' + t.id}
                         aria-label={'Seguir ' + t.id}
-                        disabled={!city.point || !motionOn || (phase === 'flying' && ticket === t)}
+                        disabled={
+                          t.problem || !city.point || !motionOn || (phase === 'flying' && ticket === t)
+                        }
                         onClick={() => follow(t)}
                       >
                         <Send size={17} />
@@ -516,14 +526,26 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
                   ))}
               {!orders.length && <p>No hay pedidos en esta zona.</p>}
             </div>
-            <div className="atlasNote">
-              {city ? <Gift size={15} /> : <Sparkles size={15} />}{' '}
-              {city
-                ? 'Paradas simuladas. El estado del pedido se conserva.'
-                : country
-                  ? 'Elige una ciudad para seguir el vuelo.'
-                  : 'Vuelos simulados con los pedidos del taller.'}
-            </div>
+            {attack && !country ? (
+              <button className="attackLink" onClick={attack} aria-label="Ataque Grinch">
+                <span className="attackSeal">
+                  <ShieldAlert size={23} />
+                </span>
+                <span>
+                  <small>Laboratorio de Guardian</small>Ataque Grinch
+                </span>
+                <ArrowUpRight size={19} />
+              </button>
+            ) : (
+              <div className="atlasNote">
+                {city ? <Gift size={15} /> : <Sparkles size={15} />}{' '}
+                {city
+                  ? 'Paradas simuladas. El estado del pedido se conserva.'
+                  : country
+                    ? 'Elige una ciudad para seguir el vuelo.'
+                    : 'Vuelos simulados con los pedidos del taller.'}
+              </div>
+            )}
           </div>
         </section>
       </div>
