@@ -321,7 +321,14 @@ export default function City({ city, ticket, running, moving, autoplay, back, pi
       </div>
       {cinematic && (
         <Suspense fallback={<div className="skyMessage">Preparando la entrega…</div>}>
-          <Christmas city={city.label} place={stop.name} ticket={ticket} moving={moving} done={end} />
+          <Christmas
+            key={ticket.id}
+            city={city.label}
+            point={stop}
+            ticket={ticket}
+            moving={moving}
+            done={end}
+          />
         </Suspense>
       )}
     </div>

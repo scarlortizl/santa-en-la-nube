@@ -121,3 +121,26 @@ test('todas las ciudades tienen una maqueta y cada parada conserva su propia var
     assert.equal(new Set(scenes.map((s) => s.seed)).size, 1)
   }
 })
+
+import { aerialTiles, postcard, incidentStop } from '../frontend/src/atlas/views'
+test('las 210 paradas comparten la ubicación entre la entrega y Guardian y tienen fotografía o vista aérea', () => {
+  let count = 0
+  for (const [city, points] of Object.entries(stops)) {
+    for (const [index, point] of points.entries()) {
+      count++
+      const event = incidentStop(city, 'NAV-' + String(points.length + index).padStart(4, '0'))
+      assert.deepEqual(event?.point, point)
+      const source = postcard(city, point.name)
+      if (source) {
+        assert.ok(source.author && source.title && source.license)
+        assert.ok(existsSync('frontend/public/paradas/' + source.id + '.webp'))
+      }
+      const tiles = aerialTiles(point)
+      assert.equal(new Set(tiles.map((t) => t.src)).size, 16)
+      assert.ok(tiles.every((t) => t.src.match(/\/tile\/18\/\d+\/\d+\?blankTile=false$/)))
+      assert.ok(tiles[0].x <= -1.5 && tiles[0].y <= -1.5 && tiles[15].x >= 0.5 && tiles[15].y >= 0.5)
+    }
+  }
+  assert.equal(count, 210)
+  assert.equal(postcard('Guayaquil', 'Parque Seminario').id, 164933484)
+})

@@ -35,7 +35,7 @@ El taller gestiona destinatarios, regalos y entregas. Guardian compara cada pedi
 
 [Guion ilustrado en PDF](docs/Guion-Santa-en-la-nube-E01.pdf) · [Texto editable](docs/guion.md) · [Video de la ruta a Guayaquil](docs/atlas.mp4)
 
-El guion está pensado para 4 minutos de exposición y demo más 2 de preguntas. Incluye la demostración del bloqueo, la recuperación de dos solicitudes, los cambios desde el ZIP inicial, la arquitectura prevista en AWS y preguntas del jurado.
+Para el evento, sigue el [guion de cuatro minutos](docs/guion.md) y reserva dos minutos para preguntas. El PDF ilustrado y el video documentan una versión anterior de la demo local.
 
 ## Abrir el taller
 
@@ -73,7 +73,7 @@ Al abrir **Resumen**, una franja de luz retira el papel de regalo desde el Polo 
 
 1. Arrastra el globo para girarlo. Usa la rueda, dos dedos o los botones de zoom. Con el foco en el globo puedes usar las flechas, las teclas de suma y resta e Inicio.
 2. Selecciona una zona, un país y una ciudad. Prueba **Sudamérica → Ecuador → Guayaquil**. Puedes elegir un destino sobre la esfera o en la lista de pedidos. El trineo sobrevuela la ciudad y se acerca a una parada simulada.
-3. Santa saluda y deja el regalo en una maqueta de la ciudad. Compara el faro y las casas de colores de Guayaquil con las montañas de Quito y la torre de París. Los pedidos bloqueados siguen disponibles para revisión, pero Santa no representa su entrega. Arrastra para girar la cámara y mantener la escena abierta. **Explorar ciudad** te devuelve al mapa. **Ver a Santa** reproduce la llegada otra vez.
+3. Santa entrega el regalo sobre una foto del lugar o una vista aérea. Prueba **Guayaquil → Parque Seminario** y **Manta → Parque El Rosario**. El botón de fotografía permite ver el lugar sin personajes. Los pedidos bloqueados siguen disponibles para revisión, pero Santa no representa su entrega. Arrastra para girar la cámara y mantener la escena abierta. **Explorar ciudad** te devuelve al mapa. **Ver a Santa** reproduce la llegada otra vez.
 4. Prueba **Ciudad completa**, **Girar ciudad**, **Centrar entrega** y **Ampliar ciudad**. El selector de paradas muestra los puntos de referencia y cuántos pedidos corresponden a cada uno. Al elegir una parada se da prioridad a un pedido sin bloqueo.
 5. El avión de papel junto al regalo repite su ruta desde el Polo Norte. También puedes abrir **Ver recorrido de Santa** desde una ficha de solicitudes. Para volver a las ciudades de ese país, pulsa la flecha del mapa.
 
@@ -82,6 +82,8 @@ Al abrir **Resumen**, una franja de luz retira el papel de regalo desde el Polo 
 El archivo del reto trae país y ciudad. El mapa usa puntos de referencia públicos seleccionados para la demostración y asignados de forma estable por ID. La escena de entrega es ficticia. Los vuelos no modifican estados, no señalan domicilios de destinatarios y no muestran seguimiento GPS.
 
 El copo de nieve permite pausar los efectos. Con movimiento reducido puedes abrir la escena estática. El globo funciona a menor resolución sin WebGL 2. Los edificios en perspectiva y la animación tridimensional de Santa necesitan WebGL 2. La cobertura y las alturas dependen de los datos disponibles.
+
+De las 210 paradas, 79 tienen fotografías locales de Wikimedia Commons y 131 usan la vista aérea de Esri en línea centrada en la parada. Si una imagen no carga, se indica que el fondo es una recreación.
 
 El proyecto incluye la cartografía de detalle de las 210 paradas de las 44 ciudades del catálogo. Para explorar los alrededores, cargar etiquetas y ver la panorámica urbana se necesita conexión a [OpenFreeMap](https://openfreemap.org/). La [guía de arte y cartografía](docs/arte.md) describe las fuentes, los créditos y los recursos locales. El video y las capturas usan pedidos de muestra.
 
@@ -94,7 +96,7 @@ El proyecto incluye la cartografía de detalle de las 210 paradas de las 44 ciud
    - **Intento bloqueado**. Pulsa **Intentar el cambio**. Una versión incorrecta debe producir un conflicto HTTP 409. La animación de la mano, el saco y el escudo aparece cuando se confirma que las dos copias siguen intactas. Un fallo de conexión muestra un error. En este modo no hay nada que recuperar.
    - **Monitor externo**. Para una prueba independiente del equipo, pulsa **Iniciar monitor** antes de la prueba. El monitor guarda los incidentes existentes y consulta Guardian cada 5 segundos. El cronómetro mide el tiempo hasta la primera observación de un incidente nuevo e incluye la espera entre consultas. Pulsa **Detener monitor** para cancelar. La presentación por botón funciona sin abrir una terminal ni copiar comandos.
 
-   Si el movimiento está activo, los incidentes nuevos de modificación y eliminación tienen animaciones distintas. Pulsa **Saltar** o Escape para ver la evidencia.
+   El regalo se transforma en carbón o desaparece en una escena 3D basada en el incidente registrado. **Repetir escena** reproduce el historial sin volver a modificar datos. Pulsa **Saltar** o Escape para ver la evidencia. Al reducir el movimiento se omite la animación.
 3. Intenta despachar el pedido alterado. La API lo bloquea. En **Ver evidencia** se comparan la versión autorizada (Confiable) y lo que hay ahora (Operativa), con los campos cambiados resaltados y las huellas SHA-256.
 4. Recupera cada caso desde Guardian. La recuperación copia la versión autorizada solo en los pedidos afectados (vuelven las dos bicicletas, no la versión del CSV). **Verificar datos** compara la huella SHA-256 del conjunto autorizado con la del operativo, muestra las diferencias y permite descargar el informe. Para obtener cero diferencias recupera todos los incidentes abiertos.
 5. Repite la simulación con autorreparación y confirma la revisión en el historial. La decisión queda asociada a quien la registró.

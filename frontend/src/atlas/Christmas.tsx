@@ -1,13 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
-import { Map as MapIcon, RotateCcw } from 'lucide-react'
+import { Map as MapIcon, RotateCcw, Image as Photo, Gift } from 'lucide-react'
 import type { Ticket } from '../../../backend/shared/model'
 import { show } from '../ui'
 import { useSantaAudio } from '../Music'
 import { diorama } from './diorama'
+import { Backdrop } from './Backdrop'
+import type { Drop } from './routes'
 import { clamp } from './geo'
-type Film = { city: string; place: string; ticket: Ticket; moving: boolean; done: () => void }
+type Film = { city: string; point: Drop; ticket: Ticket; moving: boolean; done: () => void }
 
-export default function Christmas({ city, place, ticket, moving, done }: Film) {
+export default function Christmas({ city, point, ticket, moving, done }: Film) {
+  const place = point.name
+  const [status, setStatus] = useState<'waiting' | 'ready' | 'error'>('waiting')
+  const real = status === 'ready'
+  const [inspect, inspectPhoto] = useState(false)
+  const live = useRef(false)
+  live.current = status !== 'error'
+  const pin = useRef(false)
+  const redraw = useRef<() => void>(() => {})
+  useEffect(() => {
+    redraw.current()
+  }, [status])
   const ref = useRef<HTMLCanvasElement>(null)
   const audio = useSantaAudio()
   const [round, replay] = useState(0)
@@ -52,8 +65,8 @@ export default function Christmas({ city, place, ticket, moving, done }: Film) {
           if (phase === 3) audio.play('restore')
         }
       }
-      stage?.draw(t, yaw.current)
-      if (t > 8.75 && !hold) {
+      stage?.draw(t, yaw.current, live.current)
+      if (t > 8.75 && !hold && !pin.current) {
         auto.current()
         return
       }
@@ -61,8 +74,9 @@ export default function Christmas({ city, place, ticket, moving, done }: Film) {
     }
     const resize = () => {
       stage?.resize()
-      if (!moving) stage?.draw(5.8, yaw.current)
+      if (!moving) stage?.draw(5.8, yaw.current, live.current)
     }
+    redraw.current = resize
     const observer = new ResizeObserver(resize)
     observer.observe(el)
     const listeners = new AbortController()
@@ -83,7 +97,7 @@ export default function Christmas({ city, place, ticket, moving, done }: Film) {
         if (clicked === undefined) return
         yaw.current = clamp(yaw.current - (e.clientX - clicked) * 0.005, -0.66, 0.64)
         clicked = e.clientX
-        if (!moving) stage?.draw(5.8, yaw.current)
+        if (!moving) stage?.draw(5.8, yaw.current, live.current)
       },
       { signal },
     )
@@ -105,12 +119,13 @@ export default function Christmas({ city, place, ticket, moving, done }: Film) {
     }
   }, [city, place, audio, round, moving])
   return (
-    <div className="filmStage" data-city={city} data-chapter={chapter}>
+    <div className={'filmStage' + (inspect ? ' inspecting' : '')} data-city={city} data-chapter={chapter}>
+      <Backdrop city={city} point={point} onStatus={setStatus} />
       <canvas
         ref={ref}
         aria-label={`Santa entrega un regalo en ${place}, ${city}. Arrastra para girar la cámara.`}
       />
-      {flat && <div className="storyFallback" />}
+      {flat && !real && <div className="storyFallback" />}
       <div className="filmBar">
         <button className="filmExit" onClick={done}>
           <MapIcon size={16} />
@@ -123,11 +138,28 @@ export default function Christmas({ city, place, ticket, moving, done }: Film) {
             aria-label="Repetir escena"
             onClick={() => {
               yaw.current = 0
+              pin.current = false
+              inspectPhoto(false)
               touch(false)
               replay((x) => x + 1)
             }}
           >
             <RotateCcw size={16} />
+          </button>
+        )}
+        {real && (
+          <button
+            className="filmExit photoOnly"
+            aria-pressed={inspect}
+            title={inspect ? 'Volver a Santa' : 'Ver el lugar sin Santa'}
+            aria-label={inspect ? 'Volver a Santa' : 'Ver el lugar sin Santa'}
+            onClick={() => {
+              pin.current = true
+              touch(true)
+              inspectPhoto(!inspect)
+            }}
+          >
+            {inspect ? <Gift size={16} /> : <Photo size={16} />}
           </button>
         )}
       </div>
@@ -137,8 +169,10 @@ export default function Christmas({ city, place, ticket, moving, done }: Film) {
         </div>
       )}
       <div className="filmLabel" aria-live="polite">
-        <small>{city} · Entrega simulada</small>
-        <strong>{chapter === 3 ? '¡Regalo entregado!' : place}</strong>
+        <small>
+          {city} · {chapter === 3 ? '¡Regalo entregado! · Simulación' : 'Entrega simulada'}
+        </small>
+        <strong>{place}</strong>
         <span>
           {ticket.id} · {detail.cantidad} × {show(detail.regalo)}
         </span>

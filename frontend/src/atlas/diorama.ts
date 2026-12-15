@@ -17,7 +17,7 @@ export function diorama(el: HTMLCanvasElement, city: string, stop: string) {
   const renderer = new T.WebGLRenderer({
     canvas: el,
     antialias: true,
-    alpha: false,
+    alpha: true,
     powerPreference: 'high-performance',
   })
   renderer.setPixelRatio(Math.min(1.65, window.devicePixelRatio))
@@ -197,6 +197,7 @@ export function diorama(el: HTMLCanvasElement, city: string, stop: string) {
   scene.add(new T.HemisphereLight(0xfff3ed, 0xc09bb0, 1.42))
   place(scene, new T.DirectionalLight(0x6dbdfa, 2.15), -5, 6, -5)
   place(scene, new T.PointLight(0xffae58, 11, 6), 1.3, 1.85, 0.1)
+  const firstBackdrop = scene.children.length
   const village = group(scene)
   const panorama = skyline(scene, village, art, { group, mesh, box, orb, tube, halo, batch, random })
   textures.push(panorama.bg)
@@ -237,6 +238,8 @@ export function diorama(el: HTMLCanvasElement, city: string, stop: string) {
   for (let i = 0; i < 3; i++)
     present(village, [red, 0x12988c, 0x983970][i], -2.85 + i * 0.56, 0.22, 0.09 + i * 0.25, 0.65).rotation.y =
       i * 0.35
+  const scenery = scene.children.slice(firstBackdrop)
+  const fog = scene.fog
   // Trineo lacado y patines de latón.
   const sled = group(scene, -2.45, 0, 1.15)
   sled.rotation.y = 0.62
@@ -259,7 +262,7 @@ export function diorama(el: HTMLCanvasElement, city: string, stop: string) {
   batch(sled)
   batch(village)
   shadow(scene, -2.6, 0.008, 0.55, 4.4, 3.7)
-  shadow(scene, 2.46, 0.01, -0.57, 5, 2.7)
+  const homeShade = shadow(scene, 2.46, 0.01, -0.57, 5, 2.7)
 
   const actor = group(scene, -0.39, 0, 0.79)
   const boots = [-1, 1].map((s) => {
@@ -405,8 +408,12 @@ export function diorama(el: HTMLCanvasElement, city: string, stop: string) {
     camera.updateProjectionMatrix()
     renderer.setSize(w, h, false)
   }
-  function draw(t: number, yaw: number) {
-    panorama.draw(t)
+  function draw(t: number, yaw: number, real: boolean) {
+    for (const object of scenery) object.visible = !real
+    homeShade.visible = !real
+    scene.background = real ? null : panorama.bg
+    scene.fog = real ? null : fog
+    if (!real) panorama.draw(t)
     const landing = 1 - step(t, 0, 1.42)
     sled.position.set(
       -2.45 - 2.69 * landing,
@@ -473,15 +480,15 @@ export function diorama(el: HTMLCanvasElement, city: string, stop: string) {
     const aspectScale = Math.max(1, 0.98 / Math.max(0.35, aspect))
     const lagoon = art.water,
       drift = ((art.variant % 7) - 3) * 0.019
-    const dist = (9.1 + 1.46 * end + 3.97 * intro) * aspectScale
+    const dist = (9.1 + 1.46 * end + 3.97 * intro) * aspectScale * (real ? 1.17 : 1)
     const angle = yaw + (lagoon ? 0.43 : -0.29) * intro + (drift - 0.01) * end + 0.04 * Math.sin(t * 0.8)
-    const x = -0.29 + end * 0.53 - 0.32 * intro
+    const x = -0.29 + end * 0.53 - 0.32 * intro + (real && aspect > 1.12 ? 1.17 : 0)
     camera.position.set(
       x + Math.sin(angle) * dist,
       2.16 + intro * (lagoon ? 0.93 : 1.86) + end * 0.21,
       Math.cos(angle) * dist + 0.67,
     )
-    camera.lookAt(x, 2.14 + 0.16 * end + 0.38 * intro, 0.4)
+    camera.lookAt(x, (real ? 2.78 : 2.14) + 0.16 * end + 0.38 * intro, 0.4)
     renderer.render(scene, camera)
   }
   return {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
+  RotateCcw,
   ArrowDown,
   ShieldAlert,
   ShieldCheck,
@@ -10,9 +11,10 @@ import {
   PackageMinus,
   Layers,
 } from 'lucide-react'
-import type { Board, Ticket } from '../../backend/shared/model'
+import type { Board, Ticket, Incident } from '../../backend/shared/model'
 import { act, ApiError, getBoard } from './api'
-import { IconArt, show } from './ui'
+import { show } from './ui'
+import { IncidentFilm } from './IncidentFilm'
 
 import { useSound } from './Music'
 import { GuardScene } from './GuardScene'
@@ -29,86 +31,6 @@ function pickTargets(tickets: Ticket[]) {
   const a = free.find((t) => t.id === MODIFY) ?? free[0]
   const b = free.find((t) => t.id === DELETE && t.id !== a?.id) ?? free.find((t) => t.id !== a?.id)
   return [a, b] as const
-}
-
-type Kind = 'delete' | 'modify'
-type Scene = { kind: Kind; id: string; gift: string }
-
-/* Escena animada: el Grinch se roba los regalos (eliminación) o convierte uno en carbón (modificación). */
-export function GrinchShow({ scenes, done, moving }: { moving: boolean; scenes: Scene[]; done: () => void }) {
-  const [i, step] = useState(0)
-  const reduced = !moving
-  const s = scenes[i]
-  useEffect(() => {
-    const t = setTimeout(
-      () => (i + 1 < scenes.length ? step(i + 1) : done()),
-      reduced ? 2600 : s?.kind === 'delete' ? 4600 : 4400,
-    )
-    return () => clearTimeout(t)
-  }, [i])
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && done()
-    addEventListener('keydown', k)
-    return () => removeEventListener('keydown', k)
-  }, [])
-  if (!s) return null
-  const caption =
-    s.kind === 'delete'
-      ? `El Grinch se robó ${s.id} · ${show(s.gift)}`
-      : `El Grinch convirtió ${show(s.gift)} de ${s.id} en carbón`
-  return (
-    <div className={'gShow ' + s.kind + (reduced ? ' still' : '')} role="alert" key={i}>
-      {!reduced && s.kind === 'delete' && (
-        <div className="gStage">
-          <span className="gDust" aria-hidden />
-          <div className="gSackMove">
-            <img className="gSack" src="/grinch/saco.webp" alt="" aria-hidden width={520} height={584} />
-            {[0, 1, 2].map((n) => (
-              <span key={n} className={'gPop p' + n}>
-                <IconArt index={0} />
-              </span>
-            ))}
-          </div>
-          <div className="gWalk">
-            <img
-              className="gGrinch"
-              src="/grinch/grinch-jala.webp"
-              alt=""
-              aria-hidden
-              width={360}
-              height={553}
-            />
-          </div>
-        </div>
-      )}
-      {!reduced && s.kind === 'modify' && (
-        <div className="gMorph">
-          <img
-            className="gRise"
-            src="/grinch/grinch-manos.webp"
-            alt=""
-            aria-hidden
-            width={420}
-            height={746}
-          />
-          <span className="gAura" aria-hidden />
-          <span className="gGift">
-            <IconArt index={0} />
-          </span>
-          <img className="gCoal" src="/grinch/carbon.webp" alt="" aria-hidden width={318} height={320} />
-          <span className="gSpark" aria-hidden />
-        </div>
-      )}{' '}
-      {reduced && <img className="gStill" src="/grinch/grinch.webp" alt="" aria-hidden />}
-      <div className="gTitle">
-        <span className="gOh">¡Oh no!</span>
-        <span className="gSub">{caption}</span>
-      </div>
-      <button className="gSkip" onClick={done}>
-        Saltar
-      </button>
-    </div>
-  )
 }
 
 /* Intento bloqueado: la mano del Grinch entra, intenta agarrar el saco, choca con el escudo de Guardian (409) y se retira. */
@@ -210,27 +132,26 @@ export function GrinchLab({
   const b = kind !== 2 ? free.find((t) => t.id === delId.trim().toUpperCase()) : undefined
   /* Cada incidente nuevo (por botón o por la terminal) dispara la animación del Grinch. */
   const seen = useRef<Set<string> | null>(null)
-  const [scenes, setScenes] = useState<Scene[]>([])
+  const [scenes, setScenes] = useState<Incident[]>([])
+  const [lastKeys, remember] = useState<string[]>([])
+  const incidents = board.incidents.filter((e) => e.kind === 'Modificación' || e.kind === 'Eliminación')
+  const last = lastKeys.length ? incidents.filter((e) => lastKeys.includes(e.key)) : incidents.slice(0, 1)
   useEffect(() => {
-    const open = board.incidents.filter((e) => !e.closed)
+    const events = board.incidents.filter((e) => e.kind === 'Modificación' || e.kind === 'Eliminación')
     if (!seen.current) {
-      seen.current = new Set(open.map((e) => e.key))
+      seen.current = new Set(events.map((e) => e.key))
       return
     }
-    const fresh = open.filter((e) => !seen.current!.has(e.key))
+    const fresh = events
+      .filter((e) => !seen.current!.has(e.key))
+      .sort((a, b) => Number(a.kind === 'Eliminación') - Number(b.kind === 'Eliminación'))
     fresh.forEach((e) => seen.current!.add(e.key))
-    if (fresh.length && moving) {
-      play('warning')
-      setScenes(
-        fresh
-          .filter((e) => e.kind === 'Modificación' || e.kind === 'Eliminación')
-          .map((e) => ({
-            kind: (e.kind === 'Eliminación' ? 'delete' : 'modify') as Kind,
-            id: e.id,
-            gift: e.expected.data?.regalo ?? 'regalo',
-          }))
-          .sort((x, y) => (x.kind === y.kind ? 0 : x.kind === 'delete' ? -1 : 1)),
-      )
+    if (fresh.length) {
+      remember(fresh.map((e) => e.key))
+      if (moving) {
+        play('warning')
+        setScenes(fresh)
+      }
     }
   }, [board, moving, play])
 
@@ -368,10 +289,7 @@ export function GrinchLab({
     <section id="guardian-lab" tabIndex={-1} className="paper grinch" aria-label="Ataque del Grinch">
       {moving &&
         scenes.length > 0 &&
-        createPortal(
-          <GrinchShow moving={moving} scenes={scenes} done={() => setScenes([])} />,
-          document.body,
-        )}
+        createPortal(<IncidentFilm events={scenes} done={() => setScenes([])} />, document.body)}
       {moving &&
         shield &&
         createPortal(
@@ -545,6 +463,12 @@ export function GrinchLab({
             {!msg.ok && <TriangleAlert size={16} />}
             {msg.text}
           </p>
+        )}
+        {moving && last.length > 0 && (
+          <button className="labEvidence" style={{ marginRight: 20 }} onClick={() => setScenes(last)}>
+            <RotateCcw size={16} />
+            Repetir escena
+          </button>
         )}
         {openIds.length > 0 && (
           <button

@@ -1,94 +1,46 @@
-# Santa en la nube
+# Santa en la nube · E01 · Quien es JSON
 
-**MEGATHLON 2026 · UCSG · E01 · Quien es JSON**
+## Exposición de cuatro minutos
 
-Guion editable para 5 minutos y 3 voces. [Ver el PDF con capturas, arquitectura, cambios y defensa](Guion-Santa-en-la-nube-E01.pdf). Las cifras corresponden al CSV antes de las ediciones. Si usas la muestra de 120 solicitudes, lee los datos que aparezcan en pantalla.
+Ensayen con una persona al teclado. Tengan abierto [el taller en AWS](https://dtbhgmyu8n27w.cloudfront.net/) con una cuenta que pueda simular incidentes. Comprueben los dos pedidos, la cantidad y la versión inicial antes de exponer. Si ya hay incidencias, usen dos pedidos disponibles. Reserven dos minutos adicionales para las preguntas.
 
-## 0:00 a 0:35 · Voz 1 · La carta que cambió de regalo
+### 0:00–0:35 · La promesa
 
-Imaginen que una niña pide una bicicleta. El taller aprueba su carta, pero, justo antes del despacho, alguien cambia el regalo por carbón. ¿Cómo lo descubrimos a tiempo? ¿Y cómo recuperamos su pedido sin afectar a los demás?
+«¿Qué pasaría si una bicicleta se convirtiera en carbón justo antes del envío? En Santa en la nube gestionamos destinatarios, regalos y estados de entrega. Guardian protege la última versión aprobada de cada pedido».
 
-Somos el equipo E01, Quien es JSON, de la Facultad de Ingeniería de la UCSG. Hoy vamos a seguir una entrega y después les vamos a mostrar qué pasa cuando alguien altera la lista de Santa.
+Enseña el tablero de AWS y abre Solicitudes. El conjunto inicial tiene mil solicitudes. El recorrido de Santa representa una entrega simulada en un lugar público de la ciudad. El recorrido no da por entregado un pedido.
 
-**En pantalla**
+### 0:35–1:05 · Un cambio válido
 
-Pulsa Descubre tu acceso para girar la credencial. En local, deja los campos vacíos y pulsa Entrar al taller. Deja que la animación llegue al 100 % y aparezcan los países.
+Abre NAV-0129. Si tiene una bicicleta, edita la cantidad a dos y guarda. Muestra el nuevo valor y su versión. Si ya había dos, elige otra cantidad y úsala durante el resto de la prueba.
 
-*Ensayo sugerido para tres voces. Una sola persona también puede leer los seis bloques. Los tiempos incluyen las acciones.*
+«Esta edición sí está autorizada. La copia de trabajo y la de referencia se actualizan juntas. Al recuperar el pedido, queremos conservar las dos bicicletas».
 
-## 0:35 a 1:30 · Voz 1 · Del Polo Norte a Guayaquil
+### 1:05–2:00 · Dos sabotajes
 
-En el archivo del reto hay mil solicitudes de doce países. Algunas incluyen más de una unidad. Por eso, al inicio, esas mil solicitudes representan mil ciento ochenta y ocho regalos.
+En Guardian, abre Ataque del Grinch, selecciona **Por un botón** y los dos casos. Verifica NAV-0129 para la modificación y NAV-0002 para la eliminación. Deja desactivada la autorreparación. Ejecuta la simulación una sola vez. Si el tiempo apremia, pulsa **Saltar**. Muestra la evidencia y pulsa **Intentar despacho** sobre el caso alterado.
 
-Vamos a Ecuador. Guayaquil tiene veintitrés solicitudes y veinticuatro regalos. Al elegir la ciudad, podemos seguir al trineo entre los edificios y ver dónde termina el viaje.
+«En Operativa, el regalo cambió a carbón y la segunda solicitud desapareció. Confiable mantiene las versiones aprobadas. El servidor vuelve a comparar ambas copias al despachar y rechaza el envío. La animación representa el incidente que registró el sistema».
 
-El archivo llega hasta la ciudad. Para recrear la entrega elegimos puntos públicos. La escena de Santa es una simulación y el pedido conserva su estado. ¿Qué tendría que pasar para autorizar un envío?
+### 2:00–2:55 · Recuperación y prueba
 
-**En pantalla**
+Pulsa **Recuperar** para cada caso. Muestra que uno sigue pendiente mientras el otro ya se recuperó. Pulsa **Verificar datos**. Señala el resultado obtenido y descarga el informe. Si persisten diferencias, revisa los casos pendientes antes de afirmar que hay igualdad.
 
-Elige Sudamérica, Ecuador y Guayaquil. Deja sonar el «¡Jo, jo, jo!» sin hablar encima. Al volver al mapa, pulsa Ciudad completa y después Centrar entrega.
+«Restauramos solo los pedidos afectados. Comparamos las huellas SHA-256 del conjunto operativo y del autorizado, y conservamos el historial. Volvieron las dos bicicletas y el rompecabezas. Se conservó el cambio legítimo».
 
-*Las cifras corresponden al CSV inicial. El video y las capturas usan 120 pedidos de muestra. En ese modo, lee los totales visibles.*
+### 2:55–3:45 · AWS y prevención
 
-## 1:30 a 2:20 · Voz 2 · Una edición que debe sobrevivir
+«CloudFront publica la aplicación desde S3. Cognito identifica al usuario. API Gateway y Lambda procesan las operaciones sobre DynamoDB. La simulación por botón invoca el detector directamente. Ante un cambio externo, DynamoDB Streams activa la función Guardian. Además de restaurar, queremos evitar que se acepte una escritura desactualizada».
 
-Antes de enviar un regalo, necesitamos saber cuál es la última versión que aprobó el taller. Aquí tenemos la solicitud NAV-0129, una bicicleta para Guayaquil. Vamos a cambiar la cantidad a dos y a guardar.
+En **Intento bloqueado**, pulsa **Intentar el cambio** y enseña el conflicto 409 y las huellas sin cambios. Prepara como respaldo una evidencia de la integración adicional desplegada, por ejemplo la alerta SNS vinculada a un incidente, una versión archivada en S3 con Object Lock o una ejecución del auditor programado. Identifica el pedido y la hora sin revelar datos personales ni credenciales. El botón por sí solo no demuestra el disparo de Streams ni la entrega de un correo.
 
-Este cambio es legítimo. La aplicación actualiza la copia de trabajo y la referencia autorizada en una misma operación. En una base recién cargada, acabamos de crear la versión dos.
+### 3:45–4:00 · Cierre
 
-Recuerden ese número. Si al final de la prueba vuelve una sola bicicleta, habremos perdido una edición válida.
+«Guardian detecta el cambio y la eliminación, bloquea el despacho y recupera la última versión autorizada. El historial nos permite explicar qué ocurrió y cómo lo comprobamos».
 
-**En pantalla**
+## Dos minutos de preguntas
 
-Pulsa Ir al taller. Abre NAV-0129, elige Editar, cambia Cantidad a 2 y pulsa Guardar cambios. Abre la ficha de nuevo para mostrar las dos bicicletas y ciérrala.
-
-*Si el pedido ya fue editado, anota su versión y elige una cantidad distinta. Usa ese valor al verificar la recuperación.*
-
-*Antes de ensayar con el conjunto oficial, comprueba que ambos pedidos estén disponibles. Si usas la muestra de 120 pedidos, elige la bicicleta que aparezca y usa el mismo ID durante toda la demostración.*
-
-## 2:20 a 3:15 · Voz 2 · Dos incidentes y un despacho bloqueado
-
-Vamos a provocar dos incidentes en la copia de trabajo. Las bicicletas se convierten en carbón y la solicitud del rompecabezas desaparece. Dejamos la autorreparación apagada para ver el daño.
-
-En Guardian podemos comparar el registro alterado con el que aprobó el taller. Aquí siguen autorizadas dos bicicletas. Junto a cada valor vemos su huella digital.
-
-Ahora intentemos despachar el carbón. El servidor vuelve a comparar los datos y bloquea la operación. Aunque alguien tenga la pantalla abierta desde antes del incidente, el control se aplica al intentar el envío.
-
-**En pantalla**
-
-Entra en **Guardian** y pulsa **Ataque Grinch**. En **Por un botón**, elige **Ambos casos**. Comprueba que el cambio a carbón corresponda a NAV-0129 y el robo a NAV-0002. Deja la autorreparación apagada y pulsa **Lanzar ataque**. Cuando termine la animación, pulsa **Ver los pedidos bloqueados**. Abre **Ver evidencia** en NAV-0129, cierra el detalle y pulsa **Intentar despacho** en esa fila.
-
-*Señala el aviso rojo antes de que desaparezca. Si cambia el orden de los casos, guíate por el identificador del pedido.*
-
-## 3:15 a 4:10 · Voz 3 · La prueba de las dos bicicletas
-
-Vamos a recuperar primero la solicitud de las bicicletas. Fíjense en que el otro incidente sigue abierto. Ahora recuperamos también el rompecabezas.
-
-Verificamos el conjunto. El taller calcula dos huellas SHA-256 sobre los registros ordenados. Aquí coinciden y vemos cero diferencias. En el historial podemos consultar qué se detectó, quién recuperó el pedido y qué se verificó.
-
-Volvamos a la ficha. Ahí están las dos bicicletas. Ese detalle demuestra que conservamos el cambio que hicimos al principio. También recuperamos la solicitud eliminada sin reemplazar el resto de la lista.
-
-**En pantalla**
-
-Pulsa Recuperar en cada caso y luego Verificar datos. Muestra Las huellas coinciden y pulsa Descargar informe. Abre la evidencia del historial. Vuelve a Solicitudes y busca NAV-0129.
-
-*El informe de verificación se descarga en JSON. Para repetir el ensayo, conserva el estado original de la solicitud y anota la cantidad que quedó guardada.*
-
-## 4:10 a 5:00 · Voz 3 · Qué protegemos y cómo lo probamos
-
-Hoy ejecutamos el taller en local con SQLite. Para AWS preparamos una plantilla con tres tablas en DynamoDB. Una guarda el trabajo diario, otra conserva la última versión aprobada y la tercera registra los incidentes.
-
-En ese diseño, los cambios de la tabla operativa activan Guardian mediante DynamoDB Streams. El servidor también valida cada despacho. Así puede detenerlo incluso si la alerta todavía está en camino.
-
-Al principio preguntamos qué pasaría si alguien reemplazara las bicicletas por carbón. Lo vimos en pantalla. El despacho se detuvo, recuperamos las dos bicicletas y quedó evidencia. Muchas gracias.
-
-**En pantalla**
-
-En Reportes señala la distribución por país. Regresa a Guardian y deja visible el historial. Si preguntan por AWS, abre el diagrama de la página 8.
-
-*No presentes la infraestructura como desplegada. La aplicación local y sus pruebas son la evidencia disponible para esta exposición.*
-
-
-## Prueba opcional para el jurado
-
-En **Intento bloqueado**, pulsa **Intentar el cambio**. La mano del Grinch choca contra el escudo. Enseña la respuesta 409 y las dos huellas. Aquí Guardian impidió el cambio antes de que se guardara. En la prueba anterior detectó un cambio en la copia operativa, bloqueó el despacho y permitió la recuperación. Para esta presentación basta con los botones del taller.
+- **¿Por qué no recargar el CSV?** Se perderían los cambios válidos posteriores a la carga.
+- **¿Qué protege la huella?** Permite comprobar que los datos coinciden con la referencia. La confianza depende también de proteger esa referencia y su archivo.
+- **¿Qué pasa si la alerta tarda?** El servidor valida las copias antes de despachar. El auditor programado es una segunda vía de detección.
+- **¿Qué diferencia hay entre los modos?** La simulación por botón modifica la copia operativa de prueba. El intento bloqueado se rechaza antes de escribir. El monitor observa incidentes externos. Reproducir una escena no altera solicitudes.

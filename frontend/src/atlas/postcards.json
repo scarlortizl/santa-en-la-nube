@@ -1,0 +1,555 @@
+{
+  "Arequipa/San Francisco": {
+    "id": 46438721,
+    "author": "Christian Monzón Cár…",
+    "license": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Parque San Francisco - panoramio.jpg"
+  },
+  "Barcelona/Jardins de la Torre de les Aigües": {
+    "id": 16772180,
+    "author": "jordi domènech",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Barcelona, Eixample, Torre de les Aigües.jpg"
+  },
+  "Barcelona/Plaça de Carme Simó": {
+    "id": 110547110,
+    "author": "Enric",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "062 Torres de la muralla romana, pl. Carme Simó (Barcelona).jpg"
+  },
+  "Barquisimeto/Redoma del Obelisco": {
+    "id": 10313789,
+    "author": "Hector Colina (e1th0r)",
+    "license": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Barquisimeto's Obelisk.jpg"
+  },
+  "Bogotá/Plaza de Bolívar": {
+    "id": 28129014,
+    "author": "Aztlek, Luis Alejandro Bernal Romero",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Plaza de Bolívar, con la estatua de Bolívar Libertador.jpg"
+  },
+  "Brasília/Praça Cívica (Praça dos Cristais)": {
+    "id": 14977295,
+    "author": "Guillermo Arévalo Aucahuasi",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Praça Cívica (Praça dos Cristais).jpg"
+  },
+  "Buenos Aires/Plazoleta Rodolfo Walsh": {
+    "id": 8870923,
+    "author": "Elsapucai",
+    "license": "Public domain",
+    "href": "",
+    "title": "Plazoleta Rodolfo Walsh.JPG"
+  },
+  "Buenos Aires/Provincia de Misiones": {
+    "id": 56753335,
+    "author": "Aleksandrs Timofejev…",
+    "license": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Fuente - panoramio (13).jpg"
+  },
+  "Ciudad de México/Plaza Primo de Verdad": {
+    "id": 24677780,
+    "author": "Eneas De Troya from Mexico City, México",
+    "license": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Francisco Primo de Verdad (3186701123).jpg"
+  },
+  "Ciudad de México/Atrio de San Agustín": {
+    "id": 28127092,
+    "author": "ProtoplasmaKid",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Templo y Capilla de la Tercera Orden de San Agustín 2013-09-07 13-41-32.jpg"
+  },
+  "Ciudad de México/Plaza de la Merced": {
+    "id": 149222483,
+    "author": "© José Luiz Bernardes Ribeiro",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Ex Convento de La Merced - Plaza Alonso García Bravo - Calle Talavera - Mexico 2024.jpg"
+  },
+  "Ciudad de México/Plaza Loreto": {
+    "id": 46416861,
+    "author": "Henryficar",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Casa norte de la plaza loreto.JPG"
+  },
+  "Ciudad de México/Atrio del Templo de San Francisco": {
+    "id": 42219882,
+    "author": "Jonathan Cardy",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "San Francisco Church, Mexico City JC 17.JPG"
+  },
+  "Concepción/Plaza de la Independencia": {
+    "id": 136423616,
+    "author": "TomasVial",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Plaza de la Independencia de Concepción.jpg"
+  },
+  "Concepción/Parque Ecuador": {
+    "id": 86014459,
+    "author": "LuisCG11",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Parque Ecuador - Wikipaseo fotográfico Concepción 2019 - (320).jpg"
+  },
+  "Concepción/Plaza Perú": {
+    "id": 21892284,
+    "author": "Farisori",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Plaza Peru 2.JPG"
+  },
+  "Cuenca/Parque Abdón Calderón": {
+    "id": 164926223,
+    "author": "SantosJD",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Parque Abdón Calderón.jpg"
+  },
+  "Cuenca/La Merced": {
+    "id": 156906887,
+    "author": "Ymblanter",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Cuenca Iglesia Nuestra Señora de La Merced front view.jpg"
+  },
+  "Cusco/Plaza Pachacutec": {
+    "id": 53543520,
+    "author": "Pavel Špindler",
+    "license": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Cusco - Monumento Pachacútec - panoramio.jpg"
+  },
+  "Cusco/Parque Orellana Pumaqchupan": {
+    "id": 140120896,
+    "author": "Ordzonhyd Rudyard Tarco Palomino",
+    "license": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Paccha del Parque Orellana Pumaqchupan 07.jpg"
+  },
+  "Guadalajara/Plaza Guadalajara": {
+    "id": 52605533,
+    "author": "yesid ferney patiño …",
+    "license": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Zona Centro, 44100 Guadalajara, Jal., Mexico - panoramio.jpg"
+  },
+  "Guadalajara/Plaza Fundadores": {
+    "id": 157745590,
+    "author": "ProtoplasmaKid",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Paseo Degollado Guadalajara - Plaza Fundadores 01.jpg"
+  },
+  "Guadalajara/Jardín de Aránzazu": {
+    "id": 150029783,
+    "author": "Salvador alc",
+    "license": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Templo de Nuestra Señora de Aranzazú en Guadalajara, México.jpg"
+  },
+  "Guayaquil/Parque Seminario": {
+    "id": 164933484,
+    "author": "SantosJD",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Parque Seminario.jpg"
+  },
+  "Guayaquil/Parque Centenario": {
+    "id": 145118923,
+    "author": "Freddy eduardo",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Parque Centenario.jpg"
+  },
+  "Guayaquil/Faro del Cerro Santa Ana": {
+    "id": 29801410,
+    "author": "Padaguan",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Faro de Guayaquil.jpg"
+  },
+  "Guayaquil/Jardines del Malecón": {
+    "id": 144950940,
+    "author": "Freddy eduardo",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Jardines del Malecón.jpg"
+  },
+  "Guayaquil/Torre Morisca": {
+    "id": 143476787,
+    "author": "Freddy eduardo",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Torre Morisca de Guayaquil.jpg"
+  },
+  "La Paz/Plazuela Venezuela": {
+    "id": 190707421,
+    "author": "Angelininux",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Diseño urbano de área verde.jpg"
+  },
+  "Lima/Parque de La Muralla": {
+    "id": 153404395,
+    "author": "Omar Vega Ramos",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Restos de la muralla de Lima en el parque de La Muralla 16.jpg"
+  },
+  "Lima/Plazuela del Baratillo": {
+    "id": 201725160,
+    "author": "Omar Vega Ramos",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Plazuela del Baratillo en el Rímac 04.jpg"
+  },
+  "Lyon/Place Aristide Briand": {
+    "id": 169180739,
+    "author": "Sebleouf",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Lyon 7e - Place Aristide Briand - Aire de jeux partie sud (mai 2025).jpg"
+  },
+  "Lyon/Bir-Hakeim": {
+    "id": 77356130,
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Place Bir-Hakeim (Lyon) vue 3.jpg"
+  },
+  "Lyon/Square Jules Guesde": {
+    "id": 133088687,
+    "author": "Sebleouf",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Lyon 7e - Square Jules Guesde, aire de jeux (juin 2023).jpg"
+  },
+  "Madrid/Plaza de Oriente": {
+    "id": 53050737,
+    "author": "Concepcion AMAT ORTA…",
+    "license": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0",
+    "title": "MADRID VERDE JARDIN PLAZA DE ORIENTE MONUMENTO - panoramio.jpg"
+  },
+  "Madrid/Plaza del Dos de Mayo": {
+    "id": 56347243,
+    "author": "Alessio Maffeis from Torino, Italy",
+    "license": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Plaza del Dos de Mayo. Malasaña. Madrid (4923512321).jpg"
+  },
+  "Maracaibo/Parque Rafael Urdaneta": {
+    "id": 177849981,
+    "author": "Rjcastillo",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Parque Rafael Urdaneta MG 497920250917.jpg"
+  },
+  "Maracaibo/Plaza Páez": {
+    "id": 22990049,
+    "author": "Rjcastillo",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Plaza Paez.jpg"
+  },
+  "Maracaibo/Plaza Reina Guillermina": {
+    "id": 22264410,
+    "author": "Rjcastillo",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Plaza Reina Guillermina.JPG"
+  },
+  "Marsella/Parc de la Porte d'Aix": {
+    "id": 69085634,
+    "author": "Fred Romero from Paris, France",
+    "license": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Marseille - Porte d'Aix (16258929527).jpg"
+  },
+  "Medellín/Parque de Los Pies Descalzos": {
+    "id": 30792405,
+    "author": "Edgar Jiménez from Porto, Portugal",
+    "license": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Parque de los pies descalzos (321377264).jpg"
+  },
+  "Medellín/Plazuela San Ignacio": {
+    "id": 54251388,
+    "author": "Zack Knowles",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "General Francisco de Paula Santander, Plazuela San Ignacio.jpg"
+  },
+  "Mendoza/Plaza Independencia": {
+    "id": 53591789,
+    "author": "ArgentinaWineTourism…",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "ALTURA Argentina Wine Tourism - Mendoza, Plaza Independencia - panoramio.jpg"
+  },
+  "Mendoza/Plaza Italia": {
+    "id": 53599960,
+    "author": "ArgentinaWineTourism…",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "ALTURA Argentina Wine Tourism - Mendoza, Plaza Italia - panoramio.jpg"
+  },
+  "Mendoza/Plaza España": {
+    "id": 53591813,
+    "author": "ArgentinaWineTourism…",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "ALTURA Argentina Wine Tourism - Mendoza, Plaza España - panoramio.jpg"
+  },
+  "Mendoza/Plaza San Martín": {
+    "id": 53591778,
+    "author": "ArgentinaWineTourism…",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "ALTURA Argentina Wine Tourism - Mendoza, Plaza San Martín - panoramio.jpg"
+  },
+  "Monterrey/Plaza de la Luz": {
+    "id": 193470542,
+    "author": "CartografaAzul",
+    "license": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Plaza de la Luz Barrio de la Luz 04.jpg"
+  },
+  "Montevideo/Plaza de Cagancha": {
+    "id": 53009901,
+    "author": "Andrés Franchi Ugart…",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Plaza Cagancha foto 4 - panoramio.jpg"
+  },
+  "Montevideo/Plazuela Cristóbal Echevarriarza": {
+    "id": 54293640,
+    "author": "Andrés Franchi Ugart…",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Plaza - panoramio (7).jpg"
+  },
+  "Montevideo/Plaza de los Treinta Y Tres": {
+    "id": 54170053,
+    "author": "Andrés Franchi Ugart…",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Plaza de los Treinta y Tres Orientales - Calle Colonia - panoramio.jpg"
+  },
+  "París/Square René Viviani": {
+    "id": 33010010,
+    "author": "Giorgio Galeotti",
+    "license": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Notre-Dame de Paris - Square René Viviani-Montebello, Paris April 23, 2011.jpg"
+  },
+  "París/Square Jean XXIII": {
+    "id": 45070185,
+    "author": "Alexander Baranov from Montpellier, France",
+    "license": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Paris (75004) Square Jean XXIII Fontaine de la Vierge 02.jpg"
+  },
+  "París/Square Michel Foucault": {
+    "id": 132331451,
+    "author": "Chabe01",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Square Michel Foucault - Paris V (FR75) - 2023-05-25 - 2.jpg"
+  },
+  "París/Square Paul Langevin": {
+    "id": 175163105,
+    "author": "AnonymousUnknown author",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Paris - square Paul Langevin - boîte à livres.jpg"
+  },
+  "Puebla/Paseo Bravo": {
+    "id": 113475220,
+    "author": "Luis Alvaz",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Monumento a Gabino Barreda en el Paseo Bravo.jpg"
+  },
+  "Puebla/Parque de Santiago": {
+    "id": 32381542,
+    "author": "CUTI1",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Parroquia de Santiago Apóstol, Puebla.jpg"
+  },
+  "Quito/Plaza de la Independencia": {
+    "id": 47449607,
+    "author": "Arabsalam",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Plaza de la Independencia Ecuador529.JPG"
+  },
+  "Quito/Plaza del Teatro": {
+    "id": 51369984,
+    "author": "Quito magnífico",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Plaza del teatro - panoramio.jpg"
+  },
+  "Quito/Parque García Moreno": {
+    "id": 59639194,
+    "author": "Paulo JC Nogueira",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Parque Gabriel Garcia Moreno - Quito, Equador - panoramio.jpg"
+  },
+  "Rio de Janeiro/Praça Tiradentes": {
+    "id": 95698413,
+    "author": "Vladhillrj",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Estátua equestre de Dom Pedro I.jpg"
+  },
+  "Rio de Janeiro/Praça Estado da Guanabara": {
+    "id": 37379060,
+    "author": "Halley Pacheco de Oliveira",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Convento de Santo Antônio do Largo da Carioca 13.jpg"
+  },
+  "Salto/Plaza General Flores": {
+    "id": 39232397,
+    "author": "Lourdes Berretta",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Monumadre (3).JPG"
+  },
+  "Salvador/Praça da Sé": {
+    "id": 74902292,
+    "author": "Paul R. Burley",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Igreja da Santa Casa da Misericórdia de Salvador Bahia 2018-1113.jpg"
+  },
+  "Santa Cruz/Plaza 24 de Septiembre": {
+    "id": 175927031,
+    "author": "Parallelepiped09",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Plaza 24 de Septiembre, Santa Cruz de la Sierra.jpg"
+  },
+  "Santa Cruz/Plaza Ñuflo de Chávez": {
+    "id": 28817661,
+    "author": "Fernando J. Balderrama",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Monumento Plaza Ñuflo de Chávez.jpg"
+  },
+  "Santiago/Plazoleta de La Merced": {
+    "id": 54408291,
+    "author": "Pavel Špindler",
+    "license": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Basilica de la Merced - Santiago de Chile - panoramio.jpg"
+  },
+  "Santiago/Plaza de la Constitución": {
+    "id": 56005172,
+    "author": "Paulo JC Nogueira",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Plaza de La Constitucion - Santiago - panoramio.jpg"
+  },
+  "Sevilla/Parque Jardines de la Buhaira": {
+    "id": 114494324,
+    "author": "Juanjo Marin",
+    "license": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Palacio de los Jardines de la Buhaira (5000018808).jpg"
+  },
+  "Sevilla/Parque Federico García Lorca": {
+    "id": 32124440,
+    "author": "Gzzz",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Parque Federico García Lorca Sevilla 1.jpg"
+  },
+  "São Paulo/Praça Doutor Falcão Filho": {
+    "id": 56360932,
+    "author": "joao batista Shimoto",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Rua Dr. Falcão Filho, Viaduto do Chá. - panoramio.jpg"
+  },
+  "São Paulo/Patio do Collegio": {
+    "id": 52721346,
+    "author": "enioprado",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Pátio do Colégio - panoramio.jpg"
+  },
+  "São Paulo/Largo São Bento": {
+    "id": 50971152,
+    "author": "joão Scarpi",
+    "license": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Lárgo . São Bento . São Paulo, Brasil . 40 - panoramio.jpg"
+  },
+  "Toulouse/Jardin Cartailhac": {
+    "id": 106994091,
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "(Toulouse) - Rue Cartailhac.jpg"
+  },
+  "Toulouse/Port de la Daurade": {
+    "id": 56447481,
+    "author": "M.Strīķis",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Place de la Daurade, Toulouse, Midi-Pyrénées, France - panoramio.jpg"
+  },
+  "Toulouse/Jardin de l'Université": {
+    "id": 53928559,
+    "author": "Pistolero",
+    "license": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Le cloître de l'Université, ancien cloître des Chartreux. - panoramio.jpg"
+  },
+  "Valencia/Jardí del Túria - Tram VI": {
+    "id": 39574361,
+    "author": "16:9clue",
+    "license": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Jardín del Turia 2010.jpg"
+  },
+  "Valparaíso/Plaza Echaurren": {
+    "id": 54412226,
+    "author": "Pavel Špindler",
+    "license": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Valparaiso - náměstí Plaza Echaurren - panoramio.jpg"
+  },
+  "Valparaíso/Plaza Joaquín Edwards Bello": {
+    "id": 118627256,
+    "author": "Michellesmithj",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Árbol plaza J.E.B.jpg"
+  },
+  "Valparaíso/Almirante Blanco Encalada": {
+    "id": 118633203,
+    "author": "Sofía Leiva",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Plaza Blanco Encalada.jpg"
+  }
+}

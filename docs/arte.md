@@ -93,4 +93,13 @@ La escena de Three.js se construye con geometría, luces y materiales en `fronte
 
 Las 44 ciudades cuentan con una combinación de relieve, silueta y paleta en `frontend/src/atlas/cityProfiles.ts`. Los volúmenes, faroles, embarcaciones, edificios y elementos móviles se construyen en `skyline.ts`. La parada varía la trayectoria de cámara y la presentación del paquete. Son interpretaciones navideñas que acompañan a la cartografía y se generan localmente.
 
-El escudo interactivo, el regalo y sus órbitas se dibujan con Three.js en `guardModel.ts`. Las secuencias de incidentes y bloqueo conservan los recursos del equipo. El estado del laboratorio depende de la respuesta de la aplicación. Al pausar los efectos se mantienen visibles los resultados y la evidencia.
+El escudo interactivo, el regalo y sus órbitas se dibujan con Three.js en `guardModel.ts`. El intento bloqueado conserva los recursos del equipo. En las reconstrucciones de incidentes, la caja, la tapa, el carbón y el pedestal se animan en Three.js desde `switchModel.ts`. El estado del laboratorio depende de la respuesta de la aplicación. Al pausar los efectos se mantienen visibles los resultados y la evidencia.
+
+
+## Fotografías de las paradas
+
+El [catálogo de créditos](../frontend/src/atlas/postcards.json) relaciona cada foto con la ciudad, el punto público, el título, el autor y la licencia individual. Un ID corresponde a la ficha de Wikimedia Commons enlazada en pantalla. Por ejemplo, [Parque Seminario, SantosJD](https://commons.wikimedia.org/?curid=164933484). Los originales se redimensionaron y se convirtieron a WebP para la web. El encuadre de pantalla y los objetos animados se componen en el navegador. Los archivos conservan sus licencias de origen, incluidas las condiciones de atribución y de compartir igual cuando corresponda.
+
+Las paradas restantes usan [World Imagery de Esri](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9) en línea. Créditos de Esri, Vantor, Earthstar Geographics y GIS User Community. Solo se solicitan teselas de la zona pública del mapa. La aplicación no incluye una copia de las imágenes aéreas. No son imágenes en directo. Cuando la vista no está disponible se muestra el decorado ilustrado con una indicación de recreación.
+
+Para publicar esta versión se debe incluir la carpeta `paradas/` del resultado de la compilación junto con el resto del sitio.

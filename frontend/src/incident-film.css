@@ -1,0 +1,172 @@
+.gShow.incidentFilm {
+  background: #042c28 url(/interior.webp) center/cover;
+  color: #fff6e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  text-align: center;
+  font-family: 'DM Sans Variable', sans-serif;
+}
+.incidentFilm .crimeShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #01191afb, #00272544 40%, #00272638 52%, #021820ed 95%),
+    radial-gradient(ellipse at center, #00252125, #04181dde);
+}
+.incidentFilm canvas {
+  position: absolute;
+  top: 22%;
+  width: 100%;
+  height: 54%;
+  pointer-events: none;
+}
+.incidentHeading {
+  position: absolute;
+  top: 6%;
+  width: 94%;
+  text-shadow: 0 2px 14px #032e2d;
+}
+.incidentHeading small,
+.incidentProof small {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: clamp(10px, 1.6vh, 14px);
+  font-weight: 800;
+  color: #ffda81;
+}
+.incidentHeading h2 {
+  margin: 0.14em auto 0.1em;
+  font:
+    700 clamp(27px, min(6.3vh, 6vw), 71px)/1.11 'Fraunces Variable',
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  color: #fff5de;
+}
+.incidentHeading p,
+.incidentProof p {
+  margin: 0;
+  color: #fff6e4;
+  font-size: clamp(13px, 2vh, 20px);
+  line-height: 1.25;
+}
+.incidentProof {
+  position: absolute;
+  bottom: 7.4%;
+  padding: clamp(10px, 2vh, 21px) 16px 11px;
+  max-width: 92%;
+  width: 640px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 11px;
+  border: 1px solid #e5bd7070;
+  border-radius: 22px;
+  background: #031e21eb;
+  box-shadow: 0 16px 45px #00181866;
+  backdrop-filter: blur(15px);
+}
+.incidentProof b {
+  display: block;
+  font:
+    700 clamp(16px, 2.65vh, 27px)/1.1 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+  margin-top: 5px;
+}
+.incidentProof > strong {
+  color: #ffdb88;
+  font-size: 30px;
+}
+.incidentProof p {
+  grid-column: 1/-1;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff30;
+  font-size: clamp(12px, 1.7vh, 16px);
+}
+.incidentFilm[data-phase='after'] .incidentProof div:nth-child(3) b {
+  color: #ff9b88;
+}
+.incidentFilm .gSkip {
+  background: #041b24cc;
+  color: #ffe7ac;
+}
+.exchangeTime {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: #ffcf6c;
+  width: 100%;
+  animation: evidence 5s linear both;
+  transform-origin: left;
+}
+.exchangeText {
+  position: relative;
+  font:
+    700 35px Georgia,
+    serif;
+}
+@keyframes evidence {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 630px) {
+  .incidentHeading {
+    top: 10%;
+  }
+  .incidentProof {
+    padding: 12px 8px;
+    gap: 9px 3px;
+  }
+  .incidentProof small {
+    font-size: 9px;
+    letter-spacing: 0.07em;
+  }
+  .incidentProof > strong {
+    font-size: 20px;
+  }
+  .incidentFilm .gSkip {
+    right: 12px;
+    top: 12px;
+  }
+  .incidentFilm .viewCredit {
+    font-size: 9px;
+  }
+}
+@media (max-height: 530px) {
+  .incidentHeading {
+    top: 3%;
+    width: 75%;
+  }
+  .incidentHeading h2 {
+    font-size: 22px;
+  }
+  .incidentFilm canvas {
+    height: 49%;
+    top: 21%;
+  }
+  .incidentProof {
+    bottom: 7%;
+    gap: 2px;
+    padding: 4px 9px;
+  }
+  .incidentProof p {
+    padding-top: 2px;
+    font-size: 11px;
+  }
+  .incidentProof small {
+    font-size: 9px;
+  }
+  .incidentProof b {
+    font-size: 14px;
+    margin-top: 1px;
+  }
+}
