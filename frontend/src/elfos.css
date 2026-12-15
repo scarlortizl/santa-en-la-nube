@@ -2361,3 +2361,20 @@ dialog .changes span {
   color: #6f6a64 !important;
 }.rows b .rowPre { background: none !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #2a2420 !important; font: 500 15px 'DM Sans', DM, sans-serif !important; font-style: normal !important; margin-right: 8px !important; }
 .toyCard strong { color: #2a2420 !important; }
+/* Reportes: cabecera con cifra gigante y barra apilada de estados. */
+.fin .finHero .bigNum { font-size: clamp(90px, 10vw, 130px) !important; letter-spacing: -0.045em !important; }
+.fin .finHero .finSub { margin: 10px 0 0; font: 400 14px 'DM Sans', DM, sans-serif; color: #6f6a64; }
+.fin .finHero .finSub b { color: #2a2420; font-weight: 600; }
+.fin .finStats dd small { vertical-align: baseline; }
+.stateStrip { position: relative; padding: 26px 40px 30px; background: #e6ddd2d9; border-top: 1px solid rgba(42, 36, 32, 0.12); }
+.stripHead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.stripHead span { font: 400 13.5px 'DM Sans', DM, sans-serif; color: #6f6a64; }
+.stripHead b { color: #2a2420; font-weight: 600; }
+.stackBar { display: flex; gap: 2px; height: 14px; margin: 18px 0 20px; border-radius: 8px; overflow: hidden; }
+.stackBar i { display: block; min-width: 4px; }
+.stackLegend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.stackLegend span { display: flex; align-items: center; gap: 7px; font: 500 13px 'DM Sans', DM, sans-serif; color: #4a443e; }
+.stackLegend span i { width: 9px; height: 9px; border-radius: 2px; }
+.stackLegend strong { display: block; margin-top: 6px; font: 600 34px/1 'Inter Tight', sans-serif; letter-spacing: -0.035em; color: #2a2420; font-variant-numeric: tabular-nums; }
+.stackLegend sup { margin-left: 2px; font: 600 12px 'Inter Tight', sans-serif; letter-spacing: 0; color: #6f6a64; vertical-align: 1.5em; }
+@media (max-width: 760px) { .stackLegend { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stateStrip { padding: 22px; } }
