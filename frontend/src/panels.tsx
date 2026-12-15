@@ -20,8 +20,9 @@ import {
   type Incident,
   states,
 } from '../../backend/shared/model'
-import { Modal, Select, Status, labels, show, IconArt, num, Count, flags } from './ui'
+import { Modal, Select, Status, labels, show, IconArt, num, Count } from './ui'
 import { GrinchLab, short } from './Grinch'
+import { Flag } from './Flag'
 export type Run = (a: Action, message: string) => Promise<boolean>
 export function GiftForm({ ticket, close, run }: { ticket?: Ticket; close: () => void; run: Run }) {
   const g = ticket?.ref.data
@@ -467,7 +468,11 @@ export function Guardian({
         </div>
         {!done.length && <p>Aquí aparecerán las recuperaciones verificadas con su fecha y huella digital.</p>}
         {done.map((e) => (
-          <button key={e.key} className="historyLine" onClick={() => set(e)}>
+          <button
+            key={e.key}
+            className={'historyLine k' + ['Modificación', 'Eliminación', 'Referencia comprometida'].indexOf(e.kind)}
+            onClick={() => set(e)}
+          >
             <ShieldCheck size={20} />
             <b>{e.id}</b>
             <span>{e.kind}</span>
@@ -570,7 +575,7 @@ export function Reports({ all, filter }: { all: Ticket[]; filter: (country: stri
           {countries.map(([k, n], i) => (
             <button key={k} className="chartLine" onClick={() => filter(k)}>
               <span>
-                {flags[k]} {show(k)}
+                <Flag name={k} /> {show(k)}
               </span>
               <div>
                 <i style={{ width: (100 * n) / countries[0][1] + '%', animationDelay: i * 45 + 'ms' }} />

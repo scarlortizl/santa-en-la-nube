@@ -1,3 +1,5 @@
+@import '@fontsource/inter-tight/latin-800.css';
+@import '@fontsource/inter-tight/latin-900.css';
 /* Tema "Taller de los elfos": fondo de pino de la credencial, barra semitransparente tipo portafolio,
    granate, títulos caligráficos, paneles minimalistas tipo app financiera y elfos protagonistas.
    Va después de workshop.css. */
@@ -2101,4 +2103,151 @@ dialog .changes span {
     0 1px 0 #000,
     0 2px 10px #000,
     0 0 22px #000;
+}
+/* Números estilo grotesca negrita en toda la app. */
+.bigNum, .midNum, .toyCard strong, .finStats dd, .rows b, .rows dd, .mapTotals b, .mapSheet .destination b,
+.statValue, .metric strong, .reportGrid strong, .timer, .rows span:last-child {
+  font-family: 'Inter Tight', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+  font-variant-numeric: tabular-nums;
+}
+.bigNum, .midNum, .toyCard strong {
+  line-height: 0.9 !important;
+}
+.flagIcon {
+  display: inline-block;
+  width: 21px;
+  height: 14px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #0000002e;
+  vertical-align: -2px;
+  flex-shrink: 0;
+}
+
+/* "Pedidos por país": vidrio verde pino oscuro. */
+.mapSheet {
+  background: #122a1eb8 !important;
+  backdrop-filter: blur(14px);
+  border: 1px solid #e8c87340 !important;
+  color: #f2ece4;
+}
+.mapSheet .sheetTop h2,
+.mapSheet .sheetTop h2 span,
+.mapSheet .mapTotals b,
+.mapSheet .destination,
+.mapSheet .mapName,
+.mapSheet .destination b,
+.mapSheet .zoneSelect select,
+.mapSheet .mapOrder,
+.mapSheet .openOrder,
+.mapSheet .openOrder b {
+  color: #f2ece4 !important;
+}
+.mapSheet .sheetTag,
+.mapSheet .mapTotals,
+.mapSheet .mapTotals > span,
+.mapSheet .mapLegend,
+.mapSheet .mapName small,
+.mapSheet .atlasNote,
+.mapSheet .openOrder small,
+.mapSheet .destination svg,
+.mapSheet .mapList svg,
+.mapSheet .zoneSelect svg {
+  color: #c9c3b8 !important;
+}
+.mapSheet .sheetTag svg,
+.mapSheet .atlasNote svg {
+  color: #e8c873 !important;
+}
+.mapSheet .mapLegend,
+.mapSheet .mapList > *,
+.mapSheet .atlasNote {
+  border-color: #f2ece41f !important;
+}
+.mapSheet .zoneSelect {
+  background: #f2ece41f !important;
+  border: 1px solid #f2ece433 !important;
+}
+.mapSheet .zoneSelect option {
+  background: #f2ece4;
+  color: #2a2420;
+}
+.mapSheet .mapName i {
+  background: #d9737c !important;
+}
+.mapSheet .destination:first-child .mapName i {
+  background: #e8c873 !important;
+}
+.mapSheet .destination:hover,
+.mapSheet .destination.pointed {
+  background: #f2ece412 !important;
+}
+.mapSheet .flyAgain {
+  color: #e8c873 !important;
+}
+
+/* Historial de recuperación: mismo vidrio verde pino. */
+.finTheme .paper.history {
+  background: #122a1eb8 !important;
+  border: 1px solid #e8c87340;
+  backdrop-filter: blur(14px);
+  color: #f2ece4;
+}
+.finTheme .paper.history h2,
+.finTheme .paper.history b {
+  color: #f2ece4;
+}
+.finTheme .paper.history p {
+  color: #c9c3b8;
+}
+.finTheme .paper.history .square {
+  color: #f2ece4;
+  border-color: #f2ece433;
+  background: transparent;
+}
+.historyLine {
+  display: grid !important;
+  grid-template-columns: auto auto 1fr auto auto auto;
+  align-items: center;
+  gap: 14px;
+  color: #f2ece4 !important;
+  border-bottom: 1px solid #f2ece41f !important;
+  background: transparent !important;
+}
+.historyLine > svg:first-child {
+  color: #e8c873;
+}
+.historyLine b {
+  color: #f2ece4 !important;
+  font-weight: 800;
+}
+.historyLine span {
+  color: #c9c3b8 !important;
+  font-size: 14px;
+}
+.historyLine span:nth-of-type(1)::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #e8c873;
+  vertical-align: 1px;
+}
+.historyLine.k0 span:nth-of-type(1)::before { background: #e38f96; }
+.historyLine.k2 span:nth-of-type(1)::before { background: #ff5a5a; }
+.historyLine span:nth-of-type(2) {
+  justify-self: end;
+}
+.historyLine strong {
+  color: #e8c873 !important;
+  font-size: 13px;
+}
+.historyLine > svg:last-child {
+  color: #c9c3b8;
+}
+.historyLine:hover {
+  background: #f2ece40d !important;
 }

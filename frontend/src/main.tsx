@@ -43,7 +43,6 @@ import {
   show,
   norm,
   num,
-  flags,
   Wave,
 } from './ui'
 import { getBoard, act, cloud } from './api'
@@ -54,6 +53,7 @@ import './workshop.css'
 import './elfos.css'
 import { Dashboard } from './Dashboard'
 import { Elf } from './Elf'
+import { Flag } from './Flag'
 const loadAtlas = () => import('./atlas/Atlas')
 const Atlas = lazy(loadAtlas)
 function prepareAtlas() {
@@ -560,7 +560,7 @@ function App({ motionOn, flip, replay }: { motionOn: boolean; flip: () => void; 
                               </td>
                               <td>
                                 <div className="place">
-                                  <span>{flags[g.pais]}</span>
+                                  <Flag name={g.pais} />
                                   {g.ciudad}, {show(g.pais)}
                                 </div>
                               </td>

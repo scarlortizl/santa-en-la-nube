@@ -23,7 +23,8 @@ import {
 import type { Ticket } from '../../../backend/shared/model'
 import { Count, Flourish, show, num, Status } from '../ui'
 import { useSound } from '../Music'
-import { destinations, flag, getView, type Stop } from './geo'
+import { destinations, getView, type Stop } from './geo'
+import { Flag } from '../Flag'
 import { start, type Phase, type Scene, type Control } from './engine'
 import './atlas.css'
 import { startTrip, dropFor, locations } from './routes'
@@ -373,7 +374,7 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
                 </div>
               )}
               <h2>
-                {country && <span aria-hidden>{flag(country.code)}</span>}
+                {country && <Flag code={country.code} />}
                 {title}
               </h2>
               <div className="mapTotals">
@@ -502,7 +503,7 @@ export default function Atlas({ tickets, motionOn, details, requests, targetId, 
                       aria-label={s.label + ', ' + s.tickets.length + ' pedidos'}
                     >
                       <span className="mapFlag" aria-hidden>
-                        {country ? <MapPin size={18} /> : flag(s.code)}
+                        {country ? <MapPin size={18} /> : <Flag code={s.code} />}
                       </span>
                       <span className="mapName">
                         {s.label}
