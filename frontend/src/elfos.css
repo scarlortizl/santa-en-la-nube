@@ -2346,3 +2346,18 @@ dialog .changes span {
 .countryGrid .countryName i { display: block; height: 3px; border-radius: 3px; background: #8e2a35; }
 .countryGrid b { font-size: 18px; color: #2a2420; }
 .countryGrid button:hover .countryName { color: #8e2a35; }
+/* Resumen: unidades y nombres junto a la cifra, sin separadores. */
+.rows b .rowUnit { margin-left: 5px; font: 500 14px 'DM Sans', DM, sans-serif; letter-spacing: 0; color: #6f6a64; }
+.rows b .rowPre { margin-right: 8px; font: 500 15px 'DM Sans', DM, sans-serif; font-style: normal; letter-spacing: 0; color: #2a2420; }
+.midNum { font-size: 72px !important; line-height: 0.9 !important; letter-spacing: -0.045em !important; }
+.midNum sup { margin-left: 3px; font: 600 22px 'Inter Tight', sans-serif; letter-spacing: 0; color: #6f6a64; vertical-align: 1.6em; }
+/* Filas: complemento en la línea base (como "66 uds"), todas las cifras en tinta oscura. */
+.rows b { font-size: 20px !important; color: #2a2420 !important; }
+.rows b sup, .rows b .rowUnit {
+  vertical-align: baseline !important;
+  margin-left: 4px !important;
+  font: 500 12px 'DM Sans', DM, sans-serif !important;
+  letter-spacing: 0 !important;
+  color: #6f6a64 !important;
+}.rows b .rowPre { background: none !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #2a2420 !important; font: 500 15px 'DM Sans', DM, sans-serif !important; font-style: normal !important; margin-right: 8px !important; }
+.toyCard strong { color: #2a2420 !important; }
