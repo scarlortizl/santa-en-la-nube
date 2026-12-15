@@ -60,7 +60,11 @@ export function LineChart({ points, label }: { points: { x: string; y: number }[
   )
 }
 
-export function Rows({ rows }: { rows: { label: string; value: string; dot?: string; onClick?: () => void }[] }) {
+export function Rows({
+  rows,
+}: {
+  rows: { label: string; value: string; note?: string; dot?: string; onClick?: () => void }[]
+}) {
   return (
     <ul className="rows">
       {rows.map((r) => (
@@ -70,7 +74,10 @@ export function Rows({ rows }: { rows: { label: string; value: string; dot?: str
               {r.dot && <i style={{ background: r.dot }} />}
               {r.label}
             </span>
-            <b>{r.value}</b>
+            <b>
+              {r.value}
+              {r.note && <small>{r.note}</small>}
+            </b>
           </button>
         </li>
       ))}
@@ -248,7 +255,8 @@ export function Dashboard({
           <Rows
             rows={states.map((s, i) => ({
               label: labels[i],
-              value: `${num(by[i])} · ${pct(by[i], total)} %`,
+              value: num(by[i]),
+              note: pct(by[i], total) + ' %',
               dot: dots[i],
               onClick: () => filter(s, country),
             }))}

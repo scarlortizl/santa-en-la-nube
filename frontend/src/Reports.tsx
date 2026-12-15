@@ -1,3 +1,4 @@
+import { Flag } from './Flag'
 import { motion } from 'motion/react'
 import { states, type Ticket } from '../../backend/shared/model'
 import { Count, labels, num, show } from './ui'
@@ -35,11 +36,14 @@ export function Reports({ all, filter }: { all: Ticket[]; filter: (country: stri
               ['Solicitudes', num(data.length)],
               ['Países', num(countries.length)],
               ['Ciudades', num(cities)],
-              ['Edad promedio', age.toFixed(1).replace('.', ',') + ' años'],
-            ].map(([k, v]) => (
+              ['Edad promedio', age.toFixed(1).replace('.', ','), 'años'],
+            ].map(([k, v, unit]) => (
               <div key={k}>
                 <dt>{k}</dt>
-                <dd>{v}</dd>
+                <dd>
+                  {v}
+                  {unit && <small>{unit}</small>}
+                </dd>
               </div>
             ))}
           </dl>
@@ -52,7 +56,9 @@ export function Reports({ all, filter }: { all: Ticket[]; filter: (country: stri
             {countries.map(([k, n]) => (
               <li key={k}>
                 <button onClick={() => filter(k)}>
-                  <span>{show(k)}</span>
+                  <span>
+                    <Flag name={k} /> {show(k)}
+                  </span>
                   <b>{num(n)}</b>
                   <i style={{ width: (n / top) * 100 + '%' }} />
                 </button>
@@ -67,7 +73,8 @@ export function Reports({ all, filter }: { all: Ticket[]; filter: (country: stri
               const n = data.filter((g) => g.estado_entrega === s).length
               return {
                 label: labels[i],
-                value: `${num(n)} · ${data.length ? Math.round((n / data.length) * 100) : 0} %`,
+                value: num(n),
+                note: (data.length ? Math.round((n / data.length) * 100) : 0) + ' %',
                 dot: dots[i],
               }
             })}

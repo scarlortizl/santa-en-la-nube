@@ -2255,3 +2255,50 @@ dialog .changes span {
   font-weight: 900 !important;
   letter-spacing: -0.05em !important;
 }
+
+/* Cifras: grotesca limpia y bien espaciada (reemplaza la negrita 900 apretada). */
+.bigNum, .midNum, .toyCard strong, .finStats dd, .rows b, .mapTotals b, .mapSheet .destination b, .timer {
+  font-family: 'Inter Tight', sans-serif !important;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.bigNum {
+  font-weight: 600 !important;
+  letter-spacing: -0.055em !important;
+  line-height: 0.88 !important;
+}
+.bigNum sup {
+  font: 500 15px 'DM Sans', DM, sans-serif;
+  letter-spacing: 0;
+  color: var(--gris);
+  margin-left: 10px;
+  vertical-align: 2.4em;
+}
+.midNum, .toyCard strong {
+  font-weight: 600 !important;
+  letter-spacing: -0.04em !important;
+}
+.finStats dd, .mapTotals b {
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+}
+.finStats dd small {
+  margin-left: 5px;
+  font: 500 14px DM, sans-serif;
+  letter-spacing: 0;
+  color: var(--gris);
+}
+.rows b, .mapSheet .destination b {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  font-size: 17px;
+}
+.rows b small {
+  display: inline-block;
+  min-width: 3.4em;
+  margin-left: 10px;
+  text-align: right;
+  font: 500 13.5px 'Inter Tight', sans-serif;
+  color: var(--gris);
+  font-variant-numeric: tabular-nums;
+}
